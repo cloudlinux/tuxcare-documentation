@@ -26,23 +26,33 @@
     />
     <!-- The modal drawer lives under <body>, outside the header landmark, so screen
          readers announce it as a dialog rather than as part of the banner.
-         Server-rendered in place; moved once mounted to keep hydration matching. -->
-    <teleport to="body" :disabled="!isMounted">
-      <Drawer
-          :homeLayoutSearchResult="homeLayoutSearchResult"
-          v-model="searchTextValue"
-          @closeDrawer="closeDrawer"
-          :isOpenDrawer="isOpenDrawer"
-          :isMobileWidth="isMobileWidth"
-          :searchedQuery="searchedQuery"
-          :statusMessage="searchStatus"
-      />
-    </teleport>
+
+         ClientOnly is required, not cosmetic. A `to="body"` teleport that is
+         server-rendered leaves no teleport anchors in <body>, so on hydration
+         Vue adopts the nodes already there - starting at body.firstChild, which
+         is #app - as the teleport's content. Unmounting the teleport then takes
+         #app with it, so every switch of layout (home <-> any product section)
+         emptied the page until the reader reloaded by hand. Rendering the
+         teleport only on the client means there is nothing to hydrate.
+         scripts/nav-smoke.mjs covers this. -->
+    <ClientOnly>
+      <teleport to="body">
+        <Drawer
+            :homeLayoutSearchResult="homeLayoutSearchResult"
+            v-model="searchTextValue"
+            @closeDrawer="closeDrawer"
+            :isOpenDrawer="isOpenDrawer"
+            :isMobileWidth="isMobileWidth"
+            :searchedQuery="searchedQuery"
+            :statusMessage="searchStatus"
+        />
+      </teleport>
+    </ClientOnly>
   </div>
 </template>
 
 <script setup>
-import {computed, inject, nextTick, onMounted, ref, watch} from "vue";
+import {computed, inject, nextTick, ref, watch} from "vue";
 import {usePageFrontmatter} from "@vuepress/client";
 import {useRoute} from "vue-router";
 import Drawer from "../drawer/Drawer.vue";
@@ -64,8 +74,6 @@ const frontmatter = usePageFrontmatter()
 const route = useRoute()
 
 const isOpenDrawer = ref(false)
-const isMounted = ref(false)
-onMounted(() => isMounted.value = true)
 const mobileDrawerVisible = ref(false)
 const searchTextValue = ref('')
 const homeLayoutSearchResult = ref([]);
