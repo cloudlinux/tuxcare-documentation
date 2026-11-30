@@ -4,7 +4,7 @@ Endless Lifecycle Support (ELS) for CakePHP from TuxCare provides security fixes
 
 ## Supported Versions
 
-* **CakePHP** 2.10.24, 4.4.18, 4.5.12, 4.6.5, 5.0.11, 5.1.10
+* **CakePHP** 2.10.24, 4.4.18, 4.5.12, 4.6.4, 4.6.5, 5.0.11, 5.1.10, 5.2.14, 5.3.5, 5.3.6, 5.3.7
 
 Other versions upon request.
 

@@ -4,11 +4,11 @@ Endless Lifecycle Support (ELS) for Symfony components such as Symfony Process, 
 
 ## Supported Versions
 
-* **Symfony Process** 3.4.47, 4.4.44, 5.4.45, 6.4.13
+* **Symfony Process** 3.4.47, 4.4.44, 5.4.45, 5.4.47, 6.4.13
 * **Symfony HttpClient** 6.0.20
 * **Symfony HttpFoundation** 2.8.52, 3.4.47, 4.4.49, 5.4.50, 6.4.35, 7.4.8
 * **Symfony HttpKernel** 3.4.49, 4.4.51, 5.4.51, 6.4.38, 7.4.10
-* **Symfony Mailer** 6.4.34
+* **Symfony Mailer** 6.4.34, 7.4.8
 * **Symfony Mime** 5.4.45, 6.4.37, 7.4.9
 * **Symfony Routing** 3.4.47, 4.4.44, 5.4.48, 6.4.37, 7.4.9
 * **Symfony Validator** 3.4.47, 4.4.48
