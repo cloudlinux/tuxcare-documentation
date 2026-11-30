@@ -134,9 +134,7 @@ OVAL can be used with the OpenSCAP tool.
 
 Common Security Advisory Framework (CSAF) is a machine-readable format, standardized by [OASIS](https://www.csaf.io/). TuxCare publishes CSAF VEX and Security Advisory files in CSAF 2.0 format at [security.tuxcare.com](https://security.tuxcare.com/csaf/v2/).
 
-`provider-metadata.json` is available at:
-* [csaf.data.security.tuxcare.com](https://csaf.data.security.tuxcare.com/)
-* [tuxcare.com/.well-known/csaf/provider-metadata.json](https://tuxcare.com/.well-known/csaf/provider-metadata.json)
+`provider-metadata.json` is available at [csaf.data.security.tuxcare.com](https://csaf.data.security.tuxcare.com/).
 
 TuxCare publishes the CSAF files in JSON format — OASIS provides a [list of reference tools](https://www.csaf.io/tools/) that support CSAF.
 
