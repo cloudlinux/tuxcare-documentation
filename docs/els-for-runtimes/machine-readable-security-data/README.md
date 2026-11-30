@@ -138,7 +138,7 @@ Common Security Advisory Framework (CSAF) is a machine-readable format, standard
 * [csaf.data.security.tuxcare.com](https://csaf.data.security.tuxcare.com/)
 * [tuxcare.com/.well-known/csaf/provider-metadata.json](https://tuxcare.com/.well-known/csaf/provider-metadata.json)
 
-TuxCare publishes the CSAF files in JSON format — OASIS provides a [list of reference tools](https://www.csaf.io/tools.html) that support CSAF.
+TuxCare publishes the CSAF files in JSON format — OASIS provides a [list of reference tools](https://www.csaf.io/tools/) that support CSAF.
 
 ## Package Signature Verification (GPG)
 
