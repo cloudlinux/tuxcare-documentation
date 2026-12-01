@@ -123,6 +123,14 @@ const operatingSystems = [
     icon: "/images/Oracle-Linux.webp",
   },
   {
+    name: "CloudLinux",
+    icon: "/images/cloudlinux.webp",
+  },
+  {
+    name: "Amazon Linux",
+    icon: "/images/amazon-linux.webp",
+  },
+  {
     name: "Debian",
     icon: "/images/debian.webp",
   },
