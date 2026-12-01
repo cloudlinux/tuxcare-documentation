@@ -12,9 +12,9 @@ TuxCare's SecureChain, Endless Lifecycle Support and KernelCare keep your open-s
 
   Operating systems, runtimes, libraries, and applications that have reached End of Life (EOL) keep receiving security patches, so migration to a newer version can proceed on the organization's own schedule.
 
-* **[SecureChain for Open Source](/securechain/)**
+* **[SecureChain](/securechain/)**
 
-  Verified, signed, continuously patched open-source packages are delivered from a trusted, TuxCare-managed registry as drop-in replacements that extend protection beyond upstream end of life.
+  A trusted, TuxCare-managed registry delivers verified, signed, continuously patched open-source packages as drop-in replacements that extend protection beyond upstream end of life.
 
 * **[TuxCare Enterprise Support](/enterprise-support-for-almalinux/)**
 
