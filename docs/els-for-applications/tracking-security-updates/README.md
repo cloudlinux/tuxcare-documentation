@@ -1,3 +1,10 @@
+---
+head:
+  - - link
+    - rel: canonical
+      href: https://docs.tuxcare.com/els-for-os/tracking-security-updates/
+---
+
 # Tracking Security Updates
 
 TuxCare publishes vulnerability and fix information in the CVE Tracker. You can get notified by email, or follow an RSS feed in a feed reader or a script.
