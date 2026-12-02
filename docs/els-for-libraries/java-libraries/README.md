@@ -4,6 +4,7 @@ Endless Lifecycle Support (ELS) for Java Libraries from TuxCare provides securit
 
 ## Supported Java Libraries
 
+* **aether-connector-okhttp** 0.0.9
 * **Aircompressor** 0.8, 0.10, 0.20, 0.21, 0.27
 * **Airlift** 213
 * **airline** 0.7
@@ -11,13 +12,13 @@ Endless Lifecycle Support (ELS) for Java Libraries from TuxCare provides securit
 * **allocation-instrumenter** 3.3.0
 * **Amazon Kinesis Client Library for Java** 1.7.3, 2.2.8, 3.1.2
 * **amazon-kinesis-producer** 1.0.4
-* **ANTLR v4** 4.7.2, 4.10.1, 4.11.1, 4.13.0, 4.13.2
+* **ANTLR v4** 4.7.1, 4.7.2, 4.9.3, 4.10.1, 4.11.1, 4.13.0, 4.13.2
 * **Apache ActiveMQ family**
   * **Apache ActiveMQ Artemis** 2.10.1, 2.26.0, 2.28.0, 2.33.0, 2.37.0, 2.40.0
-  * **Apache ActiveMQ Classic** 6.1.6, 6.1.8
+  * **Apache ActiveMQ Classic** 5.12.0, 6.1.6, 6.1.8
   * **HornetQ** 2.3.0.CR1, 2.4.9.Final
 * **Apache Ant** 1.9.4, 1.9.13, 1.10.7
-* **Apache Avro** 1.5.3, 1.7.6, 1.7.7, 1.8.2, 1.9.2, 1.10.2, 1.11.0, 1.11.3
+* **Apache Avro** 1.5.3, 1.7.6, 1.7.7, 1.8.2, 1.9.2, 1.10.0, 1.10.2, 1.11.0, 1.11.1, 1.11.3
 * **Apache Axis** 1.4
 * **Apache BookKeeper** 4.16.6
 * **Apache Cassandra Java Driver** 3.1.4, 3.6.0, 3.11.5, 4.18.1, 4.19.3
@@ -26,7 +27,7 @@ Endless Lifecycle Support (ELS) for Java Libraries from TuxCare provides securit
   * **Apache Commons BeanUtils** 1.6, 1.8.0, 1.8.2, 1.8.3, 1.9.0, 1.9.2, 1.9.3, 1.9.4, 1.10.0, 1.10.1
   * **Apache Commons Collections** 3.1, 3.2, 3.2.1
   * **Apache Commons Compress** 1.4.1, 1.8.1, 1.9, 1.12, 1.14, 1.15, 1.18, 1.19, 1.20, 1.21, 1.22, 1.23.0, 1.24.0, 1.25.0, 1.26.0, 1.26.1, 1.26.2, 1.27.1
-  * **Apache Commons Configuration** 1.6, 1.7, 1.8, 1.9, 1.10, 2.1.1, 2.4, 2.8.0, 2.9.0, 2.10.1, 2.11.0, 2.12.0
+  * **Apache Commons Configuration** 1.5, 1.6, 1.7, 1.8, 1.9, 1.10, 2.1.1, 2.4, 2.8.0, 2.9.0, 2.10.1, 2.11.0, 2.12.0
   * **Apache Commons Digester** 1.8, 1.8.1, 2.0, 2.1
   * **Apache Commons FileUpload** 1.2.1, 1.2.2, 1.3.1, 1.3.2, 1.3.3, 1.4, 1.5
   * **Apache Commons HttpClient** 3.1
@@ -36,10 +37,11 @@ Endless Lifecycle Support (ELS) for Java Libraries from TuxCare provides securit
   * **Apache Commons Text** 1.6, 1.7, 1.8, 1.9, 1.10.0, 1.12.0, 1.13.1
   * **Apache Commons Validator** 1.6, 1.7, 1.8.0, 1.9.0
   * **Apache Commons VFS** 2.0
-* **Apache Curator** 2.7.1, 2.8.0, 2.10.0, 2.11.0, 2.13.0, 4.2.0, 5.1.0, 5.4.0, 5.7.1
-* **Apache Directory LDAP API** 1.0.0-M20, 2.0.0.AM1, 2.1.6, 2.1.7
+  * **commons-chain** 1.1
+* **Apache Curator** 2.6.0, 2.7.1, 2.8.0, 2.10.0, 2.11.0, 2.13.0, 4.2.0, 5.1.0, 5.4.0, 5.5.0, 5.7.1
+* **Apache Directory LDAP API** 1.0.0-M20, 2.0.0.AM1, 2.1.4, 2.1.6, 2.1.7
 * **Apache FreeMarker** 2.3.29, 2.3.30, 2.3.31, 2.3.32, 2.3.33, 2.3.34
-* **Apache Groovy** 1.6.9, 2.5.7, 2.5.8
+* **Apache Groovy** 1.6.9, 2.5.4, 2.5.7, 2.5.8, 3.0.2, 3.0.3
 * **Apache HBase Thirdparty** 1.0.1, 2.1.0
 * **Apache HTrace** 2.01, 2.04, 3.0.4
 * **Apache HttpComponents**
@@ -50,57 +52,59 @@ Endless Lifecycle Support (ELS) for Java Libraries from TuxCare provides securit
 * **Apache Ivy** 2.3.0
 * **Apache Jackrabbit** 1.4.12, 2.19.5
 * **Apache Maven**
-  * **maven** 3.0.1, 3.1.0, 3.9.10
+  * **maven** 3.0.1, 3.1.0, 3.2.1, 3.2.2, 3.9.10
   * **maven-archiver** 2.6, 3.5.0, 3.6.0
   * **maven-artifact-transfer** 0.9.1, 0.10.1, 0.11.0, 0.12.0, 0.13.1
-  * **maven-common-artifact-filters** 1.4, 3.0.0, 3.0.1
+  * **maven-common-artifact-filters** 1.4, 3.0.0, 3.0.1, 3.1.1
   * **maven-compiler-plugin** 3.5.1
   * **maven-doxia** 1.7, 1.7.4
   * **maven-doxia-sitetools** 1.11.1
+  * **maven-enforcer** 3.4.1, 3.5.0
   * **maven-file-management** 1.2.1, 3.0.0, 3.1.0
   * **maven-filtering** 3.1.1
   * **maven-invoker** 2.0.9, 3.0.1
   * **maven-javadoc-plugin** 3.0.1, 3.2.0, 3.7.0, 3.11.2
   * **maven-plugin-testing** 1.3
   * **maven-plugin-tools** 3.2, 3.3, 3.4, 3.5, 3.5.2, 3.6.0, 3.6.1, 3.6.4, 3.10.2, 3.12.0, 3.15.1
-  * **maven-resolver** 1.1.1, 1.4.1, 1.4.2, 1.9.14
+  * **maven-resolver** 1.1.1, 1.4.1, 1.4.2, 1.6.2, 1.6.3, 1.8.2, 1.9.2, 1.9.14
   * **maven-scm** 1.4
   * **maven-shared-io** 3.0.0
   * **maven-shared-utils** 0.1
-  * **maven-wagon** 3.1.0, 3.2.0, 3.3.2, 3.3.3, 3.3.4, 3.4.3
+  * **maven-wagon** 2.4, 2.5, 2.6, 2.9, 3.1.0, 3.2.0, 3.3.2, 3.3.3, 3.3.4, 3.4.3, 3.5.1, 3.5.3
 * **Apache Mavibot** 1.0.0-M1, 1.0.0-M7, 1.0.0-M8
 * **Apache Neethi** 3.0.1, 3.0.3, 3.1.1, 3.2.0
 * **Apache ORC** 1.6.3, 1.9.8
-* **Apache POI** 3.7, 3.9, 3.10-FINAL, 3.11, 3.15-beta1, 3.17, 4.1.2, 5.2.2
+* **Apache POI** 3.7, 3.9, 3.10-FINAL, 3.11, 3.15-beta1, 3.17, 4.1.2, 5.2.2, 5.2.5
 * **Apache Pulsar** 3.2.4
 * **Apache Pulsar Reactive Client** 0.5.9, 0.5.10, 0.7.0
 * **Apache Qpid JMS** 0.59.0, 1.7.0, 1.10.0
-* **Apache RocketMQ** 4.8.0
-* **Apache Santuario** 2.0.10, 2.1.1, 2.1.2, 2.1.4, 2.3.1
-* **Apache Thrift** 0.9.1, 0.9.3, 0.14.1
-* **Apache Tika** 1.7, 2.9.4
+* **Apache RocketMQ** 4.3.0, 4.8.0
+* **Apache Santuario** 2.0.10, 2.1.1, 2.1.2, 2.1.3, 2.1.4, 2.1.6, 2.3.1
+* **Apache Thrift** 0.9.1, 0.9.3, 0.12.0, 0.14.1, 0.16.0
+* **Apache Tika** 1.7, 1.19.1, 2.9.4
 * **Apache Xalan-Java** 2.7.0, 2.7.1, 2.7.2
 * **Apache Xerces2** 2.11.0, 2.12.0
 * **Apache XML Graphics**
-  * **Apache FOP** 1.0
+  * **Apache FOP** 0.95-1, 1.0
   * **Apache XML Graphics Batik** 1.7, 1.8
   * **Apache XML Graphics Commons** 1.4, 2.1
 * **Apache XMLBeans** 2.3.0, 2.6.0, 5.0.3, 5.1.1, 5.2.1
-* **Apache ZooKeeper** 3.4.10, 3.4.13, 3.5.3-beta, 3.5.5, 3.5.6, 3.5.7, 3.5.9, 3.6.0, 3.6.2, 3.7.1, 3.7.2, 3.8.3, 3.8.4, 3.8.5, 3.8.6, 3.9.1
+* **Apache ZooKeeper** 3.3.3, 3.3.4, 3.4.8, 3.4.10, 3.4.13, 3.5.3-beta, 3.5.5, 3.5.6, 3.5.7, 3.5.9, 3.6.0, 3.6.2, 3.7.1, 3.7.2, 3.8.3, 3.8.4, 3.8.5, 3.8.6, 3.9.1
 * **Apereo Java CAS Client** 3.5.0, 3.6.4, 4.0.3, 4.0.4
 * **applicationinsights-java** 2.2.0
 * **archaius** 0.5.12, 0.6.0
+* **ardielle-java** 1.5.4
 * **aries-component-dsl** 1.2.2
 * **arquillian-spacelift** 1.0.2
 * **arrow** 0.1.0, 0.8.0, 0.10.0
-* **AssertJ** 2.9.0, 3.11.1, 3.16.1, 3.18.1, 3.19.0, 3.22.0, 3.23.1, 3.24.2, 3.25.3
+* **AssertJ** 2.9.0, 3.11.1, 3.16.1, 3.18.1, 3.19.0, 3.22.0, 3.23.1, 3.24.2, 3.25.3, 3.26.3
 * **Async Http Client** 2.3.0, 2.12.1, 2.12.3
 * **athenz** 1.10.50
 * **auto** 0.8, 1.0.1, 1.2.1, 1.4, 1.10.1
 * **aviatorscript** 2.2.1
-* **AWS SDK for Java** 1.11.633, 1.11.641, 1.11.820, 1.11.1030
+* **AWS SDK for Java** 1.11.76, 1.11.633, 1.11.641, 1.11.820, 1.11.890, 1.11.1030
 * **aws-secretsmanager-jdbc** 1.0.7
-* **azure-sdk-for-java** 1.2.4, 1.13.7, 1.29.1, 1.43.0, 1.44.0, 1.44.1, 1.49.1
+* **azure-sdk-for-java** 1.2.4, 1.13.7, 1.13.8, 1.29.1, 1.43.0, 1.44.0, 1.44.1, 1.49.1, 1.57.1
 * **Bouncy Castle** 1.64, 1.69, 1.75, 1.76, 1.77, 1.78.1, 1.81, 1.81.1
 * **brave** 5.16.0, 6.0.3
 * **Byte Buddy** 1.5.1, 1.10.5, 1.11.12, 1.14.1
@@ -114,6 +118,7 @@ Endless Lifecycle Support (ELS) for Java Libraries from TuxCare provides securit
 * **consul-client** 1.3.3
 * **corda-api** 4.6
 * **cos-java-sdk-v5** 5.6.69
+* **cos-java-sdk-v5-bundle** 5.6.19
 * **Couchbase JVM clients**
   * **Couchbase Java Client** 2.2.8, 2.6.1, 3.0.9, 3.1.8, 3.6.3, 3.8.3
   * **Couchbase JVM Core IO** 1.2.9, 1.6.1, 2.0.10, 2.2.7, 2.3.2, 2.4.11, 2.6.3
@@ -122,6 +127,7 @@ Endless Lifecycle Support (ELS) for Java Libraries from TuxCare provides securit
 * **creadur-rat** 0.6
 * **creaper** 1.6.2
 * **crunch** 0.10.0-hadoop2
+* **cryptacular** 1.2.5
 * **DataStax Java Driver** 4.11.3, 4.14.1, 4.17.0
 * **debezium** 3.0.8.Final
 * **digitalocean-api-java** 2.16
@@ -132,7 +138,8 @@ Endless Lifecycle Support (ELS) for Java Libraries from TuxCare provides securit
 * **docx4j-ImportXHTML** 3.3.6
 * **Dom4j** 1.6.1
 * **drools** 7.14.0.Final
-* **Dropwizard Metrics** 2.2.0, 3.0.1, 3.0.2, 3.1.0, 3.1.5, 3.2.4, 3.2.6, 4.1.11, 4.2.15, 4.2.19, 4.2.23, 4.2.25, 4.2.28, 4.2.37, 4.2.39
+* **dropbox-sdk-java** 3.0.11
+* **Dropwizard Metrics** 2.2.0, 3.0.1, 3.0.2, 3.1.0, 3.1.5, 3.2.4, 3.2.6, 4.1.1, 4.1.11, 4.2.15, 4.2.19, 4.2.23, 4.2.25, 4.2.28, 4.2.37, 4.2.39
 * **dynamodb-streams-kinesis-adapter** 1.5.1
 * **Eclipse Aether** 1.0.2.v20150114
 * **Eclipse Angus Mail** 2.0.3
@@ -158,10 +165,11 @@ Endless Lifecycle Support (ELS) for Java Libraries from TuxCare provides securit
 * **galleon** 4.2.8.Final
 * **GlassFish HK2** 2.2.0, 2.6.1
 * **gmavenplus** 3.0.2
-* **google-auth-library-java** 0.6.1, 0.9.0, 0.11.0, 0.16.1, 0.16.2, 0.18.0, 0.19.0, 1.2.1, 1.3.0, 1.4.0, 1.7.0, 1.11.0, 1.12.2
+* **google-auth-library-java** 0.6.1, 0.9.0, 0.11.0, 0.15.0, 0.16.1, 0.16.2, 0.18.0, 0.19.0, 1.2.1, 1.3.0, 1.4.0, 1.7.0, 1.11.0, 1.12.2
 * **Google Gson** 2.2.2, 2.2.4, 2.4, 2.7, 2.8.5, 2.8.5.hibernate02, 2.8.9, 2.9.1, 2.10.1, 2.11.0
 * **Google Guava** 10.0.1, 12.0.1, 14.0.1, 16.0.1, 18.0, 19.0-rc3, 19.0, 20.0, 22.0, 25.1-android, 25.1-jre, 27.0.1-android, 27.1-android, 27.1-jre, 28.1-android, 30.1-jre, 30.1.1-jre, 31.0.1-android, 31.1-android, 31.1-jre
-* **Google Guice** 4.0, 4.2.1
+* **Google Guice** 4.0, 4.1.0, 4.2.1
+* **google-cloud-java** 0.95.1, 3.2.10
 * **google-http-java-client** 1.15.0-rc, 1.32.1, 1.33.0, 1.34.0, 1.34.2, 1.35.0, 1.38.0, 1.39.0, 1.39.2, 1.42.2
 * **google-maps-services-java** 0.2.9
 * **Google OAuth Client Library for Java** 1.25.0, 1.30.4, 1.30.5
@@ -178,6 +186,7 @@ Endless Lifecycle Support (ELS) for Java Libraries from TuxCare provides securit
 * **handlebars.java** 4.1.2, 4.2.0, 4.3.0, 4.3.1, 4.4.0
 * **hapi-fhir** 2.2
 * **Hazelcast** 3.12.10, 3.12.12, 4.2.8
+* **hbase** 2.6.0-hadoop3
 * **HdrHistogram** 2.1.8, 2.1.10, 2.1.11, 2.1.12
 * **Hosebird Client (hbc)** 2.2.0
 * **HPPC** 0.8.1
@@ -187,146 +196,178 @@ Endless Lifecycle Support (ELS) for Java Libraries from TuxCare provides securit
   * **NekoHTML** 1.9.22
 * **http-client** 1.0.3, 1.0.4, 1.1.1.RELEASE, 2.0.1.RELEASE, 2.1.0.RELEASE, 3.2.0.RELEASE, 3.8.0.RELEASE, 3.12.1
 * **ical4j** 1.0.7
+* **incubator-retired-slider** 0.90.2-incubating
 * **iText** 2.0.8, 2.1.7
 * **iTextPDF** 5.0.6
-* **jackcess** 2.1.0, 2.1.3, 2.1.8, 2.1.12, 3.0.1, 4.0.0, 4.0.5, 4.0.8
-* **jaeger-client-java** 1.6.0
+* **jackcess** 2.1.0, 2.1.1, 2.1.2, 2.1.3, 2.1.4, 2.1.8, 2.1.12, 3.0.0, 3.0.1, 4.0.0, 4.0.5, 4.0.8
+* **jaeger-client-java** 1.6.0, 1.8.1
 * **Jansi** 1.11
 * **JasperReports** 3.7.4, 6.2.2, 6.21.5
 * **Java Docker API Client** 3.0.14, 3.2.11, 3.2.13, 3.3.0, 3.3.6, 3.4.2
 * **Java Expression Language (EL) API** 3.0.0
-* **java-datastore** 0.100.1, 1.6.3, 2.11.4, 2.24.3
+* **java-datastore** 0.100.1, 1.6.3, 2.7.0, 2.11.4, 2.24.3
 * **java-genai** 1.37.0
 * **Java SDK for SQL API of Azure Cosmos DB** 2.4.5
 * **java-logging** 3.14.5
-* **java-storage** 2.22.2, 2.28.0
+* **java-storage** 1.113.14, 2.15.0, 2.15.0-alpha, 2.22.2, 2.28.0
+* **java-support** 7.3.0
 * **java-util** 0.27.4, 0.27.10
+* **jaxbintros** 1.0.2.GA
 * **Jayway JsonPath** 2.2.0, 2.4.0, 2.5.0, 2.6.0, 2.7.0, 2.8.0, 2.9.0
 * **jboss-remoting** 5.0.5.Final, 5.0.15.Final, 5.0.26.Final, 5.0.27.Final, 5.0.30.Final
 * **jbossws-cxf** 5.5.0.Final
 * **jcifs** 2.1.37
+* **jdependency** 2.1.1
 * **JDOM** 1.0, 1.1.3
+* **jersey** 2.27, 2.30.1, 2.32, 2.33, 2.34, 2.35
+* **jersey-1.x** 1.22.0
+* **jetcd** 0.7.5
 * **jFairy** 0.5.9
 * **JGroups**
-  * **jgroups-azure** 1.2.0.Final, 1.2.1.Final
+  * **jgroups-azure** 1.2.0.Final, 1.2.1.Final, 1.3.1.Final
   * **jgroups-raft** 0.4.2.Final
+* **jhighlight** 1.0.3, 1.1.0
+* **jimfs** 1.1
 * **JJWT** 0.11.1, 0.11.2
 * **joda-time-hibernate** 1.3
 * **jooq** 3.14.16
-* **jose4j** 0.7.9, 0.8.0
+* **jose4j** 0.7.9, 0.7.11, 0.8.0
 * **joss** 0.10.4
 * **jsendnsca** 2.1.1
 * **json-flattener** 0.13.0
 * **JSON-java** 20090211, 20140107
 * **json-patch** 1.13
-* **json-schema-validator** 0.1.25, 1.0.48, 2.0.0
-* **json-smart** 1.1, 1.1.1, 1.2, 1.3.2, 2.2.1, 2.3, 2.3.1, 2.4.2, 2.4.7, 2.4.8, 2.5.0, 2.5.1, 2.5.2
+* **json-schema-validator** 0.1.25, 1.0.36, 1.0.48, 1.0.64, 2.0.0
+* **json-smart** 1.1, 1.1.1, 1.2, 1.3.2, 2.2.1, 2.3, 2.3.1, 2.4.2, 2.4.7, 2.4.8, 2.4.9, 2.4.11, 2.5.0, 2.5.1, 2.5.2
 * **json-io** 2.9.4
 * **JSONassert** 1.2.3
 * **jsonschema2pojo** 1.1.0
-* **jsoup** 1.7.2, 1.7.3, 1.13.1, 1.17.2
+* **jsoup** 1.7.2, 1.7.3, 1.13.1, 1.14.2, 1.17.2
 * **JUnit** 4.12, 4.13
 * **junrar** 0.7
 * **jxls** 2.8.1
 * **Kotlin** 1.6.0, 1.9.24, 1.9.25
+* **kubernetes-client** 5.12.4
 * **language-detector** 0.5, 0.6
 * **Less4j** 1.12.0
 * **Lettuce** 5.0.2.RELEASE, 5.3.7.RELEASE, 6.0.4.RELEASE, 6.0.5.RELEASE, 6.0.8.RELEASE, 6.1.8.RELEASE, 6.1.10.RELEASE, 6.3.2.RELEASE, 6.4.2.RELEASE
 * **leveldb** 0.2, 0.9
 * **LittleProxy** 0.4
+* **log4j2-jboss-logmanager** 2.0.1.Final
 * **Logback** 1.1.7, 1.2.3, 1.2.5, 1.2.11, 1.2.12, 1.2.13, 1.4.11, 1.4.14, 1.5.18, 1.5.22
 * **LZ4 Java** 1.8.0, 1.8.1
 * **mchange-commons-java** 0.2.15, 0.2.19, 0.2.20
 * **MCP Java SDK** 0.18.3
+* **mcp-annotations** 0.9.0
 * **Micrometer**
-  * **Micrometer** 1.5.12, 1.5.17, 1.6.5, 1.7.9, 1.9.17, 1.11.8, 1.12.6, 1.12.12, 1.12.13, 1.13.15, 1.14.12, 1.14.14, 1.15.12
-  * **Micrometer Tracing** 1.0.12, 1.2.12, 1.3.13, 1.4.13, 1.5.12
+  * **Micrometer** 1.5.9, 1.5.12, 1.5.14, 1.5.17, 1.6.5, 1.6.7, 1.7.9, 1.9.17, 1.11.8, 1.11.12, 1.12.6, 1.12.12, 1.12.13, 1.13.15, 1.14.12, 1.14.14, 1.15.12
+  * **Micrometer Tracing** 1.0.12, 1.1.13, 1.2.12, 1.3.13, 1.4.11, 1.4.13, 1.5.12
 * **Micronaut**
   * **Micronaut** 3.6.0, 3.8.5, 3.10.4, 4.5.4
-  * **Micronaut Spring** 4.5.0
+  * **Micronaut Spring** 4.1.0, 4.5.0
 * **microsoft-authentication-library-for-java** 1.13.9, 1.13.10, 1.15.0, 1.15.1
 * **milo** 0.2.4
 * **mina-sshd** 2.7.0
 * **mockwebserver** 0.1.7, 0.2.2
 * **mojo-executor** 2.3.0, 2.3.1, 2.4.0
+* **moshi** 1.1.0
 * **Mozilla Rhino** 1.7.10, 1.7.15
 * **MyBatis** 2.3.5
-* **myfaces** 2.1.9, 2.3.1, 2.3.8, 2.3.10
+* **myfaces** 1.1.0, 2.1.9, 2.3.1, 2.3.8, 2.3.10
 * **MySQL Connector/J** 5.1.49
+* **nats.java** 2.6.5, 2.8.0
 * **Neo4j (Java)**
   * **Neo4j Bolt Connection** 2.0.0, 6.0.2, 11.0.1
   * **Neo4j Java Driver** 4.1.1, 4.1.2, 4.4.5, 4.4.12, 5.4.0, 5.13.0, 5.15.0, 5.19.0, 5.25.0, 5.28.5, 5.28.10, 5.28.13
-  * **Neo4j-OGM** 2.1.6, 3.0.5, 3.1.5, 3.1.7, 3.2.17
+  * **Neo4j-OGM** 2.1.6, 3.0.5, 3.1.5, 3.1.7, 3.1.11, 3.2.17
 * **Netty**
   * **Netty** 3.2.4.Final, 3.5.13.Final, 3.6.2.Final, 3.7.0.Final, 3.10.6.Final, 4.0.23.Final, 4.0.39.Final, 4.0.56.Final, 4.1.8.Final, 4.1.16.Final, 4.1.21.Final, 4.1.22.Final, 4.1.23.Final, 4.1.24.Final, 4.1.29.Final, 4.1.31.Final, 4.1.38.Final, 4.1.39.Final, 4.1.42.Final, 4.1.43.Final, 4.1.45.Final, 4.1.48.Final, 4.1.49.Final, 4.1.50.Final, 4.1.51.Final, 4.1.52.Final, 4.1.53.Final, 4.1.58.Final, 4.1.59.Final, 4.1.60.Final, 4.1.63.Final, 4.1.64.Final, 4.1.68.Final, 4.1.70.Final, 4.1.72.Final, 4.1.73.Final, 4.1.74.Final, 4.1.75.Final, 4.1.76.Final, 4.1.79.Final, 4.1.80.Final, 4.1.81.Final, 4.1.82.Final, 4.1.86.Final, 4.1.87.Final, 4.1.92.Final, 4.1.93.Final, 4.1.94.Final, 4.1.96.Final, 4.1.99.Final, 4.1.100.Final, 4.1.101.Final, 4.1.104.Final, 4.1.105.Final, 4.1.107.Final, 4.1.108.Final, 4.1.111.Final, 4.1.112.Final, 4.1.113.Final, 4.1.114.Final, 4.1.115.Final, 4.1.117.Final, 4.1.118.Final, 4.1.119.Final, 4.1.122.Final, 4.1.124.Final, 4.1.128.Final, 4.1.130.Final, 4.1.135.Final, 4.2.2.Final, 4.2.12.Final
   * **Netty Incubator** 0.0.14.Final, 0.0.21.Final, 0.0.24.Final, 0.0.25.Final
   * **Netty Reactive Streams** 2.0.4, 2.0.6
   * **Reactor Netty** 0.1.31, 0.8.3.RELEASE, 0.8.11.RELEASE, 0.8.22.RELEASE, 0.9.13.RELEASE, 1.0.0, 1.0.7, 1.0.17, 1.0.18, 1.0.23, 1.0.32, 1.0.34, 1.0.36, 1.0.39, 1.0.48, 1.1.13, 1.1.15, 1.1.31, 1.2.13, 1.2.18
-* **Nimbus JOSE + JWT** 3.10, 8.23, 9.8.1, 9.22, 9.23, 9.24.4, 9.37.3, 9.39.3
-* **Nimbus OAuth 2.0 SDK with OpenID Connect extensions** 9.43.3, 9.43.6, 11.9.1
-* **OkHttp3** 3.2.0, 3.14.9, 4.7.2, 4.9.1, 4.9.3, 4.10.0
+* **Nimbus JOSE + JWT** 3.10, 6.0.2, 8.6, 8.14.1, 8.20.1, 8.21, 8.22.1, 8.23, 9.8.1, 9.14, 9.22, 9.23, 9.24.4, 9.37.3, 9.39.3
+* **Nimbus OAuth 2.0 SDK with OpenID Connect extensions** 7.5, 9.43.3, 9.43.6, 11.9.1
+* **OkHttp3** 2.4.0, 2.5.0, 2.7.4, 3.2.0, 3.14.9, 4.7.2, 4.9.1, 4.9.3, 4.10.0
 * **Okio** 1.4.0, 1.6.0, 1.14.0, 2.8.0, 2.10.0
 * **OpenMLDB** 0.4.4-hotfix1-allinone
 * **OpenTelemetry Java** 1.29.0
 * **org.ops4j.pax.exam** 4.12.0
 * **org.ops4j.pax.logging** 2.0.16, 2.1.3, 2.2.8
-* **org.ops4j.pax.url** 2.6.10
+* **org.ops4j.pax.url** 2.6.10, 2.6.14
 * **Plexus**
-  * **Plexus Archiver Component** 2.8.1, 3.4, 3.5, 3.6.0, 4.2.0, 4.2.1, 4.4.0, 4.10.0
+  * **Plexus Archiver Component** 2.8.1, 3.3, 3.4, 3.5, 3.6.0, 4.2.0, 4.2.1, 4.2.7, 4.4.0, 4.9.1, 4.10.0
   * **Plexus Build API** 0.0.7
-  * **Plexus Containers** 1.0-alpha-30, 1.0-alpha-34, 1.0-beta-3.0.5, 1.5.5
+  * **Plexus Containers** 1.0-alpha-30, 1.0-alpha-34, 1.0-beta-3.0.5, 1.5.5, 1.7.1, 2.1.0
+  * **plexus-compiler** 2.2, 2.7, 2.8.4, 2.9.0
   * **plexus-i18n** 1.0-beta-10
-  * **Plexus IO Components** 1.0-alpha-3, 1.0.1, 2.7.1, 3.4.1
+  * **Plexus IO Components** 1.0-alpha-3, 1.0.1, 2.3.2, 2.7.1, 3.0.0, 3.0.1, 3.4.1, 3.4.2, 3.5.1
   * **Plexus Sec Dispatcher** 1.4, 2.0
   * **Plexus Utils** 1.1, 1.2, 1.4.5, 1.5.5, 1.5.6, 1.5.8, 1.5.15, 2.0.4, 2.0.5, 2.0.6, 2.0.7, 2.1, 3.0.1, 3.0.8, 3.0.15, 3.0.17, 3.0.18, 3.0.20, 3.0.22, 3.0.24, 3.1.0, 3.1.1, 3.2.0, 3.2.1, 3.3.0, 3.3.1, 3.4.1, 3.4.2, 3.5.1, 3.6.0, 4.0.0, 4.0.1, 4.0.2
 * **Prometheus Java Metrics Library** 0.16.0
+* **protostream** 5.0.10.Final, 5.0.13.Final
 * **Quartz Scheduler** 1.8.5, 2.3.2
 * **Querydsl** 5.1.0
-* **R2DBC Pool** 0.9.2.RELEASE
+* **R2DBC Pool** 0.9.2.RELEASE, 1.0.2.RELEASE
 * **RabbitMQ Java Client** 4.0.3, 5.4.3, 5.5.0, 5.5.3, 5.7.3, 5.9.0, 5.13.1, 5.14.3, 5.16.1, 5.18.0, 5.19.0, 5.20.0, 5.21.0, 5.22.0, 5.26.0, 5.30.0
 * **rabbitmq-stream-java-client** 0.14.0
 * **randomizedtesting** 2.3.2, 2.5.2, 2.7.2
 * **Reactor BOM** Californium-SR11, 2020.0.0, 2020.0.7, 2020.0.17, 2020.0.18, 2020.0.22, 2020.0.23, 2020.0.31, 2020.0.32, 2020.0.34, 2020.0.35, 2020.0.38, 2020.0.47, 2022.0.9, 2022.0.11, 2022.0.13, 2022.0.15, 2022.0.22, 2023.0.0, 2023.0.3, 2023.0.4, 2023.0.6, 2023.0.9, 2023.0.10, 2023.0.12, 2023.0.14, 2023.0.17, 2023.0.18, 2023.0.19, 2024.0.11, 2024.0.13, 2024.0.18
 * **Reactor Core** 3.4.22, 3.4.23, 3.4.29, 3.4.32, 3.4.34, 3.4.41, 3.5.8, 3.5.10, 3.5.12, 3.5.14, 3.5.20, 3.6.0, 3.6.3, 3.6.4, 3.6.6, 3.6.9, 3.6.10, 3.6.12, 3.6.13, 3.6.16, 3.6.17, 3.6.18, 3.7.4, 3.7.12, 3.7.14, 3.7.19
 * **redisson** 3.21.3
+* **reflections** 0.9.11
+* **remoting-jmx** 3.0.0.Final, 3.0.4.Final
 * **rescu** 2.0.2
+* **rest-assured** 3.0.7
 * **RESTEasy Spring Integration** 3.0.0.Final
 * **Retrofit** 2.3.0, 2.7.2, 2.9.0
 * **RSocket Java** 1.0.3, 1.0.5, 1.1.1, 1.1.2, 1.1.3, 1.1.4, 1.1.5
 * **schema-repo** 0.1.3
-* **sdk-platform-java** 2.3.5, 2.12.2
+* **sdk-platform-java** 0.104.1, 2.3.5, 2.5.4, 2.5.6, 2.8.12, 2.9.6, 2.12.2, 2.19.4
+* **semantic-conventions-java** 1.21.0-alpha
 * **servo** 0.4.49, 0.5.3, 0.7.5, 0.10.1
-* **signalfx-java** 1.0.5, 1.0.36, 1.0.38, 1.0.49
-* **SLF4J** 1.5.3, 1.5.6, 1.5.11, 1.6.1, 1.6.3, 1.7.1, 1.7.2, 1.7.5, 1.7.6, 1.7.7, 1.7.9, 1.7.10, 1.7.12, 1.7.13, 1.7.15, 1.7.16, 1.7.20, 1.7.21, 1.7.22, 1.7.24, 1.7.25, 1.7.26, 1.7.28, 1.7.29, 1.7.30, 1.7.31, 1.7.32, 1.7.33, 1.8.0-alpha2, 2.0.0-alpha6
+* **shiro** 1.5.3, 1.8.0, 1.11.0, 1.12.0
+* **signalfx-java** 1.0.5, 1.0.28, 1.0.36, 1.0.38, 1.0.41, 1.0.47, 1.0.49
+* **sisu** 2.6.0
+* **sisu-guice** 3.2.3, 3.2.5
+* **SLF4J** 1.5.3, 1.5.6, 1.5.11, 1.6.1, 1.6.3, 1.7.1, 1.7.2, 1.7.3, 1.7.5, 1.7.6, 1.7.7, 1.7.9, 1.7.10, 1.7.12, 1.7.13, 1.7.15, 1.7.16, 1.7.20, 1.7.21, 1.7.22, 1.7.24, 1.7.25, 1.7.26, 1.7.28, 1.7.29, 1.7.30, 1.7.31, 1.7.32, 1.7.33, 1.8.0-alpha2, 2.0.0-alpha6
+* **smallrye-common** 1.10.0
+* **smallrye-fault-tolerance** 5.2.1
 * **smallrye-jwt** 4.0.0
-* **smallrye-open-api** 3.0.1
+* **smallrye-open-api** 2.1.2, 3.0.1
 * **SnakeYAML** 1.6, 1.7, 1.8, 1.13, 1.15, 1.17, 1.18, 1.19, 1.23, 1.26, 1.27, 1.28, 1.29, 1.30, 1.31, 1.33, 2.2, 2.3
 * **Snappy Java** 1.1.2, 1.1.8.4
 * **socketlabs-java** 1.2.1
 * **Sonatype Aether** 1.11, 1.13.1
 * **Sonatype Sisu** 1.4.2, 1.4.3.1, 2.2.3, 2.3.0
+* **soteria** 3.0.0
+* **spock-core** 1.3-groovy-2.5
 * **sundrio** 0.13.1
-* **Swagger Core** 1.5.21, 1.6.2
+* **Swagger Core** 1.5.21, 1.5.24, 1.6.2, 2.2.22
+* **swagger-parser** 1.0.37
 * **tachyon** 0.8.2
-* **Testcontainers** 1.18.3, 1.19.8, 1.20.6, 1.21.4
+* **Testcontainers** 1.15.2, 1.16.1, 1.17.6, 1.18.3, 1.19.8, 1.20.1, 1.20.4, 1.20.6, 1.21.4
 * **Thymeleaf** 3.0.15.RELEASE, 3.1.2.RELEASE, 3.1.3.RELEASE
-* **Thymeleaf Spring** 3.0.12.RELEASE, 3.0.15.RELEASE, 3.1.2.RELEASE, 3.1.3.RELEASE
+* **Thymeleaf Spring** 3.0.9.RELEASE, 3.0.11.RELEASE, 3.0.12.RELEASE, 3.0.15.RELEASE, 3.1.2.RELEASE, 3.1.3.RELEASE
 * **tiles** 2.2.2
 * **tinkerpop** 3.4.5
 * **TomlJ** 1.0.0
-* **Undertow** 1.4.27.Final, 2.0.26.Final, 2.0.32.Final, 2.2.5.Final, 2.2.7.Final, 2.2.18.Final, 2.2.19.Final, 2.2.22.Final, 2.2.23.Final, 2.2.24.Final, 2.2.26.Final, 2.2.33.Final, 2.2.37.Final, 2.3.0.Beta1, 2.3.0.Final, 2.3.10.Final, 2.3.17.Final, 2.3.18.Final, 2.3.20.Final, 2.3.24.Final
+* **truth** 0.30, 1.0, 1.0.1
+* **twill** 0.6.0-incubating
+* **Undertow** 1.4.27.Final, 2.0.26.Final, 2.0.32.Final, 2.1.4.Final, 2.1.7.Final, 2.2.5.Final, 2.2.7.Final, 2.2.17.Final, 2.2.18.Final, 2.2.19.Final, 2.2.22.Final, 2.2.23.Final, 2.2.24.Final, 2.2.26.Final, 2.2.33.Final, 2.2.37.Final, 2.3.0.Beta1, 2.3.0.Final, 2.3.10.Final, 2.3.17.Final, 2.3.18.Final, 2.3.20.Final, 2.3.24.Final
+* **uzaygezen** 0.2
 * **vertx-auth** 3.9.6, 4.2.3, 4.5.8
 * **vertx-eventbus-bridges** 4.2.3, 4.5.8
 * **vertx-kafka-client** 4.3.4
 * **vertx-web** 3.9.6, 4.2.3, 4.2.4, 4.3.8, 4.5.8
-* **wavefront-sdk-java** 2.6.6, 3.0.4, 3.1.0, 3.4.3
+* **wavefront-internal-reporter-java** 1.7.16
+* **wavefront-sdk-java** 1.13, 2.6.6, 3.0.4, 3.1.0, 3.4.3
 * **Wildfly**
   * **Wildfly** 26.1.3.Final
   * **wildfly-core** 10.0.0.Final, 18.1.1.Final, 19.0.1.Final, 27.0.1.Final
-  * **wildfly-elytron** 1.19.1.Final, 1.20.3.Final
-  * **wildfly-http-client** 1.1.15.Final, 2.0.0.Final
-  * **wildfly-naming-client** 1.0.17.Final, 1.1.0.Final, 2.0.0.Final
-  * **wildfly-transaction-client** 2.0.2.Final, 3.0.0.Final
+  * **wildfly-elytron** 1.19.1.Final, 1.20.3.Final, 2.0.0.Final
+  * **wildfly-http-client** 1.1.14.Final, 1.1.15.Final, 2.0.0.Final
+  * **wildfly-naming-client** 1.0.4.Final, 1.0.6.Final, 1.0.7.Final, 1.0.17.Final, 1.1.0.Final, 2.0.0.Final
+  * **wildfly-transaction-client** 1.0.2.Final, 1.0.3.Final, 1.1.4.Final, 1.1.7.Final, 2.0.1.Final, 2.0.2.Final, 3.0.0.Final
 * **wiremock** 2.18.0
 * **Woodstox** 5.0.3, 5.3.0, 6.0.1, 6.2.8
 * **ws-wss4j** 2.0.10, 2.2.1, 2.2.2, 2.2.4, 2.2.6, 2.4.1
