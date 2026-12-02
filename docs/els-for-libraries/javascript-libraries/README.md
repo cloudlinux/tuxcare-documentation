@@ -387,7 +387,7 @@ Other libraries upon request.
 <ELSBadge heading>Docker compatible</ELSBadge>
 
 :::tip Have a SecureChain token?
-Follow the [SecureChain installation instructions](https://sc.tuxcare.cloud/guide/developer) instead — the steps below are for username & password access.
+Follow the [SecureChain installation instructions](https://sc.tuxcare.cloud/guide/start) instead. The steps below work only with an ELS token.
 :::
 
 <ELSPrerequisites>
