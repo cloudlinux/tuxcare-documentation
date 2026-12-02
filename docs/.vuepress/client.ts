@@ -129,6 +129,29 @@ export default defineClientConfig({
         app.component("ContactSales", ContactSales);
 
         if (!__VUEPRESS_SSR__) {
+            // A deploy replaces every hashed chunk and gh-pages deletes the old
+            // ones, so a tab opened before it cannot import the chunk for the
+            // next page. vue-router aborts the navigation: the click does
+            // nothing and the URL does not change until the reader reloads by
+            // hand. Reload onto the target path instead, so the click works.
+            // "Unable to preload CSS" is Vite's __vitePreload rejecting when a
+            // stylesheet the chunk depends on is gone.
+            const isChunkLoadError = (err: unknown) =>
+                /failed to fetch dynamically imported module|importing a module script failed|error loading dynamically imported module|unable to preload css/i
+                    .test((err as Error)?.message || '');
+            // Guards against a reload loop when the chunk is missing for good
+            // (a bad deploy): the second failure within the window is left alone.
+            const RELOAD_GUARD = 'vp:chunk-reload';
+            const RELOAD_WINDOW = 10_000;
+            router.onError((err, to) => {
+                if (!isChunkLoadError(err)) return;
+                let last = 0;
+                try { last = Number(sessionStorage.getItem(RELOAD_GUARD)) || 0; } catch (e) { /* private mode */ }
+                if (Date.now() - last < RELOAD_WINDOW) return;
+                try { sessionStorage.setItem(RELOAD_GUARD, String(Date.now())); } catch (e) { /* private mode */ }
+                window.location.assign(to?.fullPath || window.location.href);
+            });
+
             scheduleA11yFixes();
             router.isReady().then(scheduleA11yFixes).catch(() => {});
             router.afterEach(scheduleA11yFixes);

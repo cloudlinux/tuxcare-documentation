@@ -17,6 +17,12 @@ const productTitles: Record<string, string> = Object.fromEntries(
 );
 
 export default defineUserConfig({
+  // VuePress prefetches the chunk of every page of the site, which put 380
+  // <link rel="prefetch"> tags in each HTML page: opening the home page pulled
+  // 385 JS files (1.5MB) for 191 pages nobody had asked for. Off, the home page
+  // loads 5 files (0.5MB), and the sidebar of a product page - which Layout.vue
+  // does fetch every page for - is ready sooner, with the bandwidth to itself.
+  shouldPrefetch: false,
   title: SITE_TITLE,
   theme,
   markdown: {
