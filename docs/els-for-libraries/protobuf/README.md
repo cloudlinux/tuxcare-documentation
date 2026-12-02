@@ -4,7 +4,7 @@ TuxCare's Endless Lifecycle Support (ELS) for Protobuf provides security patches
 
 ## Supported Versions
 
-* Protobuf 2.5.0, 2.6.1, 3.6.1, 3.7.1, 3.12.0, 3.12.2, 3.16.1, 3.19.2, 3.19.6, 3.21.1, 3.21.7, 3.21.9, 3.21.12
+* Protobuf 2.5.0, 2.6.1, 3.2.0, 3.3.0, 3.6.1, 3.7.1, 3.9.0, 3.9.1, 3.11.0, 3.11.4, 3.12.0, 3.12.2, 3.16.1, 3.19.2, 3.19.6, 3.20.1, 3.21.1, 3.21.5, 3.21.6, 3.21.7, 3.21.8, 3.21.9, 3.21.12, 3.25.1, 3.25.3
 * protobufjs-cli 2.4.2
 
 ## Installation
