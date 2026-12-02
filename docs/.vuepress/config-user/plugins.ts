@@ -4,10 +4,12 @@ import { registerComponentsPlugin } from '@vuepress/plugin-register-components'
 import { prismjsPlugin } from '@vuepress/plugin-prismjs'
 import { path } from '@vuepress/utils'
 import { elsStructuredDataPlugin } from '../plugins/elsStructuredData'
+import { sitemapPlugin } from '../plugins/sitemap'
 
 export default [
     prismjsPlugin(),
     elsStructuredDataPlugin,
+    sitemapPlugin,
     containerPlugin({
         type: 'warning',
         before: info => `<div class="warning custom-block"><p class="custom-block-title">${info}</p>`,
