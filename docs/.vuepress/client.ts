@@ -134,8 +134,10 @@ export default defineClientConfig({
             // next page. vue-router aborts the navigation: the click does
             // nothing and the URL does not change until the reader reloads by
             // hand. Reload onto the target path instead, so the click works.
+            // "Unable to preload CSS" is Vite's __vitePreload rejecting when a
+            // stylesheet the chunk depends on is gone.
             const isChunkLoadError = (err: unknown) =>
-                /failed to fetch dynamically imported module|importing a module script failed|error loading dynamically imported module/i
+                /failed to fetch dynamically imported module|importing a module script failed|error loading dynamically imported module|unable to preload css/i
                     .test((err as Error)?.message || '');
             // Guards against a reload loop when the chunk is missing for good
             // (a bad deploy): the second failure within the window is left alone.

@@ -31,7 +31,9 @@ function serveDist() {
     process.exit(2);
   }
   const server = createServer((req, res) => {
-    let p = join(DIST, normalize(decodeURIComponent(req.url.split('?')[0])));
+    let path;
+    try { path = decodeURIComponent(req.url.split('?')[0]); } catch { res.writeHead(400).end('Bad Request'); return; }
+    let p = join(DIST, normalize(path));
     if (!p.startsWith(DIST)) { res.writeHead(403).end(); return; }
     if (existsSync(p) && statSync(p).isDirectory()) p = join(p, 'index.html');
     if (!existsSync(p)) { res.writeHead(404).end('Not Found'); return; }
@@ -43,8 +45,9 @@ function serveDist() {
   });
 }
 
-const external = process.argv[2];
+const external = process.argv[2]?.replace(/\/+$/, '');
 const { server, base } = external ? { server: null, base: external } : await serveDist();
+const pathOf = (p) => new URL(p.url()).pathname;
 
 const browser = await chromium.launch({ args: ['--no-sandbox'] });
 const ctx = await browser.newContext();
@@ -58,9 +61,10 @@ const check = (name, pass, detail) => {
   console.log(`${pass ? '  ok  ' : ' FAIL '} ${name}${detail ? ` - ${detail}` : ''}`);
 };
 
-const page = await ctx.newPage();
+// Registered on the context so every page opened below is watched, not just the first.
 const pageErrors = [];
-page.on('pageerror', (e) => pageErrors.push(e.message));
+ctx.on('page', (p) => p.on('pageerror', (e) => pageErrors.push(`${pathOf(p)}: ${e.message}`)));
+const page = await ctx.newPage();
 
 const state = () => page.evaluate(() => ({
   app: !!document.getElementById('app'),
@@ -85,8 +89,8 @@ for (const [from, to, label] of NAVS) {
   await page.waitForTimeout(1500);
   const s = await state();
   check(`${label}: ${from} -> ${to}`,
-    s.app && s.textLen > 500 && page.url().endsWith(to),
-    `#app=${s.app} text=${s.textLen} url=${page.url().replace(base, '')}`);
+    s.app && s.textLen > 500 && pathOf(page) === to,
+    `#app=${s.app} text=${s.textLen} url=${pathOf(page)}`);
 }
 
 // NotFound is a layout switch too, but it cannot be reached client-side:
@@ -113,7 +117,8 @@ await page.goto(base + '/', { waitUntil: 'networkidle' });
     await link.click({ force: true });
     await m.waitForTimeout(1500);
     const s = await m.evaluate(() => ({ app: !!document.getElementById('app'), textLen: document.body.innerText.trim().length }));
-    check(`mobile ${from} -> ${to}`, s.app && s.textLen > 500, `#app=${s.app} text=${s.textLen}`);
+    check(`mobile ${from} -> ${to}`, s.app && s.textLen > 500 && pathOf(m) === to,
+      `#app=${s.app} text=${s.textLen} url=${pathOf(m)}`);
   }
   await m.close();
 }
@@ -128,7 +133,31 @@ await page.goto(base + '/', { waitUntil: 'networkidle' });
   await p.locator('a[href="/els-for-os/"]').first().click({ force: true });
   await p.waitForTimeout(4000);
   check('stale chunk after deploy recovers by reload',
-    p.url().includes('/els-for-os/'), `url=${p.url().replace(base, '')}`);
+    pathOf(p) === '/els-for-os/', `url=${pathOf(p)}`);
+  await p.close();
+}
+
+// --- Back/Forward after a deploy need no chunk: every page already visited in
+// this tab has its chunk in the module map, so they stay client-side ---
+{
+  const p = await ctx.newPage();
+  await p.goto(base + '/', { waitUntil: 'networkidle' });
+  await p.locator('a[href="/els-for-os/"]').first().click({ force: true });
+  await p.waitForURL('**/els-for-os/');
+  await p.waitForLoadState('networkidle');
+  const before = await p.evaluate(() => history.length);
+  await p.route('**/assets/**', (route) => route.fulfill({ status: 404, body: 'gone' }));
+  await p.evaluate(() => { window.__sameDocument = true; });
+  await p.goBack();
+  await p.waitForTimeout(1500);
+  const back = await p.evaluate(() => ({ same: !!window.__sameDocument, len: history.length, text: document.body.innerText.trim().length }));
+  check('Back after deploy stays client-side',
+    back.same && pathOf(p) === '/' && back.len === before && back.text > 500,
+    `same-document=${back.same} url=${pathOf(p)} history=${before}->${back.len} text=${back.text}`);
+  await p.goForward();
+  await p.waitForTimeout(1500);
+  const fwd = await p.evaluate(() => !!window.__sameDocument);
+  check('Forward after deploy stays client-side', fwd && pathOf(p) === '/els-for-os/', `same-document=${fwd} url=${pathOf(p)}`);
   await p.close();
 }
 
