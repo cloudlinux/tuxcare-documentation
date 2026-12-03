@@ -1031,7 +1031,7 @@ $ cat /sys/devices/system/cpu/smt/active
 # echo off > /sys/devices/system/cpu/smt/control
 ```
 
-Disabling SMT, [updating microcode](/how-to/#how-to-update-microcode-without-reboot-with-vendor-provided-package), and applying KernelCare patches will protect your systems against the ZombieLoad vulnerability. Note, only the latter action is applicable to virtual systems (e.g. VMs, VPS and other cloud instance types).
+Disabling SMT, [updating microcode](/live-patching-services/#how-to-update-microcode-without-reboot-with-vendor-provided-package), and applying KernelCare patches will protect your systems against the ZombieLoad vulnerability. Note, only the latter action is applicable to virtual systems (e.g. VMs, VPS and other cloud instance types).
 
 ##### How to update Microcode without reboot with vendor-provided package
 

@@ -6,12 +6,14 @@ import { path } from '@vuepress/utils'
 import { elsStructuredDataPlugin } from '../plugins/elsStructuredData'
 import { lastUpdatedPlugin } from '../plugins/lastUpdated'
 import { sitemapPlugin } from '../plugins/sitemap'
+import { canonicalPlugin } from '../plugins/canonical'
 
 export default [
     prismjsPlugin(),
     elsStructuredDataPlugin,
     lastUpdatedPlugin,
     sitemapPlugin,
+    canonicalPlugin,
     containerPlugin({
         type: 'warning',
         before: info => `<div class="warning custom-block"><p class="custom-block-title">${info}</p>`,
