@@ -32,8 +32,11 @@ import { path } from "@vuepress/utils";
  * alter what a reader sees (`perf(build):`, `fix(theme):` style). A commit
  * whose subject starts with one of them does not move a page's date - unless
  * the page has no other commit at all.
+ *
+ * `revert:` is deliberately not here: undoing a change changes what the page
+ * says, so it should move the date like any other content commit.
  */
-const COSMETIC_SUBJECT = /^(?:chore|style|ci|build|perf|refactor|revert|test)(?:\([^)]*\))?!?:/i;
+const COSMETIC_SUBJECT = /^(?:chore|style|ci|build|perf|refactor|test)(?:\([^)]*\))?!?:/i;
 
 const DATE_FORMAT = new Intl.DateTimeFormat("en-US", {
   year: "numeric",
