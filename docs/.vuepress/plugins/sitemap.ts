@@ -1,4 +1,5 @@
 import { fs } from "@vuepress/utils";
+import { isIndexable, pageUrl } from "./indexable";
 
 /**
  * Build-time XML sitemap (https://www.sitemaps.org/protocol.html).
@@ -7,26 +8,13 @@ import { fs } from "@vuepress/utils";
  * VuePress builds, except:
  *   - the 404 page;
  *   - pages whose frontmatter `head` sets `<meta name="robots">` to noindex
- *     (for example, the local-mirror guides).
+ *     (for example, the local-mirror guides);
+ *   - pages whose frontmatter sets a canonical pointing to another page.
+ *
+ * The rules live in plugins/indexable.ts, shared with plugins/canonical.ts.
  *
  * Legacy URLs from routes.json are not pages, so they never appear here.
  */
-
-const HOSTNAME = "https://docs.tuxcare.com";
-
-function isNoindex(page: any): boolean {
-  const head = Array.isArray(page.frontmatter?.head) ? page.frontmatter.head : [];
-  return head.some(
-    ([tag, attrs]: [string, Record<string, string>]) =>
-      tag === "meta" &&
-      String(attrs?.name).toLowerCase() === "robots" &&
-      /noindex/i.test(String(attrs?.content))
-  );
-}
-
-function isNotFound(page: any): boolean {
-  return page.path === "/404.html" || page.frontmatter?.layout === "NotFound";
-}
 
 function escapeXml(s: string): string {
   return s
@@ -41,8 +29,8 @@ export const sitemapPlugin = {
   name: "els-sitemap",
   onGenerated: async (app: any) => {
     const urls = app.pages
-      .filter((page: any) => !isNotFound(page) && !isNoindex(page))
-      .map((page: any) => `${HOSTNAME}${encodeURI(page.path)}`)
+      .filter(isIndexable)
+      .map(pageUrl)
       .sort();
 
     const xml =
