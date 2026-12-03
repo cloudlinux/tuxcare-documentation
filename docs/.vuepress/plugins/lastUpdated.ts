@@ -123,11 +123,22 @@ function buildDateMap(sourceDir: string): Map<string, string> {
   return dates;
 }
 
-/** Accepts `lastUpdated: 2026-11-20` and a YAML date, rejects anything else. */
+/**
+ * Accepts `lastUpdated: 2026-11-20` and a YAML date, rejects anything else.
+ *
+ * The shape of the string is not enough: "2026-13-01" matches ISO_DATE but is
+ * not a date, and Intl throws on it; "2026-02-30" silently rolls over to
+ * March 2, which would put one date in `datetime` and another in the text.
+ * So the parsed date has to round-trip back to what was written.
+ */
 function frontmatterDate(value: unknown): string {
-  if (value instanceof Date) return value.toISOString().slice(0, 10);
+  if (value instanceof Date) {
+    return isNaN(value.getTime()) ? "" : value.toISOString().slice(0, 10);
+  }
   const text = String(value ?? "").trim();
-  return ISO_DATE.test(text) ? text : "";
+  if (!ISO_DATE.test(text)) return "";
+  const parsed = new Date(`${text}T00:00:00Z`);
+  return !isNaN(parsed.getTime()) && parsed.toISOString().startsWith(text) ? text : "";
 }
 
 /**
