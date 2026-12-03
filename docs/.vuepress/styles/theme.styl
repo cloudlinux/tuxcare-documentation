@@ -114,6 +114,17 @@ h1, h2, h3, h4, h5, h6
   &:hover .header-anchor
     opacity: 1
 
+// "Last updated" line under the page title (els-last-updated plugin). It sits
+// between the h1 and the first paragraph, so it takes over the gap the
+// `h1:first-child + p` rule above would have given that paragraph.
+.content:not(.custom) > .page-last-updated
+  margin 0
+  font-size 0.75rem
+  color $gray-500
+
+  + p, + pre, + .custom-block, + div, + ul, + ol, + table
+    margin-top 2rem
+
 h1, h2, h3, h4, h5, h6
   margin-top 2.4rem
 
