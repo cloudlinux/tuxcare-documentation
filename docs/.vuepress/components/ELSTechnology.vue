@@ -43,7 +43,7 @@
               role="tab"
               :class="{ active: activeTab === index }"
               :aria-selected="activeTab === index ? 'true' : 'false'"
-              aria-controls="els-tabpanel"
+              :aria-controls="'els-tabpanel-' + index"
               :tabindex="activeTab === index ? 0 : -1"
               @click="activeTab = index"
               @keydown="onTabKey($event, index)"
@@ -55,18 +55,26 @@
         </ul>
       </div>
 
+      <!--
+        Every ecosystem's panel is rendered, and v-show hides the inactive
+        ones. That keeps all guide links in the server-rendered HTML, so
+        crawlers and AI tools that do not run JavaScript get them, not only
+        the links of the first tab.
+      -->
       <div
-        v-if="filteredData[activeTab]"
-        id="els-tabpanel"
+        v-for="(item, index) in filteredData"
+        v-show="activeTab === index"
+        :key="item.ecosystem"
+        :id="'els-tabpanel-' + index"
         class="sp-sort-row"
         role="tabpanel"
-        :aria-labelledby="'els-tab-' + activeTab"
+        :aria-labelledby="'els-tab-' + index"
         tabindex="0"
       >
         <div class="scroll-container">
           <ul class="project-list">
             <li
-              v-for="(project, pIndex) in getFilteredProjects(filteredData[activeTab])"
+              v-for="(project, pIndex) in getFilteredProjects(item)"
               :key="pIndex"
             >
               <a
@@ -4131,7 +4139,7 @@ const techData = [
       {
         name: "vue-template-compiler",
         versions: "2.2.6 | 2.6.11 | 2.6.14 | 2.7.16",
-        link: "./vue-template-compiler/",
+        link: "./vue/",
       },
       {
         name: "web3",
