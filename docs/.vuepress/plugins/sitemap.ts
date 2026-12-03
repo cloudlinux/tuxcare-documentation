@@ -1,4 +1,5 @@
 import { fs } from "@vuepress/utils";
+import { getLastUpdatedMap, resolveDate } from "./lastUpdated";
 
 /**
  * Build-time XML sitemap (https://www.sitemaps.org/protocol.html).
@@ -8,6 +9,10 @@ import { fs } from "@vuepress/utils";
  *   - the 404 page;
  *   - pages whose frontmatter `head` sets `<meta name="robots">` to noindex
  *     (for example, the local-mirror guides).
+ *
+ * Each entry carries the <lastmod> the page shows as its "Last updated" date,
+ * from the els-last-updated plugin. Pages without one (no git history at build
+ * time, or `lastUpdated: false`) are listed without a <lastmod>.
  *
  * Legacy URLs from routes.json are not pages, so they never appear here.
  */
@@ -40,15 +45,27 @@ function escapeXml(s: string): string {
 export const sitemapPlugin = {
   name: "els-sitemap",
   onGenerated: async (app: any) => {
+    const lastUpdated = getLastUpdatedMap(app.dir.source());
+
     const urls = app.pages
       .filter((page: any) => !isNotFound(page) && !isNoindex(page))
-      .map((page: any) => `${HOSTNAME}${encodeURI(page.path)}`)
-      .sort();
+      .map((page: any) => ({
+        loc: `${HOSTNAME}${encodeURI(page.path)}`,
+        lastmod: resolveDate(lastUpdated, page.filePathRelative, page.frontmatter),
+      }))
+      .sort((a: any, b: any) => a.loc.localeCompare(b.loc));
 
     const xml =
       '<?xml version="1.0" encoding="UTF-8"?>\n' +
       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-      urls.map((u: string) => `  <url><loc>${escapeXml(u)}</loc></url>`).join("\n") +
+      urls
+        .map(
+          ({ loc, lastmod }: { loc: string; lastmod: string }) =>
+            `  <url><loc>${escapeXml(loc)}</loc>` +
+            (lastmod ? `<lastmod>${escapeXml(lastmod)}</lastmod>` : "") +
+            "</url>",
+        )
+        .join("\n") +
       "\n</urlset>\n";
 
     await fs.writeFile(app.dir.dest("sitemap.xml"), xml);

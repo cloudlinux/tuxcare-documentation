@@ -4,11 +4,13 @@ import { registerComponentsPlugin } from '@vuepress/plugin-register-components'
 import { prismjsPlugin } from '@vuepress/plugin-prismjs'
 import { path } from '@vuepress/utils'
 import { elsStructuredDataPlugin } from '../plugins/elsStructuredData'
+import { lastUpdatedPlugin } from '../plugins/lastUpdated'
 import { sitemapPlugin } from '../plugins/sitemap'
 
 export default [
     prismjsPlugin(),
     elsStructuredDataPlugin,
+    lastUpdatedPlugin,
     sitemapPlugin,
     containerPlugin({
         type: 'warning',
