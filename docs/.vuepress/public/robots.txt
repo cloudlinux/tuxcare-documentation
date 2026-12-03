@@ -1,20 +1,7 @@
 # TuxCare Documentation — https://docs.tuxcare.com
 # AI/LLM index: https://docs.tuxcare.com/llms.txt
 
-# Block specific bots
-User-agent: PetalBot
-Disallow: /
-
-User-agent: MJ12bot
-Disallow: /
-
-User-agent: YandexBot
-Disallow: /
-
-User-agent: Dotbot
-Disallow: /
-
-# Rules for all other bots
+# Rules for all bots
 User-agent: *
 Allow: /
 Content-Signal: ai-train=yes, search=yes, ai-input=yes
