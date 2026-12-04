@@ -210,7 +210,6 @@ Endless Lifecycle Support (ELS) for Java Libraries from TuxCare provides securit
 * **JasperReports** 3.7.4, 6.2.2, 6.21.5
 * **Java Docker API Client** 3.0.14, 3.2.11, 3.2.13, 3.3.0, 3.3.6, 3.4.2
 * **Java Expression Language (EL) API** 3.0.0
-* **java-client** 5.2.0
 * **java-datastore** 0.100.1, 1.3.0, 1.6.3, 2.7.0, 2.11.4, 2.24.3
 * **java-genai** 1.37.0
 * **Java SDK for SQL API of Azure Cosmos DB** 2.4.5
@@ -380,6 +379,7 @@ Endless Lifecycle Support (ELS) for Java Libraries from TuxCare provides securit
 * **vertx-web** 3.9.6, 4.2.3, 4.2.4, 4.3.8, 4.5.8
 * **wavefront-internal-reporter-java** 1.7.16
 * **wavefront-sdk-java** 1.13, 2.6.6, 3.0.4, 3.1.0, 3.4.3
+* **Weaviate Java Client** 5.2.0
 * **Wildfly**
   * **Wildfly** 26.1.3.Final
   * **wildfly-core** 10.0.0.Final, 18.1.1.Final, 19.0.1.Final, 27.0.1.Final

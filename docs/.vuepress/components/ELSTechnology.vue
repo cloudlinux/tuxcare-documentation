@@ -1163,11 +1163,6 @@ const techData = [
         link: "./java-libraries/",
       },
       {
-        name: "java-client",
-        versions: "5.2.0",
-        link: "./java-libraries/",
-      },
-      {
         name: "java-logging",
         versions: "3.14.5",
         link: "./java-libraries/",
@@ -2200,6 +2195,11 @@ const techData = [
       {
         name: "wavefront-sdk-java",
         versions: "1.13 | 2.6.6 | 3.0.4 | 3.1.0 | 3.4.3",
+        link: "./java-libraries/",
+      },
+      {
+        name: "Weaviate Java Client",
+        versions: "5.2.0",
         link: "./java-libraries/",
       },
       {
