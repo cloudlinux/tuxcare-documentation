@@ -4,7 +4,7 @@ Endless Lifecycle Support (ELS) for JMESPath.php from TuxCare provides security 
 
 ## Supported Versions
 
-* **JMESPath.php** 2.6.1
+* **JMESPath.php** 2.6.1, 2.9.0
 
 Other versions upon request.
 
