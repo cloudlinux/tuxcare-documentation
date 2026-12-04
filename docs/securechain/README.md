@@ -2,6 +2,10 @@
 
 # SecureChain for Open Source Software
 
+:::tip Set up SecureChain
+Install the `tuxcarectl` CLI, sign in and scan your first project with the **[TuxCare Pulse quickstart](https://sc.tuxcare.cloud/guide/start)**. For what the portal and the CLI do, see [TuxCare Pulse and the tuxcarectl CLI](/securechain/cli/).
+:::
+
 <SecureChainEcosystemSelector />
 
 ## What SecureChain Covers
@@ -9,6 +13,8 @@
 * Verified, signed builds from trusted sources
 * Coverage that continues after upstream end of life
 * A single registry your developers and CI already know how to talk to
+
+**[Connect the registry](https://sc.tuxcare.cloud/guide/registry)** — point the CLI and your CI jobs at the TuxCare registry. If your company installs packages only through its own repository manager, mirror the registry in JFrog Artifactory or Sonatype Nexus Repository instead.
 
 ## Vulnerability Coverage and Target Response Times
 
@@ -18,20 +24,20 @@ Aligning with many industry standards and regulatory requirements, TuxCare deliv
 
 * **Vulnerability coverage.** TuxCare provides security patches for critical (CVSS 9.0+), high (CVSS 7.0–8.9), medium (CVSS 4.0–6.9), and low (CVSS below 4.0) vulnerabilities. TuxCare reserves the right to offer a mitigation strategy as an alternative to a direct code fix.
 
-* **Response time.** Target response times depend on where a package sits in its lifecycle — whether upstream is still releasing fixes, or TuxCare is maintaining the package after upstream activity has stopped. TuxCare will make commercially reasonable efforts to adhere to the following guidelines:
+* **Response time.** Target response times depend on the support stage a package version sits in. TuxCare will make commercially reasonable efforts to adhere to the following guidelines.
 
-| Severity | Maintenance *(from upstream fix)* | Sustained *(from CVE publication)* | Endless Lifecycle Support *(from CVE publication)* |
-| :-- | :-: | :-: | :-: |
-| Critical (CVSS 9.0+) | 7 days | 14 days | 14 days |
-| High (CVSS 7.0–8.9) | 14 days | 14 days | 14 days |
-| Medium (CVSS 4.0–6.9) | 30 days | 60 days | 60 days |
-| Low (CVSS below 4.0) | 60 days | 90 days | 90 days |
+Each minor version of a package sits in one of three support stages. A version changes stage on an event, not after a set time:
 
-These cycles reflect the stages of a package's support lifecycle:
+* **Maintenance** — the default stage. Upstream still releases fixes, and TuxCare rebuilds them from source. Response times start from the upstream fix.
+* **Sustained** — upstream has stopped fixing, and TuxCare patches the version itself. A version enters this stage when upstream misses a CVE fix window, leaves a CVE from its own release notes unfixed, or goes 9 months without activity on that version. Response times start from CVE publication, once the CVE describes the issue in enough detail to reproduce it.
+* **Endless Lifecycle Support (ELS)** — TuxCare keeps patching a version that upstream has left behind. A version enters this stage after 3 full months in Sustained with no upstream activity, or on an upstream end-of-life date announced more than 3 months in advance.
 
-* **Maintenance** — upstream is actively releasing fixes (an upstream release within the last 180 days). Response times start from the upstream fix.
-* **Sustained** — once there have been 90 days with no upstream release, TuxCare maintains the package directly. Response times start from CVE publication.
-* **Endless Lifecycle Support (ELS)** — from day 181 of no upstream release onward, TuxCare provides continued patching under ELS. Response times start from CVE publication.
+| Severity | Maintenance *(from upstream fix)* | Sustained *(from CVE publication)* |
+| :-- | :-: | :-: |
+| Critical (CVSS 9.0+) | 7 days | 14 days |
+| High (CVSS 7.0–8.9) | 14 days | 14 days |
+| Medium (CVSS 4.0–6.9) | 30 days | 60 days |
+| Low (CVSS below 4.0) | 60 days | 90 days |
 
 ## Incident Reporting and Response Timeframe
 
