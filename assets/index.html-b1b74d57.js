@@ -1,0 +1,1 @@
+const e=JSON.parse('{"key":"v-ec0cad0c","path":"/enterprise-support-for-almalinux/fips/","title":"FIPS packages for AlmaLinux Community","lang":"en-US","frontmatter":{"head":[["link",{"rel":"canonical","href":"https://docs.tuxcare.com/enterprise-support-for-almalinux/fips/"}]]},"headers":[]}');export{e as data};
