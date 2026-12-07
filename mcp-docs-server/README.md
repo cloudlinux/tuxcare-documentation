@@ -1,9 +1,9 @@
 # TuxCare Docs MCP Server
 
-An MCP (Model Context Protocol) server that gives AI assistants in Cursor
-structured access to the TuxCare documentation. Instead of the AI reading
-files one by one, it gets purpose-built tools for searching, browsing, and
-understanding the full documentation tree.
+An MCP (Model Context Protocol) server that gives AI assistants in Cursor and
+Claude Code structured access to the TuxCare documentation. Instead of the AI
+reading files one by one, it gets purpose-built tools for searching, browsing,
+and understanding the full documentation tree.
 
 
 ## Why use it
@@ -24,16 +24,32 @@ understanding the full documentation tree.
 
 Prerequisites: Node.js 18+
 
+Nothing to install by hand. The server is already registered in the repository,
+once for each client:
+
+| Client | Config file |
+|---|---|
+| Cursor | `.cursor/mcp.json` |
+| Claude Code | `.mcp.json` (repository root) |
+
+Both start `mcp-docs-server/start.mjs`, which installs the server's
+dependencies on the first run and then hands over to `server.mjs`. If you
+change one config file, change the other.
+
+**Cursor.** Reload the window (Ctrl+Shift+P → "Developer: Reload Window"), then
+check **Cursor Settings → MCP**: `tuxcare-docs` should appear with a green
+status indicator.
+
+**Claude Code.** Start it from the repository root. On the first run it asks
+whether to approve the project MCP servers; approve `tuxcare-docs`. Run `/mcp`
+to check that the server is connected.
+
+To install the dependencies ahead of time, or after an install failed:
+
 ```bash
 cd mcp-docs-server
 npm install
 ```
-
-The `.cursor/mcp.json` in the repo root is already configured. After running
-`npm install`, reload Cursor (Ctrl+Shift+P → "Developer: Reload Window").
-
-Check **Cursor Settings → MCP** — `tuxcare-docs` should appear with a green
-status indicator.
 
 
 ## Available tools
@@ -132,7 +148,7 @@ Returns the full sidebar navigation configuration (`sidebar.ts`) as raw text.
 **Parameters:** none
 
 
-## Usage examples in Cursor
+## Usage examples
 
 Once the MCP is active, ask the AI things like:
 

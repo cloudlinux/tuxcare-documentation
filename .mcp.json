@@ -2,7 +2,7 @@
   "mcpServers": {
     "tuxcare-docs": {
       "command": "node",
-      "args": ["mcp-docs-server/server.mjs"]
+      "args": ["mcp-docs-server/start.mjs"]
     }
   }
 }
