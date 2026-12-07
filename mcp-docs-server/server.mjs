@@ -3,8 +3,12 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import { z } from "zod";
 import { readdir, readFile, stat } from "fs/promises";
 import { join, relative, resolve, isAbsolute, basename, dirname } from "path";
+import { fileURLToPath } from "url";
 
-const DOCS_ROOT = join(dirname(new URL(import.meta.url).pathname), "..", "docs");
+// fileURLToPath, not URL.pathname: pathname keeps percent-encoding ("%20" for
+// a space) and a leading "/" before a Windows drive letter, so the docs folder
+// is not found when the repository sits in such a path.
+const DOCS_ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "docs");
 
 const server = new McpServer({
   name: "tuxcare-docs",
