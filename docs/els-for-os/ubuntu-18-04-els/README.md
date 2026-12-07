@@ -64,8 +64,16 @@
 * ![](/images/shield-alert.webp) [OVAL](https://security.tuxcare.com/oval/els_os/ubuntu18.04els/oval.xml) — Open Vulnerability and Assessment Language (OVAL) security data
 * ![](/images/unlock-alt.webp) [CSAF](https://security.tuxcare.com/csaf/v2/els_os/ubuntu18.04els/) — Common Security Advisory Framework (CSAF) security advisories
 * ![](/images/eye.webp) [CVE Tracker](https://tuxcare.com/cve-tracker/?product=Ubuntu+18.04+ELS) — Track vulnerability fixes and updates
-* ![](/images/shield.webp) [Machine-Readable Security Data](/els-for-os/machine-readable-security-data/) — Errata, OVAL, CSAF
 * ![](/images/box.webp) [Supported packages list](https://tuxcare.com/cve-tracker/products/?product=Ubuntu+18.04+ELS) — Full list of packages covered by ELS
-* ![](/images/wrench.webp) [Managing the ELS repository](/els-for-os/managing-els-repository/) — Updates and other repository operations
 
 </WhatsNext>
+
+## Related pages
+
+<RelatedPages>
+
+* ![](/images/wrench.webp) [Managing the ELS repository](/els-for-os/managing-els-repository/) — Updates and other repository operations
+* ![](/images/shield.webp) [Machine-Readable Security Data](/els-for-os/machine-readable-security-data/) — Errata, OVAL and CSAF feeds
+* ![](/images/book-alt.webp) [Endless Lifecycle Support for OS](/els-for-os/) — Every distribution and version covered by ELS
+
+</RelatedPages>
