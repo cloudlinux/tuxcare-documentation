@@ -15,10 +15,13 @@ const here = dirname(fileURLToPath(import.meta.url));
 if (!existsSync(join(here, "node_modules", "@modelcontextprotocol", "sdk"))) {
   process.stderr.write("tuxcare-docs: installing dependencies...\n");
   // stdout is the MCP transport, so npm's own output goes to stderr (fd 2).
+  // shell on Windows: since Node 18.20.2 / 20.12.2 a .cmd file cannot be
+  // spawned without it (EINVAL). The arguments below are fixed, so there is
+  // nothing for the shell to interpret.
   const npm = spawnSync(
     process.platform === "win32" ? "npm.cmd" : "npm",
     ["install", "--no-audit", "--no-fund", "--loglevel=error"],
-    { cwd: here, stdio: ["ignore", 2, 2] },
+    { cwd: here, stdio: ["ignore", 2, 2], shell: process.platform === "win32" },
   );
   if (npm.status !== 0) {
     process.stderr.write(
