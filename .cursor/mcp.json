@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "tuxcare-docs": {
-      "command": "node",
-      "args": ["${workspaceFolder}/mcp-docs-server/start.mjs"]
-    }
-  }
-}
