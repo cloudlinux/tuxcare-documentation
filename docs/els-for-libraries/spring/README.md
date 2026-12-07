@@ -680,13 +680,13 @@ Optionally, you can consume ELS for Spring® through your own repository manager
 
 </WhatsNext>
 
-## Related pages
+## Related Pages
 
 <RelatedPages>
 
-* ![](/images/wrench.webp) [Managing the ELS repository](/els-for-libraries/managing-els-repository/#java) — Update an installed package and access source JARs in Nexus
-* ![](/images/shield.webp) [Machine-Readable Security Data](/els-for-libraries/machine-readable-security-data/) — SBOM, VEX and GPG signature verification
-* ![](/images/box.webp) [Java libraries](/els-for-libraries/java-libraries/) — Every Java library and version covered by ELS
+* ![](/images/wrench.webp) [Managing the ELS Repository](/els-for-libraries/managing-els-repository/#java) — Update an installed package and access source JARs in Nexus
+* ![](/images/shield.webp) [Machine-Readable Security Data](/els-for-libraries/machine-readable-security-data/) — Software Bill of Materials, exploitability status and GPG signature verification
+* ![](/images/box.webp) [Java Libraries](/els-for-libraries/java-libraries/) — Every Java library and version covered by ELS
 
 </RelatedPages>
 

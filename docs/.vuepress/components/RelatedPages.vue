@@ -12,8 +12,12 @@
                     three of them, and never a link that is already in
                     What's next.
 
-  The heading stays in markdown (## Related pages), as it does for What's next,
-  so it lands in the page outline and in the on-page table of contents.
+  The heading stays in markdown (## Related Pages), as it does for What's Next,
+  so it lands in the page outline and in the on-page table of contents. Title
+  Case, as TuxCare.Headings in styles/ requires of every heading.
+
+  Card labels repeat the target page's own title, so the label a reader clicks
+  is the title they land on.
 -->
 <template>
   <WhatsNext hide-title>
