@@ -558,6 +558,10 @@ $ oscap oval eval --report report.htm com.kernelcare.${ID}.${VERSION_ID}.xml
 
 KernelCare supports systems with Secure Boot enabled in UEFI firmware. The KernelCare Agent uses a certificate that must be added to the Secure Boot trust chain to sign kernel modules. You can use the automated setup method (recommended), which uses a certificate embedded in a Microsoft-signed helper binary, or manually add a public certificate to the MOK database.
 
+:::warning
+The certificate KernelCare has signed its kernel modules with since 2022 expires on 2027-01-13. To find out whether a host with Secure Boot enabled needs the certificate that replaces it, see [KernelCare key change on 2027-01-13](#kernelcare-key-change-on-2027-01-13).
+:::
+
 #### Automated Setup (Recommended)
 
 The automated setup method uses a Microsoft-signed helper binary that automatically injects the KernelCare certificate into the Secure Boot trust chain at boot time. This eliminates the need for manual MOK enrollment. The KernelCare Agent package (version 3.0-2 or later) includes this helper binary and a setup script that configures it.
@@ -580,6 +584,10 @@ The script verifies the EFI system partition and shim bootloader are present, th
 
 3. Reboot the system. The helper binary will automatically inject the certificate during the boot process.
 
+From KernelCare Agent 3.12-1, the helper binary carries two certificates: one valid until 2027-01-13 and one valid until 2032-01-13. The upgrade to 3.12-1, and every upgrade after it, updates a helper binary that `setup_kcare_certs.sh` installed earlier. Next to shim older than 16.0, the upgrade leaves the helper binary as it is and prints why. So does `setup_kcare_certs.sh` before 2027-01-13. See [KernelCare key change on 2027-01-13](#kernelcare-key-change-on-2027-01-13).
+
+On aarch64, the firmware must trust Microsoft UEFI CA 2023. The aarch64 helper binary is signed by that CA only.
+
 #### Manual Setup
 
 **Supported Distributions:**
@@ -588,16 +596,22 @@ This method of adding a certificate with `mokutil` is supported on systems that 
 
 If you need to set up the certificate manually or are using an older KernelCare Agent version:
 
-1. The latest KernelCare Agent package contains a public certificate at `/usr/libexec/kcare/kernelcare_pub.der`. For older versions, download it to that location:
+1. The KernelCare Agent package contains the public certificate valid until 2027-01-13 at `/usr/libexec/kcare/kernelcare_pub.der`. For older versions, download it to that location:
 
 ```bash
 curl -o /usr/libexec/kcare/kernelcare_pub.der https://patches.kernelcare.com/kernelcare_pub.der
 ```
 
-2. Use `mokutil` as root to add this MOK to the UEFI firmware:
+   The package does not contain the certificate valid until 2032-01-13. Download it next to the first one:
 
 ```bash
-$ mokutil --import /usr/libexec/kcare/kernelcare_pub.der
+curl -o /usr/libexec/kcare/kernelcare_pub_longterm_2032.der https://patches.kernelcare.com/kernelcare_pub_longterm_2032.der
+```
+
+2. Use `mokutil` as root to add both certificates to the UEFI firmware as MOKs:
+
+```bash
+$ mokutil --import /usr/libexec/kcare/kernelcare_pub.der /usr/libexec/kcare/kernelcare_pub_longterm_2032.der
  input password:
  input password again:
 ```
@@ -641,7 +655,76 @@ $ dmesg | grep -i 'cloud linux'
 [   0.722149] EFI: Loaded cert 'Cloud Linux Software, Inc: Kernel Module Signing Key: 12ff0613c0f80cfba3b2f8eba71ebc27c5a76170' linked to '.system_keyring'
 ```
 
+The line for the certificate valid until 2032-01-13 ends with `9235c13576ad2fd2ae6d3b939c981b0a53fff84b`.
+
+To see which KernelCare keys the running kernel trusts, and what to do if one is missing, run as root (KernelCare Agent 3.12-1 or later):
+
+```bash
+$ /usr/share/kcare/secure_boot/setup_kcare_certs.sh --info
+```
+
 After successful verification, KernelCare should be able to apply patches as usual on systems with Secure Boot enabled. 
+
+#### KernelCare key change on 2027-01-13
+
+The certificate KernelCare has signed its kernel modules with since 2022 expires on 2027-01-13 at 16:28:50 UTC. A certificate valid until 2032-01-13 replaces it. KernelCare kernel modules are signed with both keys, so a kernel that trusts either key loads them. Prepare each host with Secure Boot enabled to trust the key valid until 2032-01-13.
+
+| | Key valid until 2027-01-13 | Key valid until 2032-01-13 |
+|-|-|-|
+| Certificate | [kernelcare_pub.der](https://patches.kernelcare.com/kernelcare_pub.der) | [kernelcare_pub_longterm_2032.der](https://patches.kernelcare.com/kernelcare_pub_longterm_2032.der) |
+| Valid | 2022-01-14 to 2027-01-13 | 2027-01-13 to 2032-01-13 |
+| Serial number | `98343425306d74a6` | `02` |
+| Subject key identifier | `12ff0613c0f80cfba3b2f8eba71ebc27c5a76170` | `9235c13576ad2fd2ae6d3b939c981b0a53fff84b` |
+
+A host needs no change in these cases:
+
+* **Secure Boot is disabled.**
+* **The host runs an AlmaLinux 8 or 9 kernel.** AlmaLinux signs KernelCare modules for these kernels with its own key, which the kernels already trust.
+
+**A host with an AlmaLinux 10 kernel needs only the latest patches.** New KernelCare patchsets for AlmaLinux 10 are signed with the AlmaLinux key too. To replace the modules the host downloaded before, run as root:
+
+```bash
+$ kcarectl --update
+```
+
+On every other host with Secure Boot enabled:
+
+1. Update the KernelCare Agent to version 3.12-1 or later.
+
+2. Run as root:
+
+```bash
+$ /usr/share/kcare/secure_boot/setup_kcare_certs.sh --info
+```
+
+   `--info` ends with a **What to do** section for this host: follow it. `--info` changes nothing. Before that section, it shows:
+
+   * whether Secure Boot is on;
+   * which KernelCare keys the running kernel trusts;
+   * the version of each shim, and the KernelCare keys it loads at boot.
+
+The **What to do** section depends on how the host trusts KernelCare modules:
+
+* **Automated setup, shim 16.0 or later: reboot.** The package upgrade has already replaced the helper binary next to shim with one that carries both keys. After the reboot, the kernel trusts the key valid until 2032-01-13. If you can, reboot before 2027-01-13.
+
+* **Automated setup, shim older than 16.0: update shim, or wait for 2027-01-13.** Shim older than 16.0 loads only the first certificate of the helper binary. In the new helper binary, the first certificate is the key valid until 2032-01-13, and that key is valid only from 2027-01-13. Before that date, a kernel that trusts only that key loads no KernelCare modules. So the package upgrade leaves the old helper binary in place and prints a warning. Do one of the following:
+
+  * **Update shim** to 16.0 or later from your distribution. Then run as root, and reboot:
+
+    ```bash
+    $ /usr/share/kcare/secure_boot/setup_kcare_certs.sh
+    ```
+
+  * **Wait for 2027-01-13.** On or after that date, run as root, then reboot:
+
+    ```bash
+    $ kcarectl --update
+    $ /usr/share/kcare/secure_boot/setup_kcare_certs.sh --force
+    ```
+
+  On such a host, do not run `setup_kcare_certs.sh --force` before 2027-01-13: until then, the key valid until 2032-01-13 is not valid yet. `kcarectl --update` downloads the latest KernelCare modules, which are signed with both keys. A module the host downloaded earlier may be signed with the key valid until 2027-01-13 only, and the kernel does not trust that key after the reboot.
+
+* **Manual setup (MOK): enroll the certificate valid until 2032-01-13 too.** Follow [Manual Setup](#manual-setup) with `kernelcare_pub_longterm_2032.der`: import it with `mokutil --import`, reboot, and confirm the enrollment in the MOK manager. Keep the certificate valid until 2027-01-13 enrolled.
 
 #### Live patching and FIPS compliance
 
