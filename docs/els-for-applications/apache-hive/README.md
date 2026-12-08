@@ -5,7 +5,7 @@ The ELS for Apache Hive service provides solutions for organizations that are no
 
 ## Supported Versions
 
-* Apache Hive 2.3.9
+* Apache Hive 2.3.9, 3.1.3
 
 ## Installation
 

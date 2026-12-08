@@ -8,7 +8,7 @@ TuxCare's Endless Lifecycle Support (ELS) for Apache Kafka® provides security p
 
 ## Supported Versions
 
-* Apache Kafka® 2.8.2, 3.2.2, 3.2.3, 3.7.1
+* Apache Kafka® 2.8.2, 3.1.0, 3.2.1, 3.2.2, 3.2.3, 3.3.1, 3.6.0, 3.7.0, 3.7.1, 3.9.2
 
 ## Installation
 
