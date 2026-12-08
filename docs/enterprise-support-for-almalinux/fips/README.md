@@ -49,3 +49,12 @@ And to revert:
 ```text
 # dnf config-manager --save --setopt="tuxcare-fips-community.priority="
 ```
+
+## Related Pages
+
+<RelatedPages>
+
+* ![](/images/shield.webp) [TuxCare Enterprise Support](/enterprise-support-for-almalinux/) — Vetted AlmaLinux and Rocky Linux updates with FIPS 140-3 compliance
+* ![](/images/book-alt.webp) [TuxCare](/tuxcare/) — What the TuxCare services cover across your Linux and open-source stack
+
+</RelatedPages>

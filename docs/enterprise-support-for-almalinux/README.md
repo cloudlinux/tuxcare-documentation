@@ -833,3 +833,13 @@ Essential Support customers can upgrade to a new minor version, for example from
 # echo 9.7 > /etc/dnf/vars/tuxcare_releasever
 # dnf upgrade
 ```
+
+## Related Pages
+
+<RelatedPages>
+
+* ![](/images/shield.webp) [FIPS packages for AlmaLinux Community](/enterprise-support-for-almalinux/fips/) — Install the FIPS 140-3 validated modules for AlmaLinux and Rocky Linux 9.6
+* ![](/images/clipboard-notes.webp) [Service Descriptions](/service-descriptions/) — What Essential and Enhanced Support include
+* ![](/images/book-alt.webp) [TuxCare](/tuxcare/) — What the TuxCare services cover across your Linux and open-source stack
+
+</RelatedPages>

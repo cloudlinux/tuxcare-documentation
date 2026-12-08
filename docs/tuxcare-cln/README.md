@@ -398,3 +398,12 @@ It is possible to set reports receiving for an account to the desired email addr
 ![Reports page with the Add Config button and a report configuration showing product, emails, frequency and active status](/images/reports.png)
 
 To add a new report configuration, click _Add config_.
+
+## Related Pages
+
+<RelatedPages>
+
+* ![](/images/book-alt.webp) [TuxCare](/tuxcare/) — What the TuxCare services cover across your Linux and open-source stack
+* ![](/images/clipboard-notes.webp) [Service Descriptions](/service-descriptions/) — What Essential and Enhanced Support include
+
+</RelatedPages>

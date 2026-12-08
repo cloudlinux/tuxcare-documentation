@@ -134,3 +134,13 @@ bash install-ubuntu20.04-els-repo.sh --delete
 </template>
 
 </TableTabs>
+
+## Related Pages
+
+<RelatedPages>
+
+* ![](/images/shield.webp) [Machine-Readable Security Data](/els-for-os/machine-readable-security-data/) — Errata, OVAL and CSAF feeds
+* ![](/images/book-alt.webp) [Tracking Security Updates](/els-for-os/tracking-security-updates/) — Email subscription and RSS feeds for new fixes
+* ![](/images/book-alt.webp) [ELS for Operating Systems](/els-for-os/) — Every distribution and version covered by ELS
+
+</RelatedPages>

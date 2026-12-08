@@ -73,3 +73,13 @@ TuxCare provides source code for patched applications in the [Nexus repository](
 :::tip
 If a source archive is not available for a specific package, request it through the [TuxCare Support Portal](https://tuxcare.com/support-portal/).
 :::
+
+## Related Pages
+
+<RelatedPages>
+
+* ![](/images/shield.webp) [Machine-Readable Security Data](/els-for-applications/machine-readable-security-data/) — Software Bill of Materials, exploitability status and GPG signature verification
+* ![](/images/book-alt.webp) [Tracking Security Updates](/els-for-applications/tracking-security-updates/) — Email subscription and RSS feeds for new fixes
+* ![](/images/book-alt.webp) [ELS for Applications](/els-for-applications/) — Every application and version covered by ELS
+
+</RelatedPages>

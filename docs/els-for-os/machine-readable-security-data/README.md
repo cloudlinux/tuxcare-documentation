@@ -455,3 +455,13 @@ Forward `/var/log/tuxcare-integrity.log` (or the `tuxcare-integrity` journald
 tag) to your central log collector or SIEM so integrity violations are alerted on
 and retained under your standard log-retention policy.
 :::
+
+## Related Pages
+
+<RelatedPages>
+
+* ![](/images/wrench.webp) [Managing the ELS Repository](/els-for-os/managing-els-repository/) — Updates and other repository operations
+* ![](/images/book-alt.webp) [Tracking Security Updates](/els-for-os/tracking-security-updates/) — Email subscription and RSS feeds for new fixes
+* ![](/images/book-alt.webp) [ELS for Operating Systems](/els-for-os/) — Every distribution and version covered by ELS
+
+</RelatedPages>

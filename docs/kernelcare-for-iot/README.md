@@ -12,3 +12,12 @@ For the list of supported distributions and chipsets, [visit this page](https://
 * KernelCare does all of this instantly, automatically, and without service interruptions.
 
 For more information about KernelCare for IOT, [visit this page](https://tuxcare.com/live-patching-services/kernelcare-iot/).
+
+## Related Pages
+
+<RelatedPages>
+
+* ![](/images/bolt.webp) [KernelCare](/live-patching-services/) — Live patches for the Linux kernel and, with an add-on, critical userspace components
+* ![](/images/book-alt.webp) [TuxCare](/tuxcare/) — What the TuxCare services cover across your Linux and open-source stack
+
+</RelatedPages>

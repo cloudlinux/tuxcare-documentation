@@ -37,3 +37,13 @@ To change or cancel a subscription, use the **Unsubscribe** section on the same 
 ## RSS
 
 Instead of email, you can follow updates through the RSS feeds that the CVE Tracker publishes. The CVEs, Fixes and Products views each offer an RSS export alongside CSV and JSON, and the feed keeps whatever filters you set on screen — so set the filters for the applications you run, copy the export address, and follow it from a feed reader or a script.
+
+## Related Pages
+
+<RelatedPages>
+
+* ![](/images/wrench.webp) [Managing the ELS Repository](/els-for-applications/managing-els-repository/) — Update to a newer version of a patched application
+* ![](/images/shield.webp) [Machine-Readable Security Data](/els-for-applications/machine-readable-security-data/) — Software Bill of Materials, exploitability status and GPG signature verification
+* ![](/images/book-alt.webp) [ELS for Applications](/els-for-applications/) — Every application and version covered by ELS
+
+</RelatedPages>

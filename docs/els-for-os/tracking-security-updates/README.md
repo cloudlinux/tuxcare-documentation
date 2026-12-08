@@ -49,3 +49,13 @@ Instead of email, you can follow updates through the RSS feeds that the CVE Trac
 publishes. The CVEs, Fixes and Products views each offer an RSS export alongside CSV and JSON,
 and the feed keeps whatever filters you set on screen — so set the filters for the products
 you run, copy the export address, and follow it from a feed reader or a script.
+
+## Related Pages
+
+<RelatedPages>
+
+* ![](/images/wrench.webp) [Managing the ELS Repository](/els-for-os/managing-els-repository/) — Updates and other repository operations
+* ![](/images/shield.webp) [Machine-Readable Security Data](/els-for-os/machine-readable-security-data/) — Errata, OVAL and CSAF feeds
+* ![](/images/book-alt.webp) [ELS for Operating Systems](/els-for-os/) — Every distribution and version covered by ELS
+
+</RelatedPages>

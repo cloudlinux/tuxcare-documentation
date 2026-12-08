@@ -51,3 +51,12 @@ TuxCare provides technical support according to the:
 * The **.NET-specific** [support policy](https://tuxcare.com/TuxCare-els-windows-support-policy.pdf).
 
 It delivers 24/7/365 access to TuxCare’s support team through the [TuxCare Support Portal](https://tuxcare.com/support-portal/) and to TuxCare’s online knowledge base.
+
+## Related Pages
+
+<RelatedPages>
+
+* ![](/images/shield.webp) [Machine-Readable Security Data](/els-for-runtimes/machine-readable-security-data/) — Errata, OVAL and CSAF feeds
+* ![](/images/book-alt.webp) [Tracking Security Updates](/els-for-runtimes/tracking-security-updates/) — Email subscription and RSS feeds for new fixes
+
+</RelatedPages>
