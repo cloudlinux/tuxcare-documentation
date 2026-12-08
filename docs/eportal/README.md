@@ -2063,3 +2063,12 @@ If you experience problems configuring the patch source or have problems accessi
 
 The above command will create an archive with the collected data and output the path to it.
 You can inspect the contents of the archive if necessary and then send it to the support team.
+
+## Related Pages
+
+<RelatedPages>
+
+* ![](/images/bolt.webp) [KernelCare](/live-patching-services/) — Live patches for the Linux kernel
+* ![](/images/wrench.webp) [ePortal API](/eportal-api/) — Endpoints for servers, hosts and feeds
+
+</RelatedPages>

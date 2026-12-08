@@ -44,3 +44,11 @@ Guide: **[Install the CLI](https://sc.tuxcare.cloud/guide/install)**, **[CI/CD](
 * ![](/images/shield-alert.webp) [VEX feed](https://security.tuxcare.com/vex/cyclonedx/) — Vulnerability Exploitability eXchange feed
 
 </WhatsNext>
+
+## Related Pages
+
+<RelatedPages>
+
+* ![](/images/book-alt.webp) [SecureChain](/securechain/) — Signed, continuously patched open-source packages
+
+</RelatedPages>

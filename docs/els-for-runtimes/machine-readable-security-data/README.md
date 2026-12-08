@@ -358,3 +358,12 @@ journalctl -t tuxcare-integrity
 ```
 
 Run the wrapper from your normal update mechanism (interactively, from cron, or from configuration management) instead of calling the package manager directly. Every blocked installation is then captured in `/var/log/tuxcare-integrity.log` (or the journal), regardless of when or how the update started, giving administrators a durable, reviewable record of integrity violations.
+
+## Related Pages
+
+<RelatedPages>
+
+* ![](/images/book-alt.webp) [Tracking Security Updates](/els-for-runtimes/tracking-security-updates/) — Email and RSS notifications for new fixes
+* ![](/images/book-alt.webp) [ELS for Runtimes](/els-for-runtimes/) — Every runtime and version covered by ELS
+
+</RelatedPages>

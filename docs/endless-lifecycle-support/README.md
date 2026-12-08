@@ -17,3 +17,13 @@ Explore TuxCare’s Endless Lifecycle Support Portfolio:
 * **Endless Lifecycle Support for Applications**
 
   Ensure your EOL apps stay secure and operational while avoiding outages, broken workflows, and code rewrites. [Learn more](/els-for-applications/).
+
+## Related Pages
+
+<RelatedPages>
+
+* ![](/images/book-alt.webp) [TuxCare](/tuxcare/) — The TuxCare services and what each one covers
+* ![](/images/bolt.webp) [KernelCare](/live-patching-services/) — Live patches for the Linux kernel
+* ![](/images/shield.webp) [SecureChain](/securechain/) — Signed, continuously patched open-source packages
+
+</RelatedPages>

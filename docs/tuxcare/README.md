@@ -21,3 +21,13 @@ TuxCare's SecureChain, Endless Lifecycle Support and KernelCare keep your open-s
   A TuxCare-vetted repository of AlmaLinux and Rocky Linux updates provides 16 years of support coverage, with an extended lifecycle that adds FIPS-compliant security patches for select minor versions. Support is available as pay-as-you-go hourly bundles, instead of costly upfront support package fees.
 
   Users requiring FIPS-certified Linux deployments can download and install the [Community FIPS packages for AlmaLinux 9.2](https://docs.tuxcare.com/enterprise-support-for-almalinux/fips/) (kernel and openssl) for free for non-commercial use. Commercial applications should use the [Extended Security Updates](https://docs.tuxcare.com/enterprise-support-for-almalinux/#extended-security-updates) product, which offers the full suite of five FIPS 140-3 modules (kernel, openssl, libcrypt, nss and gnutls), FIPS-compliant security updates, and technical support.
+
+## Related Pages
+
+<RelatedPages>
+
+* ![](/images/book-alt.webp) [Endless Lifecycle Support](/endless-lifecycle-support/) — Operating Systems, Language Ecosystems, Runtimes and Applications
+* ![](/images/bolt.webp) [KernelCare](/live-patching-services/) — Live patches for the Linux kernel
+* ![](/images/shield.webp) [SecureChain](/securechain/) — Signed, continuously patched open-source packages
+
+</RelatedPages>

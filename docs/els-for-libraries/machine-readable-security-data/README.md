@@ -520,3 +520,13 @@ journalctl -t tuxcare-integrity
 :::tip
 Forward `/var/log/tuxcare-integrity.log` (or the `tuxcare-integrity` journald tag) to your central log collector or SIEM so that it alerts on integrity violations and retains them under your standard log-retention policy.
 :::
+
+## Related Pages
+
+<RelatedPages>
+
+* ![](/images/wrench.webp) [Managing the ELS Repository](/els-for-libraries/managing-els-repository/) — Upgrade an installed package, and get source archives
+* ![](/images/book-alt.webp) [Tracking Security Updates](/els-for-libraries/tracking-security-updates/) — Email and RSS notifications for new fixes
+* ![](/images/book-alt.webp) [ELS for Language Ecosystems](/els-for-libraries/) — Every ecosystem, package and version covered by ELS
+
+</RelatedPages>

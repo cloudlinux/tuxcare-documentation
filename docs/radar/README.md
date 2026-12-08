@@ -183,3 +183,13 @@ tuxcare-radar securescan --config /etc/tuxcare-radar/radar.yaml
 ```
 
 Then visit [https://radar.tuxcare.com](https://radar.tuxcare.com/) (US) or [https://eu.radar.tuxcare.com](https://eu.radar.tuxcare.com/) (EU) to view the results.
+
+## Related Pages
+
+<RelatedPages>
+
+* ![](/images/box.webp) [ePortal](/eportal/) — KernelCare patch management, on-premises or in the cloud
+* ![](/images/bolt.webp) [KernelCare](/live-patching-services/) — Live patches for the Linux kernel
+* ![](/images/book-alt.webp) [Endless Lifecycle Support](/endless-lifecycle-support/) — Operating Systems, Language Ecosystems, Runtimes and Applications
+
+</RelatedPages>

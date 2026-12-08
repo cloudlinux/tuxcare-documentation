@@ -1558,3 +1558,11 @@ The list of vulnerabilities addressed by system live patching (LibCare) is avail
 /var/cache/kcare/libcare_cvelist
 ```
 
+## Related Pages
+
+<RelatedPages>
+
+* ![](/images/box.webp) [ePortal](/eportal/) — KernelCare patch management, on-premises or in the cloud
+* ![](/images/bolt.webp) [KernelCare for IOT](/kernelcare-for-iot/) — Live patching for ARM64-based embedded systems
+
+</RelatedPages>

@@ -751,3 +751,12 @@ bolt plan run eportal_puppet::unregister_server -t 192.168.246.110
 ```
 
 This can be called during machine tear down to properly remove the server from ePortal.
+
+## Related Pages
+
+<RelatedPages>
+
+* ![](/images/box.webp) [ePortal](/eportal/) — KernelCare patch management, on-premises or in the cloud
+* ![](/images/bolt.webp) [KernelCare](/live-patching-services/) — Live patches for the Linux kernel
+
+</RelatedPages>
