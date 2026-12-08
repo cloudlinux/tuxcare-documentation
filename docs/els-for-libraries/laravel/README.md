@@ -189,7 +189,7 @@ This allows Composer to fall back to Packagist for packages not available in the
 
 * ![](/images/wrench.webp) [Managing the ELS Repository](/els-for-libraries/managing-els-repository/#PHP) — Upgrade a Composer package to a newer TuxCare release
 * ![](/images/shield.webp) [Machine-Readable Security Data](/els-for-libraries/machine-readable-security-data/) — Software Bill of Materials, exploitability status and GPG signature verification
-* ![](/images/book-alt.webp) [Tracking Security Updates](/els-for-libraries/tracking-security-updates/) — Email subscription and RSS feeds for new fixes
+* ![](/images/book-alt.webp) [Endless Lifecycle Support for Language Ecosystems](/els-for-libraries/) — Every ecosystem, package and version covered by ELS
 
 </RelatedPages>
 

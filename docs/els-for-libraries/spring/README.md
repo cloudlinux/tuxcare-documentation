@@ -686,7 +686,7 @@ Optionally, you can consume ELS for Spring® through your own repository manager
 
 * ![](/images/wrench.webp) [Managing the ELS Repository](/els-for-libraries/managing-els-repository/#java) — Update an installed package and access source JARs in Nexus
 * ![](/images/shield.webp) [Machine-Readable Security Data](/els-for-libraries/machine-readable-security-data/) — Software Bill of Materials, exploitability status and GPG signature verification
-* ![](/images/box.webp) [Java Libraries](/els-for-libraries/java-libraries/) — Every Java library and version covered by ELS
+* ![](/images/book-alt.webp) [Endless Lifecycle Support for Language Ecosystems](/els-for-libraries/) — Every ecosystem, package and version covered by ELS
 
 </RelatedPages>
 
