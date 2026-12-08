@@ -1562,8 +1562,7 @@ The list of vulnerabilities addressed by system live patching (LibCare) is avail
 
 <RelatedPages>
 
-* ![](/images/box.webp) [ePortal](/eportal/) — The web console for KernelCare live patch management, on-premises or in the cloud
-* ![](/images/bolt.webp) [KernelCare for IOT](/kernelcare-for-iot/) — Live security patching for ARM64-based embedded systems
-* ![](/images/eye.webp) [TuxCare Radar](/radar/) — A vulnerability scanner for Linux, integrated with live patching and ELS
+* ![](/images/box.webp) [ePortal](/eportal/) — KernelCare patch management, on-premises or in the cloud
+* ![](/images/bolt.webp) [KernelCare for IOT](/kernelcare-for-iot/) — Live patching for ARM64-based embedded systems
 
 </RelatedPages>

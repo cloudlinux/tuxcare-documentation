@@ -403,7 +403,7 @@ To add a new report configuration, click _Add config_.
 
 <RelatedPages>
 
-* ![](/images/book-alt.webp) [TuxCare](/tuxcare/) — What the TuxCare services cover across your Linux and open-source stack
+* ![](/images/book-alt.webp) [TuxCare](/tuxcare/) — The TuxCare services and what each one covers
 * ![](/images/clipboard-notes.webp) [Service Descriptions](/service-descriptions/) — What Essential and Enhanced Support include
 
 </RelatedPages>

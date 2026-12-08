@@ -363,7 +363,7 @@ Run the wrapper from your normal update mechanism (interactively, from cron, or 
 
 <RelatedPages>
 
-* ![](/images/book-alt.webp) [Tracking Security Updates](/els-for-runtimes/tracking-security-updates/) — Email subscription and RSS feeds for new fixes
+* ![](/images/book-alt.webp) [Tracking Security Updates](/els-for-runtimes/tracking-security-updates/) — Email and RSS notifications for new fixes
 * ![](/images/book-alt.webp) [ELS for Runtimes](/els-for-runtimes/) — Every runtime and version covered by ELS
 
 </RelatedPages>

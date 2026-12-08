@@ -315,8 +315,8 @@ Forward `/var/log/tuxcare-integrity.log` (or the `tuxcare-integrity` journald ta
 
 <RelatedPages>
 
-* ![](/images/wrench.webp) [Managing the ELS Repository](/els-for-applications/managing-els-repository/) — Update to a newer version of a patched application
-* ![](/images/book-alt.webp) [Tracking Security Updates](/els-for-applications/tracking-security-updates/) — Email subscription and RSS feeds for new fixes
+* ![](/images/wrench.webp) [Managing the ELS Repository](/els-for-applications/managing-els-repository/) — Upgrade to a newer version, and get source code
+* ![](/images/book-alt.webp) [Tracking Security Updates](/els-for-applications/tracking-security-updates/) — Email and RSS notifications for new fixes
 * ![](/images/book-alt.webp) [ELS for Applications](/els-for-applications/) — Every application and version covered by ELS
 
 </RelatedPages>

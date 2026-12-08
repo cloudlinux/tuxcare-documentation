@@ -55,7 +55,7 @@
 
 <RelatedPages>
 
-* ![](/images/wrench.webp) [Managing the ELS Repository](/els-for-os/managing-els-repository/) — Updates and other repository operations
+* ![](/images/wrench.webp) [Managing the ELS Repository](/els-for-os/managing-els-repository/) — Update packages, or remove the repository
 * ![](/images/shield.webp) [Machine-Readable Security Data](/els-for-os/machine-readable-security-data/) — Errata, OVAL and CSAF feeds
 * ![](/images/book-alt.webp) [ELS for Operating Systems](/els-for-os/) — Every distribution and version covered by ELS
 

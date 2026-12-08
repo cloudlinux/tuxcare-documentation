@@ -2068,8 +2068,7 @@ You can inspect the contents of the archive if necessary and then send it to the
 
 <RelatedPages>
 
-* ![](/images/bolt.webp) [KernelCare](/live-patching-services/) — Live patches for the Linux kernel and, with an add-on, critical userspace components
-* ![](/images/wrench.webp) [ePortal API](/eportal-api/) — Drive ePortal from your own scripts and tooling
-* ![](/images/eye.webp) [TuxCare Radar](/radar/) — A vulnerability scanner for Linux, integrated with live patching and ELS
+* ![](/images/bolt.webp) [KernelCare](/live-patching-services/) — Live patches for the Linux kernel
+* ![](/images/wrench.webp) [ePortal API](/eportal-api/) — Endpoints for servers, hosts and feeds
 
 </RelatedPages>

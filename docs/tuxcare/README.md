@@ -26,8 +26,8 @@ TuxCare's SecureChain, Endless Lifecycle Support and KernelCare keep your open-s
 
 <RelatedPages>
 
-* ![](/images/book-alt.webp) [Endless Lifecycle Support](/endless-lifecycle-support/) — The ELS portfolio: operating systems, language ecosystems, runtimes and applications
-* ![](/images/bolt.webp) [KernelCare](/live-patching-services/) — Live patches for the Linux kernel and, with an add-on, critical userspace components
-* ![](/images/shield.webp) [SecureChain](/securechain/) — Verified, signed and continuously patched open-source packages from a TuxCare-managed registry
+* ![](/images/book-alt.webp) [Endless Lifecycle Support](/endless-lifecycle-support/) — Operating Systems, Language Ecosystems, Runtimes and Applications
+* ![](/images/bolt.webp) [KernelCare](/live-patching-services/) — Live patches for the Linux kernel
+* ![](/images/shield.webp) [SecureChain](/securechain/) — Signed, continuously patched open-source packages
 
 </RelatedPages>

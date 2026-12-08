@@ -32,6 +32,6 @@ A dedicated Technical Account Manager (dTAM) is an extension to TuxCare products
 <RelatedPages>
 
 * ![](/images/clipboard-notes.webp) [Service Descriptions](/service-descriptions/) — What Essential and Enhanced Support include
-* ![](/images/shield.webp) [TuxCare Enterprise Support](/enterprise-support-for-almalinux/) — Vetted AlmaLinux and Rocky Linux updates with FIPS 140-3 compliance
+* ![](/images/shield.webp) [TuxCare Enterprise Support](/enterprise-support-for-almalinux/) — Vetted AlmaLinux and Rocky Linux updates, with FIPS 140-3
 
 </RelatedPages>

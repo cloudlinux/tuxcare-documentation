@@ -90,7 +90,9 @@ It delivers 24/7/365 access to TuxCare's support team through the [TuxCare Suppo
 
 <RelatedPages>
 
-* ![](/images/box.webp) [TuxCare Pulse and the tuxcarectl CLI](/securechain/cli/) — The portal and the CLI you use with SecureChain
+* ![](/images/box.webp) [TuxCare Pulse and the tuxcarectl CLI](/securechain/cli/) — The portal and CLI for SecureChain
+* ![](/images/book-alt.webp) [ELS for Operating Systems](/els-for-os/) — Every distribution and version covered by ELS
+* ![](/images/book-alt.webp) [ELS for Runtimes](/els-for-runtimes/) — Every runtime and version covered by ELS
 
 </RelatedPages>
 

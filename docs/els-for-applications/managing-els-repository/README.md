@@ -78,8 +78,8 @@ If a source archive is not available for a specific package, request it through 
 
 <RelatedPages>
 
-* ![](/images/shield.webp) [Machine-Readable Security Data](/els-for-applications/machine-readable-security-data/) — Software Bill of Materials, exploitability status and GPG signature verification
-* ![](/images/book-alt.webp) [Tracking Security Updates](/els-for-applications/tracking-security-updates/) — Email subscription and RSS feeds for new fixes
+* ![](/images/shield.webp) [Machine-Readable Security Data](/els-for-applications/machine-readable-security-data/) — Package inventory, exploitability data and GPG signatures
+* ![](/images/book-alt.webp) [Tracking Security Updates](/els-for-applications/tracking-security-updates/) — Email and RSS notifications for new fixes
 * ![](/images/book-alt.webp) [ELS for Applications](/els-for-applications/) — Every application and version covered by ELS
 
 </RelatedPages>

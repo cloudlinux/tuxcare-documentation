@@ -49,6 +49,6 @@ Guide: **[Install the CLI](https://sc.tuxcare.cloud/guide/install)**, **[CI/CD](
 
 <RelatedPages>
 
-* ![](/images/book-alt.webp) [SecureChain](/securechain/) — What SecureChain covers and how it is built
+* ![](/images/book-alt.webp) [SecureChain](/securechain/) — Signed, continuously patched open-source packages
 
 </RelatedPages>

@@ -50,8 +50,8 @@ TuxCare provides technical support according to the [support policy](https://tux
 
 <RelatedPages>
 
-* ![](/images/wrench.webp) [Managing the ELS Repository](/els-for-applications/managing-els-repository/) — Update to a newer version of a patched application
-* ![](/images/shield.webp) [Machine-Readable Security Data](/els-for-applications/machine-readable-security-data/) — Software Bill of Materials, exploitability status and GPG signature verification
-* ![](/images/book-alt.webp) [Tracking Security Updates](/els-for-applications/tracking-security-updates/) — Email subscription and RSS feeds for new fixes
+* ![](/images/wrench.webp) [Managing the ELS Repository](/els-for-applications/managing-els-repository/) — Upgrade to a newer version, and get source code
+* ![](/images/shield.webp) [Machine-Readable Security Data](/els-for-applications/machine-readable-security-data/) — Package inventory, exploitability data and GPG signatures
+* ![](/images/book-alt.webp) [Tracking Security Updates](/els-for-applications/tracking-security-updates/) — Email and RSS notifications for new fixes
 
 </RelatedPages>

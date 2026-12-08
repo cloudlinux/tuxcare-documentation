@@ -17,7 +17,7 @@ For more information about KernelCare for IOT, [visit this page](https://tuxcare
 
 <RelatedPages>
 
-* ![](/images/bolt.webp) [KernelCare](/live-patching-services/) — Live patches for the Linux kernel and, with an add-on, critical userspace components
-* ![](/images/book-alt.webp) [TuxCare](/tuxcare/) — What the TuxCare services cover across your Linux and open-source stack
+* ![](/images/bolt.webp) [KernelCare](/live-patching-services/) — Live patches for the Linux kernel
+* ![](/images/book-alt.webp) [TuxCare](/tuxcare/) — The TuxCare services and what each one covers
 
 </RelatedPages>

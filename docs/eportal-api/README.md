@@ -756,7 +756,7 @@ This can be called during machine tear down to properly remove the server from e
 
 <RelatedPages>
 
-* ![](/images/box.webp) [ePortal](/eportal/) — The web console for KernelCare live patch management, on-premises or in the cloud
-* ![](/images/bolt.webp) [KernelCare](/live-patching-services/) — Live patches for the Linux kernel and, with an add-on, critical userspace components
+* ![](/images/box.webp) [ePortal](/eportal/) — KernelCare patch management, on-premises or in the cloud
+* ![](/images/bolt.webp) [KernelCare](/live-patching-services/) — Live patches for the Linux kernel
 
 </RelatedPages>

@@ -54,7 +54,7 @@ And to revert:
 
 <RelatedPages>
 
-* ![](/images/shield.webp) [TuxCare Enterprise Support](/enterprise-support-for-almalinux/) — Vetted AlmaLinux and Rocky Linux updates with FIPS 140-3 compliance
-* ![](/images/book-alt.webp) [TuxCare](/tuxcare/) — What the TuxCare services cover across your Linux and open-source stack
+* ![](/images/shield.webp) [TuxCare Enterprise Support](/enterprise-support-for-almalinux/) — Vetted AlmaLinux and Rocky Linux updates, with FIPS 140-3
+* ![](/images/book-alt.webp) [TuxCare](/tuxcare/) — The TuxCare services and what each one covers
 
 </RelatedPages>

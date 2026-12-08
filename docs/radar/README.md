@@ -188,8 +188,8 @@ Then visit [https://radar.tuxcare.com](https://radar.tuxcare.com/) (US) or [http
 
 <RelatedPages>
 
-* ![](/images/box.webp) [ePortal](/eportal/) — The web console for KernelCare live patch management, on-premises or in the cloud
-* ![](/images/bolt.webp) [KernelCare](/live-patching-services/) — Live patches for the Linux kernel and, with an add-on, critical userspace components
-* ![](/images/book-alt.webp) [Endless Lifecycle Support](/endless-lifecycle-support/) — The ELS portfolio: operating systems, language ecosystems, runtimes and applications
+* ![](/images/box.webp) [ePortal](/eportal/) — KernelCare patch management, on-premises or in the cloud
+* ![](/images/bolt.webp) [KernelCare](/live-patching-services/) — Live patches for the Linux kernel
+* ![](/images/book-alt.webp) [Endless Lifecycle Support](/endless-lifecycle-support/) — Operating Systems, Language Ecosystems, Runtimes and Applications
 
 </RelatedPages>

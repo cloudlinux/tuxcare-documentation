@@ -57,6 +57,6 @@ It delivers 24/7/365 access to TuxCare’s support team through the [TuxCare Sup
 <RelatedPages>
 
 * ![](/images/shield.webp) [Machine-Readable Security Data](/els-for-runtimes/machine-readable-security-data/) — Errata, OVAL and CSAF feeds
-* ![](/images/book-alt.webp) [Tracking Security Updates](/els-for-runtimes/tracking-security-updates/) — Email subscription and RSS feeds for new fixes
+* ![](/images/book-alt.webp) [Tracking Security Updates](/els-for-runtimes/tracking-security-updates/) — Email and RSS notifications for new fixes
 
 </RelatedPages>

@@ -152,7 +152,7 @@ TuxCare provides additional security support for Ruby versions after the end of 
 
 <RelatedPages>
 
-* ![](/images/wrench.webp) [Local Mirror for ELS Ruby](/local-mirror-for-els-ruby/) — Serve ELS updates from a mirror inside your network
+* ![](/images/wrench.webp) [Local Mirror for ELS Ruby](/local-mirror-for-els-ruby/) — Serve ELS updates from inside your network
 * ![](/images/shield.webp) [Machine-Readable Security Data](/els-for-runtimes/machine-readable-security-data/) — Errata, OVAL and CSAF feeds
 * ![](/images/book-alt.webp) [ELS for Runtimes](/els-for-runtimes/) — Every runtime and version covered by ELS
 

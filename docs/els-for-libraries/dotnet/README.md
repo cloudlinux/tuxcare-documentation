@@ -159,8 +159,8 @@ Other versions upon request.
 
 <RelatedPages>
 
-* ![](/images/wrench.webp) [Managing the ELS Repository](/els-for-libraries/managing-els-repository/#dotnet) — How NuGet picks up TuxCare patches, and where to get source archives
-* ![](/images/shield.webp) [Machine-Readable Security Data](/els-for-libraries/machine-readable-security-data/) — Software Bill of Materials, exploitability status and GPG signature verification
+* ![](/images/wrench.webp) [Managing the ELS Repository](/els-for-libraries/managing-els-repository/#dotnet) — How NuGet picks up TuxCare patches, and where to get sources
+* ![](/images/shield.webp) [Machine-Readable Security Data](/els-for-libraries/machine-readable-security-data/) — Package inventory, exploitability data and GPG signatures
 * ![](/images/book-alt.webp) [ELS for Language Ecosystems](/els-for-libraries/) — Every ecosystem, package and version covered by ELS
 
 </RelatedPages>
