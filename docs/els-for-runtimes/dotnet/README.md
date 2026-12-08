@@ -540,7 +540,7 @@ After uninstalling .NET some files may remain in `C:\Program Files\dotnet\` and 
 <RelatedPages>
 
 * ![](/images/box.webp) [ELS NuGet Repository](/els-for-libraries/dotnet/) — Set up the TuxCare NuGet feed
-* ![](/images/shield.webp) [Machine-Readable Security Data](/els-for-runtimes/machine-readable-security-data/) — Errata, OVAL and CSAF feeds
+* ![](/images/shield.webp) [Machine-Readable Security Data](/els-for-runtimes/machine-readable-security-data/) — Errata, OVAL, CSAF and GPG signature verification
 * ![](/images/book-alt.webp) [ELS for Runtimes](/els-for-runtimes/) — Every runtime and version covered by ELS
 
 </RelatedPages>

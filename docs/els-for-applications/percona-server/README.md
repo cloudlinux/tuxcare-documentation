@@ -65,7 +65,7 @@ Percona Server ships from its own `percona-els` repository. For MySQL Community 
 <RelatedPages>
 
 * ![](/images/wrench.webp) [Managing the ELS Repository](/els-for-applications/managing-els-repository/) — Upgrade to a newer version, and get source code
-* ![](/images/shield.webp) [Machine-Readable Security Data](/els-for-applications/machine-readable-security-data/) — Package inventory, exploitability data and GPG signatures
+* ![](/images/shield.webp) [Machine-Readable Security Data](/els-for-applications/machine-readable-security-data/) — SBOM, VEX and GPG signature verification
 * ![](/images/book-alt.webp) [ELS for Applications](/els-for-applications/) — Every application and version covered by ELS
 
 </RelatedPages>

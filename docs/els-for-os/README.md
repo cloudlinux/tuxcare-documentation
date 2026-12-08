@@ -105,7 +105,7 @@ Please note that if you are using KernelCare on the system that will soon reach 
 <RelatedPages>
 
 * ![](/images/wrench.webp) [Managing the ELS Repository](/els-for-os/managing-els-repository/) — Update packages, or remove the repository
-* ![](/images/shield.webp) [Machine-Readable Security Data](/els-for-os/machine-readable-security-data/) — Errata, OVAL and CSAF feeds
+* ![](/images/shield.webp) [Machine-Readable Security Data](/els-for-os/machine-readable-security-data/) — Errata, OVAL, CSAF and GPG signature verification
 * ![](/images/book-alt.webp) [Tracking Security Updates](/els-for-os/tracking-security-updates/) — Email and RSS notifications for new fixes
 
 </RelatedPages>

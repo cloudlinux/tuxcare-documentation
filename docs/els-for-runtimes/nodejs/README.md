@@ -161,7 +161,7 @@ TuxCare provides additional security support for Node.js versions after the end 
 <RelatedPages>
 
 * ![](/images/wrench.webp) [Local Mirror for ELS Node.js](/local-mirror-for-els-nodejs/) — Serve ELS updates from inside your network
-* ![](/images/shield.webp) [Machine-Readable Security Data](/els-for-runtimes/machine-readable-security-data/#nodejs) — Errata, OVAL and CSAF feeds
+* ![](/images/shield.webp) [Machine-Readable Security Data](/els-for-runtimes/machine-readable-security-data/#nodejs) — Errata, OVAL, CSAF and GPG signature verification
 * ![](/images/book-alt.webp) [ELS for Runtimes](/els-for-runtimes/) — Every runtime and version covered by ELS
 
 </RelatedPages>

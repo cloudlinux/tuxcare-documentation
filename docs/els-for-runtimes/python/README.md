@@ -166,7 +166,7 @@ TuxCare provides additional security support for Python versions after the end o
 <RelatedPages>
 
 * ![](/images/wrench.webp) [Local Mirror for ELS Python](/local-mirror-for-els-python/) — Serve ELS updates from inside your network
-* ![](/images/shield.webp) [Machine-Readable Security Data](/els-for-runtimes/machine-readable-security-data/#python) — Errata, OVAL and CSAF feeds
+* ![](/images/shield.webp) [Machine-Readable Security Data](/els-for-runtimes/machine-readable-security-data/#python) — Errata, OVAL, CSAF and GPG signature verification
 * ![](/images/book-alt.webp) [ELS for Runtimes](/els-for-runtimes/) — Every runtime and version covered by ELS
 
 </RelatedPages>

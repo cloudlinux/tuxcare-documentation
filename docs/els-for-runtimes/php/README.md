@@ -4680,7 +4680,7 @@ This guide also uses **SaxonC-HE** as an example. Be sure to adjust file names a
 <RelatedPages>
 
 * ![](/images/wrench.webp) [Local Mirror for ELS PHP](/local-mirror-for-els-php/) — Serve ELS updates from inside your network
-* ![](/images/shield.webp) [Machine-Readable Security Data](/els-for-runtimes/machine-readable-security-data/#php) — Errata, OVAL and CSAF feeds
+* ![](/images/shield.webp) [Machine-Readable Security Data](/els-for-runtimes/machine-readable-security-data/#php) — Errata, OVAL, CSAF and GPG signature verification
 * ![](/images/book-alt.webp) [ELS for Runtimes](/els-for-runtimes/) — Every runtime and version covered by ELS
 
 </RelatedPages>
