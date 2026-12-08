@@ -47,7 +47,15 @@
 * ![](/images/shield-alert.webp) [OVAL](https://security.tuxcare.com/oval/els_os/rhel8els/oval.xml) — Open Vulnerability and Assessment Language (OVAL) security data
 * ![](/images/unlock-alt.webp) [CSAF](https://security.tuxcare.com/csaf/v2/els_os/rhel8els/) — Common Security Advisory Framework (CSAF) security advisories
 * ![](/images/eye.webp) [CVE Tracker](https://tuxcare.com/cve-tracker/?product=Red+Hat+Enterprise+Linux+8+ELS) — Track vulnerability fixes and updates
-* ![](/images/shield.webp) [Machine-Readable Security Data](/els-for-os/machine-readable-security-data/) — Errata, OVAL, CSAF
-* ![](/images/wrench.webp) [Managing the ELS repository](/els-for-os/managing-els-repository/) — Updates and other repository operations
 
 </WhatsNext>
+
+## Related Pages
+
+<RelatedPages>
+
+* ![](/images/wrench.webp) [Managing the ELS Repository](/els-for-os/managing-els-repository/) — Updates and other repository operations
+* ![](/images/shield.webp) [Machine-Readable Security Data](/els-for-os/machine-readable-security-data/) — Errata, OVAL and CSAF feeds
+* ![](/images/book-alt.webp) [ELS for Operating Systems](/els-for-os/) — Every distribution and version covered by ELS
+
+</RelatedPages>
