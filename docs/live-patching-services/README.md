@@ -349,7 +349,9 @@ If there was a connection problem during uploading the report, the report will b
 | Parameter | Description |
 |-|-|
 |`AUTO_UPDATE=YES\|NO` | `YES` - enable auto-update; `NO` - disable auto-update.|
-|`PATCH_METHOD=normal\|nofreeze\|smart` | `Normal` - (default) use freezer;<br>`Nofreeze` - don't use freezer to freeze processes;<br> `Smart` - smart freezer freezes only threads that need to be frozen for patching [kernelcare 2.3+].|
+|`PATCH_METHOD=SMART\|FULL\|FREEZE\|NONE\|NOFREEZE` | How processes are frozen while a patch is applied or removed. Case does not matter. Any other value, such as `NORMAL`, fails the update with `freezer style detection error`, and no patches are applied.<br>Not set (default) - the smart freezer, with a fallback to the full freezer. The fallback happens when a kernel thread runs the code being patched, and on the last retry. If a module listed in `/etc/sysconfig/kcare/freezer.modules.blacklist` is loaded, there is no fallback.<br>`SMART` - the smart freezer only: it freezes just the threads that run the code being patched, and never switches to the full freezer. [kernelcare 2.3+]<br>`FULL` or `FREEZE` - the full freezer: while the patch is applied, it freezes all user-space processes and every kernel thread that can be frozen. On clusters that reset a node when its heartbeat stops, such as Proxmox VE HA, the freeze can trigger that reset. To keep the default from falling back to the full freezer, set `SMART`.<br>`NONE` or `NOFREEZE` - no freezer: nothing is frozen, and the patch is applied only once no thread runs the code being patched.|
+|`KPATCH_RETRIES=<1-40>` | How many times to try applying or removing a patch while threads still run the code being patched. Default: 40. [kernelcare 3.9+]|
+|`KPATCH_TIMEOUT_SEC=<seconds>` | The longest time, in seconds, to wait for a patch to be applied or removed. At least 1. Default: 300. [kernelcare 3.9+]|
 |`PATCH_SERVER` | Server to use to download patches.|
 |`REGISTRATION_URL` | Licensing server.|
 |`PREFIX=prefix` | Patch source prefix, used to test different builds, by downloading builds from a different location, based on prefix [kernelcare 2.2+]|
