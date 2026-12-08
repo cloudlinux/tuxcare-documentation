@@ -142,7 +142,12 @@ const techData = [
       },
       {
         name: "aliyun-openapi-java-sdk",
-        versions: "4.5.10",
+        versions: "3.1.0 | 4.5.10",
+        link: "./java-libraries/",
+      },
+      {
+        name: "aliyun-sdk-oss",
+        versions: "2.8.3 | 3.4.1 | 3.7.0",
         link: "./java-libraries/",
       },
       {
@@ -157,7 +162,12 @@ const techData = [
       },
       {
         name: "amazon-kinesis-producer",
-        versions: "1.0.4",
+        versions: "0.14.0 | 1.0.4",
+        link: "./java-libraries/",
+      },
+      {
+        name: "AMQP 1.0 JMS Spring Boot",
+        versions: "2.5.8",
         link: "./java-libraries/",
       },
       {
@@ -172,7 +182,7 @@ const techData = [
       },
       {
         name: "Apache ActiveMQ Classic",
-        versions: "5.12.0 | 6.1.6 | 6.1.8",
+        versions: "5.12.0 | 5.16.1 | 5.16.2 | 6.1.6 | 6.1.8",
         link: "./java-libraries/",
       },
       {
@@ -182,7 +192,7 @@ const techData = [
       },
       {
         name: "Apache Avro",
-        versions: "1.5.3 | 1.7.6 | 1.7.7 | 1.8.2 | 1.9.2 | 1.10.0 | 1.10.2 | 1.11.0 | 1.11.1 | 1.11.3",
+        versions: "1.5.3 | 1.7.6 | 1.7.7 | 1.8.2 | 1.9.2 | 1.10.0 | 1.10.2 | 1.11.0 | 1.11.1 | 1.11.3 | 1.11.4 | 1.11.5",
         link: "./java-libraries/",
       },
       {
@@ -247,7 +257,7 @@ const techData = [
       },
       {
         name: "Apache Commons IO",
-        versions: "2.0.1 | 2.1 | 2.2 | 2.3 | 2.4 | 2.5 | 2.6 | 2.7 | 2.8.0 | 2.9.0 | 2.10.0 | 2.11.0",
+        versions: "1.1 | 2.0.1 | 2.1 | 2.2 | 2.3 | 2.4 | 2.5 | 2.6 | 2.7 | 2.8.0 | 2.9.0 | 2.10.0 | 2.11.0",
         link: "./java-libraries/",
       },
       {
@@ -287,7 +297,7 @@ const techData = [
       },
       {
         name: "Apache Curator",
-        versions: "2.6.0 | 2.7.1 | 2.8.0 | 2.10.0 | 2.11.0 | 2.13.0 | 4.2.0 | 5.1.0 | 5.4.0 | 5.5.0 | 5.7.1",
+        versions: "2.6.0 | 2.7.1 | 2.8.0 | 2.10.0 | 2.11.0 | 2.13.0 | 4.2.0 | 5.1.0 | 5.2.0 | 5.4.0 | 5.5.0 | 5.6.0 | 5.7.1",
         link: "./java-libraries/",
       },
       {
@@ -327,7 +337,7 @@ const techData = [
       },
       {
         name: "Apache HTrace",
-        versions: "2.01 | 2.04 | 3.0.4",
+        versions: "2.01 | 2.04 | 3.0.4 | 3.2.0-incubating",
         link: "./java-libraries/",
       },
       {
@@ -342,7 +352,7 @@ const techData = [
       },
       {
         name: "Apache HttpComponents Client 5",
-        versions: "5.0.3 | 5.1.3 | 5.1.4 | 5.2.3 | 5.3.1 | 5.4.3 | 5.4.4 | 5.5.2",
+        versions: "5.0.3 | 5.1.3 | 5.1.4 | 5.2.3 | 5.3.1 | 5.4.2 | 5.4.3 | 5.4.4 | 5.5.2",
         link: "./java-libraries/",
       },
       {
@@ -402,17 +412,17 @@ const techData = [
       },
       {
         name: "Apache Kafka®",
-        versions: "2.8.2 | 3.2.2 | 3.2.3 | 3.7.1",
+        versions: "2.8.2 | 3.1.0 | 3.2.1 | 3.2.2 | 3.2.3 | 3.3.1 | 3.6.0 | 3.7.0 | 3.7.1 | 3.9.2",
         link: "./apache-kafka/",
       },
       {
         name: "Apache Log4j",
-        versions: "1.2.12 | 1.2.13 | 1.2.14 | 1.2.15 | 1.2.16 | 1.2.17 | 2.5 | 2.6.2 | 2.7 | 2.8.2 | 2.9.1 | 2.10.0 | 2.11.0 | 2.11.1 | 2.11.2 | 2.12.4 | 2.13.3 | 2.17.1 | 2.17.2 | 2.18.0 | 2.19.0 | 2.20.0 | 2.21.1 | 2.22.1 | 2.23.1 | 2.24.1 | 2.24.3 | 2.25.2",
+        versions: "1.2.12 | 1.2.13 | 1.2.14 | 1.2.15 | 1.2.16 | 1.2.17 | 2.5 | 2.6.2 | 2.7 | 2.8.2 | 2.9.1 | 2.10.0 | 2.11.0 | 2.11.1 | 2.11.2 | 2.12.1 | 2.12.4 | 2.13.3 | 2.16.0 | 2.17.1 | 2.17.2 | 2.18.0 | 2.19.0 | 2.20.0 | 2.21.1 | 2.22.1 | 2.23.1 | 2.24.1 | 2.24.3 | 2.25.2",
         link: "./apache-log4j/",
       },
       {
         name: "Apache Lucene®",
-        versions: "5.5.5 | 8.11.1",
+        versions: "5.5.5 | 7.7.2 | 7.7.3 | 8.6.2 | 8.11.1",
         link: "./apache-lucene-and-solr/",
       },
       {
@@ -422,7 +432,7 @@ const techData = [
       },
       {
         name: "Apache Solr",
-        versions: "5.5.5 | 8.5.2 | 8.11.3",
+        versions: "5.5.5 | 7.7.3 | 8.5.2 | 8.11.3",
         link: "./apache-lucene-and-solr/",
       },
       {
@@ -442,12 +452,12 @@ const techData = [
       },
       {
         name: "Apache Tika",
-        versions: "1.7 | 1.19.1 | 2.9.4",
+        versions: "1.7 | 1.19.1 | 2.9.4 | 3.1.0",
         link: "./java-libraries/",
       },
       {
         name: "Apache Tomcat®",
-        versions: "7.0.70 | 7.0.109 | 8.5.46 | 8.5.78 | 8.5.100 | 9.0.13 | 9.0.24 | 9.0.39 | 9.0.46 | 9.0.50 | 9.0.58 | 9.0.69 | 9.0.75 | 9.0.80 | 9.0.83 | 9.0.87 | 9.0.90 | 9.0.100 | 10.1.16 | 10.1.18 | 10.1.33 | 10.1.42 | 10.1.49 | 10.1.50 | 10.1.55",
+        versions: "7.0.70 | 7.0.109 | 8.5.43 | 8.5.46 | 8.5.78 | 8.5.100 | 9.0.13 | 9.0.24 | 9.0.39 | 9.0.45 | 9.0.46 | 9.0.50 | 9.0.53 | 9.0.55 | 9.0.58 | 9.0.63 | 9.0.65 | 9.0.69 | 9.0.75 | 9.0.80 | 9.0.83 | 9.0.87 | 9.0.90 | 9.0.100 | 10.1.16 | 10.1.18 | 10.1.33 | 10.1.42 | 10.1.49 | 10.1.50 | 10.1.55",
         link: "./apache-tomcat/",
       },
       {
@@ -482,7 +492,7 @@ const techData = [
       },
       {
         name: "Apache XMLBeans",
-        versions: "2.3.0 | 2.6.0 | 5.0.3 | 5.1.1 | 5.2.1",
+        versions: "2.3.0 | 2.6.0 | 5.0.3 | 5.1.1 | 5.2.0 | 5.2.1",
         link: "./java-libraries/",
       },
       {
@@ -492,7 +502,7 @@ const techData = [
       },
       {
         name: "Apereo Java CAS Client",
-        versions: "3.5.0 | 3.6.4 | 4.0.3 | 4.0.4",
+        versions: "3.5.0 | 3.5.1 | 3.6.4 | 4.0.3 | 4.0.4",
         link: "./java-libraries/",
       },
       {
@@ -542,7 +552,12 @@ const techData = [
       },
       {
         name: "auto",
-        versions: "0.8 | 1.0.1 | 1.2.1 | 1.4 | 1.10.1",
+        versions: "0.3 | 0.4 | 0.8 | 1.0.1 | 1.1 | 1.1.2 | 1.2.1 | 1.4 | 1.10.1",
+        link: "./java-libraries/",
+      },
+      {
+        name: "avatica",
+        versions: "1.18.0 | 1.22.0",
         link: "./java-libraries/",
       },
       {
@@ -552,12 +567,17 @@ const techData = [
       },
       {
         name: "AWS SDK for Java",
-        versions: "1.11.76 | 1.11.368 | 1.11.633 | 1.11.641 | 1.11.820 | 1.11.890 | 1.11.1030",
+        versions: "1.10.21 | 1.11.76 | 1.11.271 | 1.11.368 | 1.11.633 | 1.11.641 | 1.11.820 | 1.11.890 | 1.11.1030 | 1.12.777 | 1.12.783 | 1.12.788",
         link: "./java-libraries/",
       },
       {
         name: "aws-secretsmanager-jdbc",
         versions: "1.0.7",
+        link: "./java-libraries/",
+      },
+      {
+        name: "azure-data-lake-store-sdk",
+        versions: "2.2.5 | 2.2.7 | 2.2.9",
         link: "./java-libraries/",
       },
       {
@@ -567,17 +587,27 @@ const techData = [
       },
       {
         name: "azure-sdk-for-java",
-        versions: "1.2.4 | 1.13.7 | 1.13.8 | 1.29.1 | 1.43.0 | 1.44.0 | 1.44.1 | 1.49.1 | 1.57.1",
+        versions: "1.2.4 | 1.13.7 | 1.13.8 | 1.29.1 | 1.43.0 | 1.44.0 | 1.44.1 | 1.49.1 | 1.57.1 | 12.24.0",
+        link: "./java-libraries/",
+      },
+      {
+        name: "azure-spring-data-cosmos",
+        versions: "5.22.0",
         link: "./java-libraries/",
       },
       {
         name: "azure-storage-java",
-        versions: "5.4.0",
+        versions: "2.0.0 | 2.1.0 | 5.4.0 | 7.0.0 | 8.0.0 | 8.6.6",
         link: "./java-libraries/",
       },
       {
         name: "Bouncy Castle",
-        versions: "1.64 | 1.69 | 1.75 | 1.76 | 1.77 | 1.78.1 | 1.81 | 1.81.1",
+        versions: "1.44 | 1.52 | 1.64 | 1.69 | 1.75 | 1.76 | 1.77 | 1.78.1 | 1.81 | 1.81.1 | 138",
+        link: "./java-libraries/",
+      },
+      {
+        name: "box-java-sdk",
+        versions: "2.10.0",
         link: "./java-libraries/",
       },
       {
@@ -632,7 +662,7 @@ const techData = [
       },
       {
         name: "consul-client",
-        versions: "1.3.3",
+        versions: "1.3.1 | 1.3.3",
         link: "./java-libraries/",
       },
       {
@@ -702,7 +732,7 @@ const techData = [
       },
       {
         name: "DataStax Java Driver",
-        versions: "4.11.3 | 4.14.1 | 4.17.0",
+        versions: "4.6.1 | 4.11.3 | 4.13.0 | 4.14.1 | 4.17.0",
         link: "./java-libraries/",
       },
       {
@@ -757,7 +787,7 @@ const techData = [
       },
       {
         name: "Dropwizard Metrics",
-        versions: "2.2.0 | 3.0.1 | 3.0.2 | 3.1.0 | 3.1.5 | 3.2.4 | 3.2.6 | 4.1.1 | 4.1.11 | 4.2.15 | 4.2.19 | 4.2.23 | 4.2.25 | 4.2.28 | 4.2.37 | 4.2.39",
+        versions: "2.2.0 | 3.0.1 | 3.0.2 | 3.1.0 | 3.1.5 | 3.2.4 | 3.2.6 | 4.1.1 | 4.1.5 | 4.1.11 | 4.1.14 | 4.2.15 | 4.2.19 | 4.2.23 | 4.2.25 | 4.2.28 | 4.2.37 | 4.2.39",
         link: "./java-libraries/",
       },
       {
@@ -787,7 +817,7 @@ const techData = [
       },
       {
         name: "Eclipse Sisu Plexus",
-        versions: "0.0.0.M2a | 0.0.0.M5 | 0.9.0.M2",
+        versions: "0.0.0.M2a | 0.0.0.M5 | 0.9.0.M2 | 0.9.0.M3 | 0.9.0.M4 | 1.0.0",
         link: "./java-libraries/",
       },
       {
@@ -798,6 +828,11 @@ const techData = [
       {
         name: "EdDSA-Java",
         versions: "0.3.0",
+        link: "./java-libraries/",
+      },
+      {
+        name: "egit-github",
+        versions: "2.1.5",
         link: "./java-libraries/",
       },
       {
@@ -812,7 +847,7 @@ const techData = [
       },
       {
         name: "Elasticsearch Java Client",
-        versions: "7.17.4 | 7.17.7 | 7.17.8 | 7.17.9 | 7.17.13 | 7.17.15 | 8.5.2 | 8.5.3 | 8.7.1 | 8.12.1 | 8.13.4 | 8.15.5 | 8.18.8",
+        versions: "7.17.4 | 7.17.7 | 7.17.8 | 7.17.9 | 7.17.13 | 7.17.15 | 8.5.2 | 8.5.3 | 8.7.1 | 8.12.1 | 8.13.4 | 8.15.5 | 8.18.1 | 8.18.8",
         link: "./elasticsearch/",
       },
       {
@@ -823,6 +858,11 @@ const techData = [
       {
         name: "error-prone",
         versions: "2.9.0",
+        link: "./java-libraries/",
+      },
+      {
+        name: "esapi-java-legacy",
+        versions: "2.0.1 | 2.0GA",
         link: "./java-libraries/",
       },
       {
@@ -877,7 +917,7 @@ const techData = [
       },
       {
         name: "flume",
-        versions: "1.10.1",
+        versions: "1.10.0 | 1.10.1",
         link: "./java-libraries/",
       },
       {
@@ -891,6 +931,11 @@ const techData = [
         link: "./java-libraries/",
       },
       {
+        name: "geoip2",
+        versions: "0.4.0",
+        link: "./java-libraries/",
+      },
+      {
         name: "GlassFish HK2",
         versions: "2.2.0 | 2.6.1",
         link: "./java-libraries/",
@@ -901,13 +946,18 @@ const techData = [
         link: "./java-libraries/",
       },
       {
+        name: "google-api-java-client",
+        versions: "1.35.1 | 2.0.1 | 2.2.0",
+        link: "./java-libraries/",
+      },
+      {
         name: "google-auth-library-java",
         versions: "0.6.1 | 0.9.0 | 0.11.0 | 0.15.0 | 0.16.1 | 0.16.2 | 0.18.0 | 0.19.0 | 1.2.1 | 1.3.0 | 1.4.0 | 1.7.0 | 1.11.0 | 1.12.2",
         link: "./java-libraries/",
       },
       {
         name: "google-cloud-java",
-        versions: "0.95.1 | 3.2.10",
+        versions: "0.95.1 | 1.100.1 | 3.2.10",
         link: "./java-libraries/",
       },
       {
@@ -917,7 +967,7 @@ const techData = [
       },
       {
         name: "Google Guava",
-        versions: "10.0.1 | 12.0.1 | 14.0.1 | 16.0.1 | 18.0 | 19.0-rc3 | 19.0 | 20.0 | 22.0 | 25.1-android | 25.1-jre | 27.0.1-android | 27.1-android | 27.1-jre | 28.1-android | 30.1-jre | 30.1.1-jre | 31.0.1-android | 31.1-android | 31.1-jre",
+        versions: "10.0.1 | 12.0.1 | 14.0.1 | 16.0.1 | 18.0 | 19.0-rc3 | 19.0 | 20.0 | 22.0 | 23.6.1-jre | 25.0-jre | 25.1-android | 25.1-jre | 26.0-jre | 27.0.1-android | 27.0.1-jre | 27.1-android | 27.1-jre | 28.1-android | 28.2-jre | 29.0-jre | 30.1-jre | 30.1.1-jre | 31.0.1-android | 31.1-android | 31.1-jre",
         link: "./java-libraries/",
       },
       {
@@ -927,7 +977,7 @@ const techData = [
       },
       {
         name: "google-http-java-client",
-        versions: "1.15.0-rc | 1.32.1 | 1.33.0 | 1.34.0 | 1.34.2 | 1.35.0 | 1.38.0 | 1.39.0 | 1.39.2 | 1.42.2",
+        versions: "1.15.0-rc | 1.25.0 | 1.29.0 | 1.29.2 | 1.30.0 | 1.30.1 | 1.31.0 | 1.32.1 | 1.33.0 | 1.34.0 | 1.34.2 | 1.35.0 | 1.38.0 | 1.39.0 | 1.39.2 | 1.42.0 | 1.42.2 | 1.43.1 | 1.43.3 | 1.44.1 | 2.0.2",
         link: "./java-libraries/",
       },
       {
@@ -957,7 +1007,7 @@ const techData = [
       },
       {
         name: "Grails GSP",
-        versions: "2.5.6 | 6.2.2 | 6.2.4",
+        versions: "2.5.6 | 5.2.2 | 6.2.2 | 6.2.4",
         link: "./java-libraries/",
       },
       {
@@ -986,6 +1036,11 @@ const techData = [
         link: "./java-libraries/",
       },
       {
+        name: "hal",
+        versions: "3.5.12.Final",
+        link: "./java-libraries/",
+      },
+      {
         name: "handlebars.java",
         versions: "4.1.2 | 4.2.0 | 4.3.0 | 4.3.1 | 4.4.0",
         link: "./java-libraries/",
@@ -997,7 +1052,7 @@ const techData = [
       },
       {
         name: "hawtio",
-        versions: "2.14.2",
+        versions: "1.5.5 | 2.14.2",
         link: "./java-libraries/",
       },
       {
@@ -1007,7 +1062,7 @@ const techData = [
       },
       {
         name: "hbase",
-        versions: "2.6.0-hadoop3",
+        versions: "1.2.6 | 1.4.8 | 2.6.0-hadoop3",
         link: "./java-libraries/",
       },
       {
@@ -1063,6 +1118,11 @@ const techData = [
       {
         name: "http-client",
         versions: "1.0.3 | 1.0.4 | 1.1.1.RELEASE | 2.0.1.RELEASE | 2.1.0.RELEASE | 3.2.0.RELEASE | 3.8.0.RELEASE | 3.12.1",
+        link: "./java-libraries/",
+      },
+      {
+        name: "huaweicloud-sdk-java-obs",
+        versions: "3.20.6",
         link: "./java-libraries/",
       },
       {
@@ -1131,8 +1191,18 @@ const techData = [
         link: "./jackson/",
       },
       {
+        name: "jaeger-analytics-java",
+        versions: "0.7.0",
+        link: "./java-libraries/",
+      },
+      {
         name: "jaeger-client-java",
         versions: "1.6.0 | 1.8.1",
+        link: "./java-libraries/",
+      },
+      {
+        name: "james-mime4j",
+        versions: "0.8.7 | 0.8.9",
         link: "./java-libraries/",
       },
       {
@@ -1143,6 +1213,16 @@ const techData = [
       {
         name: "JasperReports",
         versions: "3.7.4 | 6.2.2 | 6.21.5",
+        link: "./java-libraries/",
+      },
+      {
+        name: "java-apns",
+        versions: "1.0.0.Beta6",
+        link: "./java-libraries/",
+      },
+      {
+        name: "java-couchbase-encryption",
+        versions: "1.0.0",
         link: "./java-libraries/",
       },
       {
@@ -1157,12 +1237,22 @@ const techData = [
       },
       {
         name: "java-datastore",
-        versions: "0.100.1 | 1.3.0 | 1.6.3 | 2.7.0 | 2.11.4 | 2.24.3",
+        versions: "0.100.1 | 1.3.0 | 1.6.3 | 2.1.2 | 2.7.0 | 2.11.4 | 2.24.3",
         link: "./java-libraries/",
       },
       {
         name: "java-genai",
         versions: "1.37.0",
+        link: "./java-libraries/",
+      },
+      {
+        name: "java-jwt",
+        versions: "3.4.0",
+        link: "./java-libraries/",
+      },
+      {
+        name: "java-opensaml",
+        versions: "2.6.1",
         link: "./java-libraries/",
       },
       {
@@ -1197,7 +1287,7 @@ const techData = [
       },
       {
         name: "jaxbintros",
-        versions: "1.0.2.GA",
+        versions: "1.0.2.GA | 1.0.3.GA | 2.0.0",
         link: "./java-libraries/",
       },
       {
@@ -1207,12 +1297,17 @@ const techData = [
       },
       {
         name: "jboss-ejb-client",
-        versions: "4.0.2.Final",
+        versions: "4.0.2.Final | 4.0.44.Final",
         link: "./java-libraries/",
       },
       {
         name: "jboss-remoting",
-        versions: "5.0.5.Final | 5.0.15.Final | 5.0.26.Final | 5.0.27.Final | 5.0.30.Final",
+        versions: "5.0.0.Final | 5.0.5.Final | 5.0.15.Final | 5.0.17.Final | 5.0.26.Final | 5.0.27.Final | 5.0.30.Final",
+        link: "./java-libraries/",
+      },
+      {
+        name: "jbossws-common",
+        versions: "3.3.3.Final",
         link: "./java-libraries/",
       },
       {
@@ -1226,6 +1321,11 @@ const techData = [
         link: "./java-libraries/",
       },
       {
+        name: "jclouds",
+        versions: "1.9.1",
+        link: "./java-libraries/",
+      },
+      {
         name: "jdependency",
         versions: "2.1.1",
         link: "./java-libraries/",
@@ -1233,6 +1333,11 @@ const techData = [
       {
         name: "JDOM",
         versions: "1.0 | 1.1.3",
+        link: "./java-libraries/",
+      },
+      {
+        name: "jena",
+        versions: "3.12.0",
         link: "./java-libraries/",
       },
       {
@@ -1256,6 +1361,11 @@ const techData = [
         link: "./java-libraries/",
       },
       {
+        name: "jgroups-aws",
+        versions: "0.9.5.Final",
+        link: "./java-libraries/",
+      },
+      {
         name: "jgroups-azure",
         versions: "1.2.0.Final | 1.2.1.Final | 1.3.1.Final",
         link: "./java-libraries/",
@@ -1271,13 +1381,28 @@ const techData = [
         link: "./java-libraries/",
       },
       {
+        name: "jibx",
+        versions: "1.2.6",
+        link: "./java-libraries/",
+      },
+      {
         name: "jimfs",
         versions: "1.1",
         link: "./java-libraries/",
       },
       {
         name: "JJWT",
-        versions: "0.11.1 | 0.11.2",
+        versions: "0.9.1 | 0.11.1 | 0.11.2",
+        link: "./java-libraries/",
+      },
+      {
+        name: "jmock-library",
+        versions: "2.8.2",
+        link: "./java-libraries/",
+      },
+      {
+        name: "jmx_exporter",
+        versions: "0.17.1",
         link: "./java-libraries/",
       },
       {
@@ -1321,8 +1446,18 @@ const techData = [
         link: "./java-libraries/",
       },
       {
+        name: "json-schema-core",
+        versions: "1.2.5",
+        link: "./java-libraries/",
+      },
+      {
+        name: "jsonschema-generator",
+        versions: "4.38.0",
+        link: "./java-libraries/",
+      },
+      {
         name: "json-schema-validator",
-        versions: "0.1.25 | 1.0.36 | 1.0.48 | 1.0.64 | 2.0.0",
+        versions: "0.1.25 | 1.0.36 | 1.0.48 | 1.0.64 | 2.0.0 | 2.2.6",
         link: "./java-libraries/",
       },
       {
@@ -1377,7 +1512,7 @@ const techData = [
       },
       {
         name: "Kotlin",
-        versions: "1.6.0 | 1.9.24 | 1.9.25",
+        versions: "1.2.71 | 1.6.0 | 1.9.24 | 1.9.25",
         link: "./java-libraries/",
       },
       {
@@ -1417,12 +1552,12 @@ const techData = [
       },
       {
         name: "log4j2-jboss-logmanager",
-        versions: "2.0.1.Final",
+        versions: "1.1.1.Final | 2.0.1.Final",
         link: "./java-libraries/",
       },
       {
         name: "Logback",
-        versions: "1.1.7 | 1.2.3 | 1.2.5 | 1.2.11 | 1.2.12 | 1.2.13 | 1.4.11 | 1.4.14 | 1.5.18 | 1.5.22",
+        versions: "0.9.18 | 1.1.7 | 1.2.3 | 1.2.5 | 1.2.11 | 1.2.12 | 1.2.13 | 1.4.11 | 1.4.14 | 1.5.18 | 1.5.22",
         link: "./java-libraries/",
       },
       {
@@ -1432,12 +1567,12 @@ const techData = [
       },
       {
         name: "maven",
-        versions: "3.0.1 | 3.1.0 | 3.2.1 | 3.2.2 | 3.9.10",
+        versions: "3.0.1 | 3.1.0 | 3.2.1 | 3.2.2 | 3.2.5 | 3.9.10",
         link: "./java-libraries/",
       },
       {
         name: "maven-archiver",
-        versions: "2.6 | 3.5.0 | 3.6.0",
+        versions: "2.6 | 3.1.1 | 3.5.0 | 3.5.2 | 3.6.0",
         link: "./java-libraries/",
       },
       {
@@ -1477,12 +1612,12 @@ const techData = [
       },
       {
         name: "maven-filtering",
-        versions: "3.1.1",
+        versions: "3.1.1 | 3.3.0",
         link: "./java-libraries/",
       },
       {
         name: "maven-invoker",
-        versions: "2.0.9 | 3.0.1",
+        versions: "2.0.9 | 3.0.0 | 3.0.1",
         link: "./java-libraries/",
       },
       {
@@ -1502,7 +1637,7 @@ const techData = [
       },
       {
         name: "maven-resolver",
-        versions: "1.1.1 | 1.4.1 | 1.4.2 | 1.6.1 | 1.6.2 | 1.6.3 | 1.8.2 | 1.9.2 | 1.9.14",
+        versions: "1.1.1 | 1.4.1 | 1.4.2 | 1.6.1 | 1.6.2 | 1.6.3 | 1.8.2 | 1.9.2 | 1.9.4 | 1.9.5 | 1.9.14 | 1.9.20",
         link: "./java-libraries/",
       },
       {
@@ -1517,12 +1652,12 @@ const techData = [
       },
       {
         name: "maven-shared-utils",
-        versions: "0.1",
+        versions: "0.1 | 3.0.0 | 3.0.1 | 3.1.0 | 3.3.3 | 3.3.4",
         link: "./java-libraries/",
       },
       {
         name: "maven-wagon",
-        versions: "2.4 | 2.5 | 2.6 | 2.9 | 3.1.0 | 3.2.0 | 3.3.2 | 3.3.3 | 3.3.4 | 3.4.0 | 3.4.3 | 3.5.1 | 3.5.2 | 3.5.3",
+        versions: "1.0-beta-7 | 2.4 | 2.5 | 2.6 | 2.9 | 3.1.0 | 3.2.0 | 3.3.2 | 3.3.3 | 3.3.4 | 3.4.0 | 3.4.3 | 3.5.1 | 3.5.2 | 3.5.3",
         link: "./java-libraries/",
       },
       {
@@ -1552,7 +1687,7 @@ const techData = [
       },
       {
         name: "Micronaut",
-        versions: "3.6.0 | 3.8.5 | 3.10.4 | 4.5.4",
+        versions: "3.4.3 | 3.6.0 | 3.8.4 | 3.8.5 | 3.10.4 | 4.5.4",
         link: "./java-libraries/",
       },
       {
@@ -1561,13 +1696,38 @@ const techData = [
         link: "./java-libraries/",
       },
       {
+        name: "microprofile-config-api",
+        versions: "2.0",
+        link: "./java-libraries/",
+      },
+      {
         name: "microprofile-fault-tolerance-api",
         versions: "3.0",
         link: "./java-libraries/",
       },
       {
+        name: "microprofile-metrics-api",
+        versions: "3.0",
+        link: "./java-libraries/",
+      },
+      {
+        name: "microprofile-openapi-api",
+        versions: "2.0.1",
+        link: "./java-libraries/",
+      },
+      {
+        name: "microprofile-opentracing-api",
+        versions: "2.0",
+        link: "./java-libraries/",
+      },
+      {
+        name: "microprofile-rest-client",
+        versions: "2.0",
+        link: "./java-libraries/",
+      },
+      {
         name: "microsoft-authentication-library-for-java",
-        versions: "1.13.9 | 1.13.10 | 1.15.0 | 1.15.1",
+        versions: "1.4.0 | 1.13.9 | 1.13.10 | 1.15.0 | 1.15.1",
         link: "./java-libraries/",
       },
       {
@@ -1598,6 +1758,11 @@ const techData = [
       {
         name: "Mozilla Rhino",
         versions: "1.7.10 | 1.7.15",
+        link: "./java-libraries/",
+      },
+      {
+        name: "mustache.java",
+        versions: "0.9.6 | 0.9.10",
         link: "./java-libraries/",
       },
       {
@@ -1642,12 +1807,12 @@ const techData = [
       },
       {
         name: "Netty",
-        versions: "3.2.4.Final | 3.5.13.Final | 3.6.2.Final | 3.7.0.Final | 3.10.6.Final | 4.0.23.Final | 4.0.39.Final | 4.0.56.Final | 4.1.8.Final | 4.1.16.Final | 4.1.21.Final | 4.1.22.Final | 4.1.23.Final | 4.1.24.Final | 4.1.29.Final | 4.1.31.Final | 4.1.38.Final | 4.1.39.Final | 4.1.42.Final | 4.1.43.Final | 4.1.45.Final | 4.1.48.Final | 4.1.49.Final | 4.1.50.Final | 4.1.51.Final | 4.1.52.Final | 4.1.53.Final | 4.1.58.Final | 4.1.59.Final | 4.1.60.Final | 4.1.63.Final | 4.1.64.Final | 4.1.68.Final | 4.1.70.Final | 4.1.72.Final | 4.1.73.Final | 4.1.74.Final | 4.1.75.Final | 4.1.76.Final | 4.1.79.Final | 4.1.80.Final | 4.1.81.Final | 4.1.82.Final | 4.1.86.Final | 4.1.87.Final | 4.1.92.Final | 4.1.93.Final | 4.1.94.Final | 4.1.96.Final | 4.1.99.Final | 4.1.100.Final | 4.1.101.Final | 4.1.104.Final | 4.1.105.Final | 4.1.107.Final | 4.1.108.Final | 4.1.111.Final | 4.1.112.Final | 4.1.113.Final | 4.1.114.Final | 4.1.115.Final | 4.1.117.Final | 4.1.118.Final | 4.1.119.Final | 4.1.122.Final | 4.1.124.Final | 4.1.128.Final | 4.1.130.Final | 4.1.135.Final | 4.2.2.Final | 4.2.12.Final",
+        versions: "3.2.4.Final | 3.5.13.Final | 3.6.2.Final | 3.7.0.Final | 3.10.6.Final | 4.0.23.Final | 4.0.39.Final | 4.0.56.Final | 4.1.8.Final | 4.1.16.Final | 4.1.21.Final | 4.1.22.Final | 4.1.23.Final | 4.1.24.Final | 4.1.29.Final | 4.1.31.Final | 4.1.38.Final | 4.1.39.Final | 4.1.42.Final | 4.1.43.Final | 4.1.45.Final | 4.1.46.Final | 4.1.48.Final | 4.1.49.Final | 4.1.50.Final | 4.1.51.Final | 4.1.52.Final | 4.1.53.Final | 4.1.58.Final | 4.1.59.Final | 4.1.60.Final | 4.1.63.Final | 4.1.64.Final | 4.1.68.Final | 4.1.70.Final | 4.1.72.Final | 4.1.73.Final | 4.1.74.Final | 4.1.75.Final | 4.1.76.Final | 4.1.79.Final | 4.1.80.Final | 4.1.81.Final | 4.1.82.Final | 4.1.84.Final | 4.1.86.Final | 4.1.87.Final | 4.1.92.Final | 4.1.93.Final | 4.1.94.Final | 4.1.96.Final | 4.1.99.Final | 4.1.100.Final | 4.1.101.Final | 4.1.104.Final | 4.1.105.Final | 4.1.107.Final | 4.1.108.Final | 4.1.111.Final | 4.1.112.Final | 4.1.113.Final | 4.1.114.Final | 4.1.115.Final | 4.1.117.Final | 4.1.118.Final | 4.1.119.Final | 4.1.122.Final | 4.1.124.Final | 4.1.128.Final | 4.1.130.Final | 4.1.135.Final | 4.2.2.Final | 4.2.12.Final",
         link: "./java-libraries/",
       },
       {
         name: "Netty Incubator",
-        versions: "0.0.14.Final | 0.0.21.Final | 0.0.24.Final | 0.0.25.Final",
+        versions: "0.0.13.Final | 0.0.14.Final | 0.0.21.Final | 0.0.24.Final | 0.0.25.Final",
         link: "./java-libraries/",
       },
       {
@@ -1657,12 +1822,12 @@ const techData = [
       },
       {
         name: "Nimbus JOSE + JWT",
-        versions: "3.10 | 6.0.2 | 8.6 | 8.14.1 | 8.18.1 | 8.20.1 | 8.21 | 8.22.1 | 8.23 | 9.8.1 | 9.14 | 9.22 | 9.23 | 9.24.4 | 9.37.3 | 9.39.3",
+        versions: "3.10 | 6.0.2 | 8.6 | 8.14.1 | 8.18.1 | 8.20.1 | 8.21 | 8.22.1 | 8.23 | 9.8.1 | 9.10.1 | 9.14 | 9.22 | 9.23 | 9.24.4 | 9.35 | 9.37.3 | 9.39.3",
         link: "./java-libraries/",
       },
       {
         name: "Nimbus OAuth 2.0 SDK with OpenID Connect extensions",
-        versions: "5.64.4 | 6.5 | 7.0.2 | 7.5 | 8.36.1 | 9.3.1 | 9.35 | 9.43.3 | 9.43.6 | 11.9.1",
+        versions: "5.64.4 | 6.5 | 7.0.2 | 7.5 | 8.36.1 | 9.3.1 | 9.35 | 9.37 | 9.43.3 | 9.43.4 | 9.43.6 | 11.9.1",
         link: "./java-libraries/",
       },
       {
@@ -1676,13 +1841,23 @@ const techData = [
         link: "./java-libraries/",
       },
       {
+        name: "opencensus-java",
+        versions: "0.18.0 | 0.19.2 | 0.31.0",
+        link: "./java-libraries/",
+      },
+      {
         name: "OpenMLDB",
         versions: "0.4.4-hotfix1-allinone",
         link: "./java-libraries/",
       },
       {
+        name: "openstack4j",
+        versions: "3.0.2",
+        link: "./java-libraries/",
+      },
+      {
         name: "OpenTelemetry Java",
-        versions: "1.29.0",
+        versions: "1.29.0 | 1.29.0-alpha",
         link: "./java-libraries/",
       },
       {
@@ -1707,7 +1882,7 @@ const techData = [
       },
       {
         name: "Plexus Archiver Component",
-        versions: "2.8.1 | 3.3 | 3.4 | 3.5 | 3.6.0 | 4.2.0 | 4.2.1 | 4.2.7 | 4.4.0 | 4.9.1 | 4.10.0",
+        versions: "2.8.1 | 3.3 | 3.4 | 3.5 | 3.6.0 | 4.2.0 | 4.2.1 | 4.2.7 | 4.4.0 | 4.8.0 | 4.9.1 | 4.9.2 | 4.10.0",
         link: "./java-libraries/",
       },
       {
@@ -1727,7 +1902,7 @@ const techData = [
       },
       {
         name: "Plexus IO Components",
-        versions: "1.0-alpha-3 | 1.0.1 | 2.3.2 | 2.7.1 | 3.0.0 | 3.0.1 | 3.2.0 | 3.4.1 | 3.4.2 | 3.5.1",
+        versions: "1.0-alpha-3 | 1.0.1 | 2.3.2 | 2.7.1 | 3.0.0 | 3.0.1 | 3.2.0 | 3.4.0 | 3.4.1 | 3.4.2 | 3.5.0 | 3.5.1",
         link: "./java-libraries/",
       },
       {
@@ -1742,7 +1917,7 @@ const techData = [
       },
       {
         name: "plexus-compiler",
-        versions: "2.2 | 2.7 | 2.8.4 | 2.9.0",
+        versions: "2.2 | 2.7 | 2.8.4 | 2.9.0 | 2.11.1",
         link: "./java-libraries/",
       },
       {
@@ -1757,7 +1932,7 @@ const techData = [
       },
       {
         name: "Protobuf",
-        versions: "2.5.0 | 2.6.1 | 3.0.0 | 3.2.0 | 3.3.0 | 3.6.1 | 3.7.1 | 3.9.0 | 3.9.1 | 3.11.0 | 3.11.4 | 3.12.0 | 3.12.2 | 3.16.1 | 3.19.2 | 3.19.6 | 3.20.1 | 3.21.1 | 3.21.5 | 3.21.6 | 3.21.7 | 3.21.8 | 3.21.9 | 3.21.12 | 3.25.1 | 3.25.3",
+        versions: "2.5.0 | 2.6.1 | 3.0.0 | 3.2.0 | 3.3.0 | 3.6.1 | 3.7.1 | 3.9.0 | 3.9.1 | 3.11.0 | 3.11.4 | 3.12.0 | 3.12.2 | 3.16.1 | 3.19.2 | 3.19.6 | 3.20.1 | 3.21.1 | 3.21.5 | 3.21.6 | 3.21.7 | 3.21.8 | 3.21.9 | 3.21.12 | 3.22.0 | 3.24.0 | 3.24.4 | 3.25.1 | 3.25.3",
         link: "./protobuf/",
       },
       {
@@ -1792,7 +1967,12 @@ const techData = [
       },
       {
         name: "randomizedtesting",
-        versions: "2.3.2 | 2.5.2 | 2.7.2 | 2.8.1",
+        versions: "2.1.6 | 2.3.2 | 2.5.2 | 2.7.2 | 2.8.1",
+        link: "./java-libraries/",
+      },
+      {
+        name: "ratis-thirdparty",
+        versions: "0.6.0",
         link: "./java-libraries/",
       },
       {
@@ -1807,7 +1987,7 @@ const techData = [
       },
       {
         name: "Reactor Netty",
-        versions: "0.0.23 | 0.0.37 | 0.1.31 | 0.8.3.RELEASE | 0.8.11.RELEASE | 0.8.22.RELEASE | 0.9.13.RELEASE | 0.9.14.RELEASE | 1.0.0 | 1.0.7 | 1.0.17 | 1.0.18 | 1.0.23 | 1.0.32 | 1.0.34 | 1.0.36 | 1.0.39 | 1.0.48 | 1.1.13 | 1.1.15 | 1.1.31 | 1.2.13 | 1.2.18",
+        versions: "0.0.23 | 0.0.37 | 0.1.31 | 0.8.3.RELEASE | 0.8.11.RELEASE | 0.8.22.RELEASE | 0.9.13.RELEASE | 0.9.14.RELEASE | 1.0.0 | 1.0.6 | 1.0.7 | 1.0.17 | 1.0.18 | 1.0.22 | 1.0.23 | 1.0.32 | 1.0.34 | 1.0.36 | 1.0.39 | 1.0.48 | 1.1.13 | 1.1.15 | 1.1.31 | 1.2.13 | 1.2.18",
         link: "./java-libraries/",
       },
       {
@@ -1847,7 +2027,7 @@ const techData = [
       },
       {
         name: "rest-assured",
-        versions: "3.0.7",
+        versions: "3.0.7 | 3.1.1",
         link: "./java-libraries/",
       },
       {
@@ -1862,7 +2042,7 @@ const techData = [
       },
       {
         name: "RSocket Java",
-        versions: "1.0.3 | 1.0.5 | 1.1.1 | 1.1.2 | 1.1.3 | 1.1.4 | 1.1.5",
+        versions: "1.0.3 | 1.0.5 | 1.1.0 | 1.1.1 | 1.1.2 | 1.1.3 | 1.1.4 | 1.1.5",
         link: "./java-libraries/",
       },
       {
@@ -1872,7 +2052,7 @@ const techData = [
       },
       {
         name: "sdk-platform-java",
-        versions: "0.103.2 | 0.104.1 | 0.112.0 | 1.50.0 | 1.93.7 | 2.3.5 | 2.5.4 | 2.5.6 | 2.8.12 | 2.8.27 | 2.9.6 | 2.12.2 | 2.14.2 | 2.14.3 | 2.19.4",
+        versions: "0.103.2 | 0.104.1 | 0.104.5 | 0.112.0 | 1.50.0 | 1.93.7 | 2.1.6 | 2.3.5 | 2.5.4 | 2.5.6 | 2.6.2 | 2.8.12 | 2.8.27 | 2.9.6 | 2.12.2 | 2.14.2 | 2.14.3 | 2.19.4 | 2.19.5",
         link: "./java-libraries/",
       },
       {
@@ -1881,13 +2061,23 @@ const techData = [
         link: "./java-libraries/",
       },
       {
+        name: "server-metrics",
+        versions: "0.2.8",
+        link: "./java-libraries/",
+      },
+      {
         name: "servo",
         versions: "0.4.49 | 0.5.3 | 0.7.5 | 0.10.1",
         link: "./java-libraries/",
       },
       {
+        name: "shibboleth",
+        versions: "1.5.1",
+        link: "./java-libraries/",
+      },
+      {
         name: "shiro",
-        versions: "1.5.3 | 1.8.0 | 1.11.0 | 1.12.0",
+        versions: "1.2.6 | 1.5.3 | 1.8.0 | 1.9.1 | 1.11.0 | 1.12.0",
         link: "./java-libraries/",
       },
       {
@@ -1897,7 +2087,7 @@ const techData = [
       },
       {
         name: "sisu",
-        versions: "2.6.0",
+        versions: "2.1.1 | 2.6.0",
         link: "./java-libraries/",
       },
       {
@@ -1927,7 +2117,7 @@ const techData = [
       },
       {
         name: "smallrye-open-api",
-        versions: "2.1.2 | 3.0.1",
+        versions: "2.1.2 | 2.1.21 | 3.0.1",
         link: "./java-libraries/",
       },
       {
@@ -1977,7 +2167,7 @@ const techData = [
       },
       {
         name: "Spring® Batch",
-        versions: "3.0.10.RELEASE | 4.0.1.RELEASE | 4.1.0.RELEASE | 4.1.1.RELEASE | 4.1.2.RELEASE | 4.2.4.RELEASE | 4.2.7.RELEASE | 4.3.2 | 4.3.3 | 4.3.4 | 4.3.5 | 4.3.6 | 4.3.7 | 4.3.8 | 4.3.9 | 4.3.10 | 5.0.4 | 5.1.2 | 5.1.3 | 5.2.4 | 5.2.6",
+        versions: "3.0.7.RELEASE | 3.0.10.RELEASE | 4.0.1.RELEASE | 4.1.0.RELEASE | 4.1.1.RELEASE | 4.1.2.RELEASE | 4.2.4.RELEASE | 4.2.7.RELEASE | 4.3.2 | 4.3.3 | 4.3.4 | 4.3.5 | 4.3.6 | 4.3.7 | 4.3.8 | 4.3.9 | 4.3.10 | 5.0.4 | 5.1.2 | 5.1.3 | 5.2.4 | 5.2.6",
         link: "./spring/",
       },
       {
@@ -1987,7 +2177,7 @@ const techData = [
       },
       {
         name: "Spring® Cloud",
-        versions: "1.2.9.RELEASE | 2.0.6.RELEASE | 2.0.7.RELEASE | 3.1.6 | 3.1.9 | 4.2.3 | 4.2.4 | 4.3.3 | 4.3.4 | 2024.0.3 | 2025.0.3",
+        versions: "1.2.9.RELEASE | 2.0.6.RELEASE | 2.0.7.RELEASE | 2.1.1.RELEASE | 3.1.6 | 3.1.9 | 4.2.3 | 4.2.4 | 4.3.3 | 4.3.4 | 2024.0.3 | 2025.0.3",
         link: "./spring/",
       },
       {
@@ -2012,7 +2202,7 @@ const techData = [
       },
       {
         name: "Spring® Integration",
-        versions: "5.1.1.RELEASE | 5.1.2.RELEASE | 5.1.3.RELEASE | 5.1.4.RELEASE | 5.1.7.RELEASE | 5.1.9.RELEASE | 5.1.13.RELEASE | 5.2.7.RELEASE | 5.2.11.RELEASE | 5.3.2.RELEASE | 5.3.4.RELEASE | 5.4.5 | 5.4.6 | 5.4.7 | 5.5.4 | 5.5.12 | 5.5.16 | 5.5.19 | 5.5.20 | 6.0.9 | 6.1.5 | 6.2.5 | 6.2.11 | 6.3.10 | 6.3.11 | 6.4.9 | 6.4.10 | 6.5.9 | 6.5.10",
+        versions: "4.3.21.RELEASE | 5.1.1.RELEASE | 5.1.2.RELEASE | 5.1.3.RELEASE | 5.1.4.RELEASE | 5.1.7.RELEASE | 5.1.9.RELEASE | 5.1.13.RELEASE | 5.2.7.RELEASE | 5.2.11.RELEASE | 5.3.2.RELEASE | 5.3.4.RELEASE | 5.4.5 | 5.4.6 | 5.4.7 | 5.5.4 | 5.5.12 | 5.5.16 | 5.5.19 | 5.5.20 | 6.0.9 | 6.1.5 | 6.2.5 | 6.2.11 | 6.3.10 | 6.3.11 | 6.4.9 | 6.4.10 | 6.5.9 | 6.5.10",
         link: "./spring/",
       },
       {
@@ -2152,12 +2342,22 @@ const techData = [
       },
       {
         name: "truth",
-        versions: "0.30 | 1.0 | 1.0.1",
+        versions: "0.30 | 0.41 | 1.0 | 1.0.1",
+        link: "./java-libraries/",
+      },
+      {
+        name: "turbine",
+        versions: "1.0.0",
         link: "./java-libraries/",
       },
       {
         name: "twill",
         versions: "0.6.0-incubating",
+        link: "./java-libraries/",
+      },
+      {
+        name: "typesense-java",
+        versions: "1.3.0",
         link: "./java-libraries/",
       },
       {
@@ -2202,12 +2402,17 @@ const techData = [
       },
       {
         name: "wavefront-sdk-java",
-        versions: "1.13 | 2.6.6 | 3.0.4 | 3.1.0 | 3.4.3",
+        versions: "1.13 | 2.6.2 | 2.6.6 | 3.0.4 | 3.1.0 | 3.4.3",
         link: "./java-libraries/",
       },
       {
         name: "Weaviate Java Client",
         versions: "5.2.0",
+        link: "./java-libraries/",
+      },
+      {
+        name: "weld-core",
+        versions: "3.1.9.Final",
         link: "./java-libraries/",
       },
       {
@@ -2237,7 +2442,7 @@ const techData = [
       },
       {
         name: "wildfly-transaction-client",
-        versions: "1.0.2.Final | 1.0.3.Final | 1.1.4.Final | 1.1.7.Final | 2.0.1.Final | 2.0.2.Final | 3.0.0.Final",
+        versions: "1.0.2.Final | 1.0.3.Final | 1.1.4.Final | 1.1.7.Final | 2.0.0.Final | 2.0.1.Final | 2.0.2.Final | 3.0.0.Final",
         link: "./java-libraries/",
       },
       {
@@ -2262,12 +2467,17 @@ const techData = [
       },
       {
         name: "XMLUnit",
-        versions: "2.6.3 | 2.7.0 | 2.9.0 | 2.9.1",
+        versions: "2.6.3 | 2.7.0 | 2.8.4 | 2.9.0 | 2.9.1",
         link: "./java-libraries/",
       },
       {
         name: "XNIO",
-        versions: "3.5.1.Final | 3.8.0.Final | 3.8.7.Final | 3.8.8.Final",
+        versions: "3.3.8.Final | 3.5.1.Final | 3.8.0.Final | 3.8.7.Final | 3.8.8.Final",
+        link: "./java-libraries/",
+      },
+      {
+        name: "xom",
+        versions: "1.1 | 1.3.7",
         link: "./java-libraries/",
       },
       {
@@ -2282,12 +2492,22 @@ const techData = [
       },
       {
         name: "Eclipse Jetty",
-        versions: "7.6.0.v20120127 | 8.2.0.v20160908 | 9.2.3.v20140905 | 9.2.16.v20160414 | 9.4.24.v20191120 | 9.4.41.v20210516 | 9.4.48.v20220622 | 9.4.50.v20221201 | 9.4.51.v20230217 | 9.4.53.v20231009 | 9.4.57.v20241219 | 9.4.58.v20250814 | 9.4.59 | 9.4.60 | 9.4.61 | 9.4.62 | 9.4.63 | 9.4.64 | 9.4.65 | 9.4.66 | 9.4.67 | 10.0.26 | 10.0.27 | 10.0.28 | 10.0.29 | 10.0.30 | 10.0.31 | 10.0.32 | 10.0.33 | 10.0.34 | 10.0.35 | 11.0.18 | 11.0.19 | 11.0.26 | 11.0.27 | 11.0.28 | 11.0.29 | 11.0.30 | 11.0.31 | 11.0.32 | 11.0.33 | 11.0.34 | 12.0.22",
+        versions: "7.6.0.v20120127 | 8.2.0.v20160908 | 9.2.3.v20140905 | 9.2.5.v20141112 | 9.2.16.v20160414 | 9.4.24.v20191120 | 9.4.41.v20210516 | 9.4.48.v20220622 | 9.4.50.v20221201 | 9.4.51.v20230217 | 9.4.53.v20231009 | 9.4.57.v20241219 | 9.4.58.v20250814 | 9.4.59 | 9.4.60 | 9.4.61 | 9.4.62 | 9.4.63 | 9.4.64 | 9.4.65 | 9.4.66 | 9.4.67 | 10.0.26 | 10.0.27 | 10.0.28 | 10.0.29 | 10.0.30 | 10.0.31 | 10.0.32 | 10.0.33 | 10.0.34 | 10.0.35 | 11.0.18 | 11.0.19 | 11.0.26 | 11.0.27 | 11.0.28 | 11.0.29 | 11.0.30 | 11.0.31 | 11.0.32 | 11.0.33 | 11.0.34 | 11.0.35 | 12.0.22",
         link: "./jetty/",
       },
       {
         name: "zipkin-reporter-java",
         versions: "2.16.3",
+        link: "./java-libraries/",
+      },
+      {
+        name: "zjsonpatch",
+        versions: "0.4.4",
+        link: "./java-libraries/",
+      },
+      {
+        name: "zuul",
+        versions: "1.3.1",
         link: "./java-libraries/",
       },
     ],
@@ -2398,7 +2618,7 @@ const techData = [
       },
       {
         name: "axios",
-        versions: "0.15.3 | 0.17.0 | 0.17.1 | 0.18.0 | 0.18.1 | 0.19.0 | 0.19.2 | 0.20.0 | 0.21.1 | 0.21.2 | 0.21.4 | 0.24.0 | 0.26.0 | 0.26.1 | 0.27.2 | 0.33.0 | 1.3.4 | 1.6.2 | 1.6.8 | 1.7.5 | 1.7.7 | 1.7.9 | 1.8.2 | 1.8.4 | 1.11.0 | 1.12.2 | 1.13.2 | 1.13.5 | 1.13.6 | 1.15.0 | 1.15.2 | 1.16.0 | 1.16.1 | 1.17.0 | 1.18.0 | 1.18.1 | 1.19.0",
+        versions: "0.15.3 | 0.17.0 | 0.17.1 | 0.18.0 | 0.18.1 | 0.19.0 | 0.19.2 | 0.20.0 | 0.21.1 | 0.21.2 | 0.21.4 | 0.24.0 | 0.25.0 | 0.26.0 | 0.26.1 | 0.27.2 | 0.33.0 | 1.3.4 | 1.6.2 | 1.6.8 | 1.7.5 | 1.7.7 | 1.7.9 | 1.8.2 | 1.8.4 | 1.11.0 | 1.12.2 | 1.13.2 | 1.13.5 | 1.13.6 | 1.15.0 | 1.15.2 | 1.16.0 | 1.16.1 | 1.17.0 | 1.18.0 | 1.18.1 | 1.19.0 | 1.20.0",
         link: "./javascript-libraries/",
       },
       {
@@ -2444,6 +2664,11 @@ const techData = [
       {
         name: "babel-runtime-corejs3",
         versions: "7.11.2 | 7.11.5 | 7.12.5 | 7.12.13 | 7.12.18 | 7.14.8 | 7.15.3 | 7.16.7 | 7.18.9 | 7.21.0 | 7.21.5 | 7.22.6 | 7.22.15 | 7.23.2 | 7.23.9 | 7.24.1 | 7.24.5 | 7.25.7 | 7.25.9 |7.26.0 | 7.26.9 | 7.29.0",
+        link: "./babel/",
+      },
+      {
+        name: "babel-standalone",
+        versions: "7.25.7",
         link: "./babel/",
       },
       {
@@ -2592,6 +2817,11 @@ const techData = [
         link: "./javascript-libraries/",
       },
       {
+        name: "compressing",
+        versions: "1.10.0",
+        link: "./javascript-libraries/",
+      },
+      {
         name: "compression",
         versions: "1.5.2 | 1.7.3 | 1.7.4 | 1.7.5 | 1.8.1",
         link: "./javascript-libraries/",
@@ -2608,7 +2838,7 @@ const techData = [
       },
       {
         name: "cookie",
-        versions: "0.0.4 | 0.0.5 | 0.1.0 | 0.1.3 | 0.3.1 | 0.4.0 | 0.4.2 | 0.5.0 | 0.6.0 | 0.7.2",
+        versions: "0.0.4 | 0.0.5 | 0.1.0 | 0.1.2 | 0.1.3 | 0.3.1 | 0.4.0 | 0.4.2 | 0.5.0 | 0.6.0 | 0.7.2",
         link: "./javascript-libraries/",
       },
       {
@@ -2648,7 +2878,7 @@ const techData = [
       },
       {
         name: "csvtojson",
-        versions: "2.0.8",
+        versions: "1.1.12 | 2.0.8",
         link: "./javascript-libraries/",
       },
       {
@@ -2714,6 +2944,11 @@ const techData = [
       {
         name: "dompurify",
         versions: "2.0.8 | 2.3.0 | 2.3.3 | 2.3.10 | 2.4.0 | 2.4.3 | 2.4.7 | 2.5.8 | 2.5.9 | 3.0.1 | 3.0.2 | 3.0.3 | 3.0.4 | 3.0.5 | 3.0.6 | 3.0.8 | 3.0.9 | 3.0.11 | 3.1.0 | 3.1.1 | 3.1.2 | 3.1.3 | 3.1.4 | 3.1.6 | 3.2.3 | 3.2.6 | 3.2.7 | 3.3.3 | 3.4.0 | 3.4.5 | 3.4.6 | 3.4.7 | 3.4.8 | 3.4.9 | 3.4.10 | 3.4.11 | 3.4.12 | 3.4.13 | 3.4.14 | 3.4.15 | 3.4.16",
+        link: "./javascript-libraries/",
+      },
+      {
+        name: "domutils",
+        versions: "2.1.0 | 4.0.2",
         link: "./javascript-libraries/",
       },
       {
@@ -2863,7 +3098,7 @@ const techData = [
       },
       {
         name: "form-data",
-        versions: "0.0.8 | 0.1.4 | 0.2.0 | 1.0.0-rc3 | 1.0.1 | 2.0.0 | 2.1.4 | 2.3.3 | 3.0.0 | 3.0.1 | 4.0.0 | 4.0.1 | 4.0.2",
+        versions: "0.0.8 | 0.1.4 | 0.2.0 | 1.0.0-rc3 | 1.0.1 | 2.0.0 | 2.1.4 | 2.3.3 | 3.0.0 | 3.0.1 | 4.0.0 | 4.0.1 | 4.0.2 | 4.0.6",
         link: "./javascript-libraries/",
       },
       {
@@ -2903,7 +3138,7 @@ const techData = [
       },
       {
         name: "glob",
-        versions: "3.2.11 | 6.0.4 | 7.1.6 | 7.2.3 | 9.3.5 | 10.2.6 | 10.3.3 | 10.3.10 | 10.3.16 | 10.4.2 | 10.4.5 | 10.5.0 | 11.1.0 | 13.0.7",
+        versions: "3.2.11 | 6.0.4 | 7.1.6 | 7.2.3 | 9.3.5 | 10.2.6 | 10.3.3 | 10.3.10 | 10.3.16 | 10.4.2 | 10.4.5 | 10.5.0 | 11.0.3 | 11.1.0 | 13.0.7",
         link: "./javascript-libraries/",
       },
       {
@@ -3028,7 +3263,7 @@ const techData = [
       },
       {
         name: "http-proxy-middleware",
-        versions: "0.0.5 | 0.17.2 | 0.17.3 | 0.18.0 | 0.19.1 | 0.20.0 | 1.0.0 | 1.1.0 | 1.3.1 | 2.0.6 | 2.0.7 | 2.0.8 | 2.0.10 | 3.0.3 | 3.0.5 | 3.0.7 | 4.0.0",
+        versions: "0.0.5 | 0.17.2 | 0.17.3 | 0.18.0 | 0.19.1 | 0.19.2 | 0.20.0 | 1.0.0 | 1.1.0 | 1.3.1 | 2.0.6 | 2.0.7 | 2.0.8 | 2.0.10 | 3.0.3 | 3.0.5 | 3.0.7 | 4.0.0",
         link: "./javascript-libraries/",
       },
       {
@@ -3113,7 +3348,7 @@ const techData = [
       },
       {
         name: "jquery-mobile",
-        versions: "1.4.5",
+        versions: "1.2.1 | 1.4.5 | 1.5.0-rc1",
         link: "./javascript-libraries/",
       },
       {
@@ -3237,6 +3472,11 @@ const techData = [
         link: "./vite/",
       },
       {
+        name: "lightbox2",
+        versions: "2.6.0",
+        link: "./javascript-libraries/",
+      },
+      {
         name: "locutus",
         versions: "2.0.39",
         link: "./javascript-libraries/",
@@ -3322,6 +3562,11 @@ const techData = [
         link: "./javascript-libraries/",
       },
       {
+        name: "merge-deep",
+        versions: "3.0.2",
+        link: "./javascript-libraries/",
+      },
+      {
         name: "micromatch",
         versions: "2.3.11 | 3.1.10",
         link: "./javascript-libraries/",
@@ -3333,7 +3578,7 @@ const techData = [
       },
       {
         name: "minimatch",
-        versions: "0.0.4 | 0.0.5 | 0.2.5 | 0.2.14 | 0.3.0 | 0.4.0 | 1.0.0 | 2.0.10 | 3.0.3 | 3.0.4 | 3.0.5 | 3.0.8 | 3.1.2 | 3.1.5 | 4.2.3 | 5.1.0 | 5.1.1 | 5.1.2 | 5.1.6 | 5.1.9 | 7.4.6 | 8.0.4 | 8.0.7 | 9.0.3 | 9.0.4 | 9.0.5 | 9.0.9 | 10.1.1 | 10.1.2 | 10.2.2 | 10.2.3 | 10.2.4 | 10.2.5 | 10.2.6",
+        versions: "0.0.4 | 0.0.5 | 0.2.5 | 0.2.14 | 0.3.0 | 0.4.0 | 1.0.0 | 2.0.10 | 3.0.3 | 3.0.4 | 3.0.5 | 3.0.8 | 3.1.2 | 3.1.5 | 4.2.3 | 5.1.0 | 5.1.1 | 5.1.2 | 5.1.6 | 5.1.9 | 7.4.6 | 8.0.2 | 8.0.4 | 8.0.7 | 9.0.3 | 9.0.4 | 9.0.5 | 9.0.9 | 10.1.1 | 10.1.2 | 10.2.2 | 10.2.3 | 10.2.4 | 10.2.5 | 10.2.6",
         link: "./javascript-libraries/",
       },
       {
@@ -3388,7 +3633,7 @@ const techData = [
       },
       {
         name: "Mongoose",
-        versions: "5.13.23 | 6.12.2 | 7.8.8 | 9.4.1 | 9.5.0 | 9.6.2 | 9.6.3 | 9.7.1 | 9.7.2 | 9.7.3 | 9.7.4 | 9.9.4 | 9.9.5 | 9.10.1 | 9.10.4",
+        versions: "5.13.23 | 6.12.2 | 7.8.8 | 9.4.1 | 9.5.0 | 9.6.2 | 9.6.3 | 9.7.0 | 9.7.1 | 9.7.2 | 9.7.3 | 9.7.4 | 9.9.4 | 9.9.5 | 9.10.1 | 9.10.3 | 9.10.4",
         link: "./mongoose/",
       },
       {
@@ -3508,7 +3753,7 @@ const techData = [
       },
       {
         name: "node-fetch",
-        versions: "1.6.3 | 1.7.3 | 2.1.2 | 2.6.0 | 2.6.1",
+        versions: "1.6.3 | 1.7.3 | 2.1.2 | 2.6.0 | 2.6.1 | 2.6.5",
         link: "./node-fetch/",
       },
       {
@@ -3532,8 +3777,23 @@ const techData = [
         link: "./javascript-libraries/",
       },
       {
+        name: "node-server",
+        versions: "1.12.0 | 1.13.7 | 1.13.8",
+        link: "./javascript-libraries/",
+      },
+      {
+        name: "normalize-url",
+        versions: "4.5.0",
+        link: "./javascript-libraries/",
+      },
+      {
         name: "npm",
         versions: "5.10.0 | 6.13.4",
+        link: "./javascript-libraries/",
+      },
+      {
+        name: "npm-registry-fetch",
+        versions: "1.1.1",
         link: "./javascript-libraries/",
       },
       {
@@ -3548,8 +3808,18 @@ const techData = [
       },
       {
         name: "Nuxt",
-        versions: "0.10.7 | 1.4.5 | 2.18.1 | 3.2.0 | 3.12.3 | 3.12.4 | 4.0.3",
+        versions: "0.10.7 | 1.4.5 | 2.18.1 | 3.2.0 | 3.12.3 | 3.12.4 | 3.19.3 | 4.0.3",
         link: "./nuxt/",
+      },
+      {
+        name: "nuxt-devtools",
+        versions: "1.7.1 | 2.7.0",
+        link: "./javascript-libraries/",
+      },
+      {
+        name: "nuxt-schema",
+        versions: "3.21.11",
+        link: "./javascript-libraries/",
       },
       {
         name: "object-path",
@@ -3633,7 +3903,7 @@ const techData = [
       },
       {
         name: "pacote",
-        versions: "7.6.1 | 8.1.6 | 11.3.5 | 12.0.2 | 12.0.3 | 13.6.1 | 13.6.2 | 15.2.0 | 17.0.7 | 18.0.6 | 19.0.2 | 20.0.0 | 20.0.1 | 21.0.1 | 21.0.3 | 21.0.4 | 21.4.0 | 21.5.0",
+        versions: "7.6.1 | 8.1.6 | 11.3.5 | 12.0.2 | 12.0.3 | 13.6.1 | 13.6.2 | 15.2.0 | 17.0.6 | 17.0.7 | 18.0.6 | 19.0.2 | 20.0.0 | 20.0.1 | 21.0.1 | 21.0.3 | 21.0.4 | 21.4.0 | 21.5.0",
         link: "./javascript-libraries/",
       },
       {
@@ -3708,7 +3978,7 @@ const techData = [
       },
       {
         name: "postcss-selector-parser",
-        versions: "2.2.3 | 3.1.2 | 5.0.0 | 6.0.2 | 6.0.16 | 6.1.2 | 6.1.4 | 7.1.0 | 7.1.1 | 7.1.4",
+        versions: "2.2.3 | 3.1.2 | 5.0.0 | 6.0.2 | 6.0.14 | 6.0.16 | 6.1.2 | 6.1.4 | 7.1.0 | 7.1.1 | 7.1.4 | 7.1.5 | 7.1.6",
         link: "./javascript-libraries/",
       },
       {
@@ -3873,7 +4143,7 @@ const techData = [
       },
       {
         name: "request",
-        versions: "2.36.0 | 2.37.0 | 2.40.0 | 2.57.0 | 2.65.0 | 2.67.0 | 2.75.0 | 2.81.0 | 2.87.0 | 2.88.0 | 2.88.2",
+        versions: "2.36.0 | 2.37.0 | 2.40.0 | 2.57.0 | 2.65.0 | 2.67.0 | 2.73.0 | 2.75.0 | 2.81.0 | 2.87.0 | 2.88.0 | 2.88.2",
         link: "./javascript-libraries/",
       },
       {
@@ -3883,7 +4153,7 @@ const techData = [
       },
       {
         name: "Rollup",
-        versions: "0.36.3 | 0.41.6 | 0.56.4 | 0.57.1 | 0.59.4 | 0.63.5 | 1.32.1 | 2.1.0 | 2.26.5 | 2.38.4 | 2.77.3 | 2.79.1 | 2.79.2 | 3.15.0 | 4.22.4",
+        versions: "0.36.3 | 0.41.6 | 0.56.4 | 0.57.1 | 0.59.4 | 0.63.5 | 1.32.1 | 2.1.0 | 2.26.5 | 2.38.4 | 2.77.3 | 2.79.1 | 2.79.2 | 3.15.0 | 3.29.4 | 4.22.4",
         link: "./javascript-libraries/",
       },
       {
@@ -3993,7 +4263,7 @@ const techData = [
       },
       {
         name: "simple-git",
-        versions: "3.36.0",
+        versions: "1.1.1 | 3.36.0",
         link: "./javascript-libraries/",
       },
       {
@@ -4028,7 +4298,7 @@ const techData = [
       },
       {
         name: "spin.js",
-        versions: "4.1.2",
+        versions: "2.3.2 | 4.1.2",
         link: "./javascript-libraries/",
       },
       {
@@ -4103,12 +4373,12 @@ const techData = [
       },
       {
         name: "tar",
-        versions: "1.0.3 | 2.1.1 | 2.2.1 | 2.2.2 | 4.4.6 | 4.4.19 | 6.0.2 | 6.1.0 | 6.1.6 | 6.1.15 | 6.2.0 | 6.2.1 | 7.5.7 | 7.5.17 | 7.5.18 | 7.5.21 | 7.5.22",
+        versions: "1.0.3 | 2.1.1 | 2.2.1 | 2.2.2 | 4.4.6 | 4.4.18 | 4.4.19 | 6.0.2 | 6.1.0 | 6.1.6 | 6.1.15 | 6.2.0 | 6.2.1 | 7.5.7 | 7.5.17 | 7.5.18 | 7.5.21 | 7.5.22 | 7.5.24",
         link: "./javascript-libraries/",
       },
       {
         name: "tar-fs",
-        versions: "1.5.1 | 2.1.1 | 3.0.4",
+        versions: "1.5.1 | 2.1.1 | 2.1.5 | 3.0.4 | 3.1.2 | 3.1.3",
         link: "./javascript-libraries/",
       },
       {
@@ -4168,7 +4438,7 @@ const techData = [
       },
       {
         name: "underscore",
-        versions: "1.4.4 | 1.6.0 | 1.7.0 | 1.9.1 | 1.13.4 | 1.13.6",
+        versions: "1.4.4 | 1.6.0 | 1.7.0 | 1.9.1 | 1.13.4 | 1.13.6 | 1.13.7",
         link: "./javascript-libraries/",
       },
       {
@@ -4228,7 +4498,7 @@ const techData = [
       },
       {
         name: "Vite",
-        versions: "2.9.18 | 3.2.11 | 4.1.5 | 4.4.6 | 4.5.0 | 4.5.5 | 4.5.14 | 5.0.12 | 5.2.11 | 5.4.10 | 5.4.14 | 5.4.21 | 6.4.2 | 6.4.3 | 7.2.6 | 7.3.2 | 7.3.3 | 8.0.8 | 8.0.9 | 8.0.10 | 8.0.12 | 8.0.16 | 8.1.3",
+        versions: "2.9.18 | 3.2.11 | 4.1.5 | 4.4.6 | 4.5.0 | 4.5.5 | 4.5.14 | 5.0.12 | 5.2.11 | 5.4.10 | 5.4.14 | 5.4.21 | 6.4.2 | 6.4.3 | 7.2.6 | 7.3.2 | 7.3.3 | 8.0.8 | 8.0.9 | 8.0.10 | 8.0.12 | 8.0.16 | 8.1.3 | 8.1.5",
         link: "./vite/",
       },
       {
@@ -4438,7 +4708,7 @@ const techData = [
       },
       {
         name: "ws",
-        versions: "0.8.1 | 1.1.1 | 1.1.2 | 1.1.5 | 2.3.1 | 3.3.3 | 4.1.0 | 6.0.0 | 6.1.4 | 6.2.1 | 6.2.2 | 6.2.3 | 6.2.4 | 6.2.6 | 7.1.2 | 7.4.0 | 7.4.3 | 7.4.5 | 7.4.6 | 7.5.3 | 7.5.9 | 7.5.10 | 7.5.13 | 8.2.3 | 8.4.2 | 8.5.0 | 8.11.0 | 8.12.0 | 8.12.1 | 8.13.0 | 8.14.2 | 8.16.0 | 8.17.0 | 8.17.1 | 8.18.0 | 8.18.2 | 8.18.3 | 8.19.0 | 8.20.0",
+        versions: "0.8.1 | 1.0.1 | 1.1.1 | 1.1.2 | 1.1.5 | 2.3.1 | 3.3.3 | 4.1.0 | 6.0.0 | 6.1.4 | 6.2.1 | 6.2.2 | 6.2.3 | 6.2.4 | 6.2.6 | 7.1.2 | 7.4.0 | 7.4.3 | 7.4.5 | 7.4.6 | 7.5.3 | 7.5.9 | 7.5.10 | 7.5.13 | 8.2.3 | 8.4.2 | 8.5.0 | 8.11.0 | 8.12.0 | 8.12.1 | 8.13.0 | 8.14.2 | 8.16.0 | 8.17.0 | 8.17.1 | 8.18.0 | 8.18.2 | 8.18.3 | 8.19.0 | 8.20.0",
         link: "./javascript-libraries/",
       },
       {
@@ -4448,7 +4718,7 @@ const techData = [
       },
       {
         name: "xml2js",
-        versions: "0.2.6 | 0.2.8 | 0.4.4 | 0.4.23",
+        versions: "0.2.6 | 0.2.8 | 0.4.4 | 0.4.17 | 0.4.23 | 0.5.0 | 0.6.0 | 0.6.2",
         link: "./javascript-libraries/",
       },
       {
