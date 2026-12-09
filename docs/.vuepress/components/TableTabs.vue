@@ -1,6 +1,6 @@
 <script setup>
 import { ref, computed, useSlots, onMounted, watch, nextTick, useId } from 'vue'
-import { groupChoice, setGroupChoice, storedGroupChoice } from '../utils/tabGroups'
+import { groupChoice, groupKeyFor, setGroupChoice, storedGroupChoice } from '../utils/tabGroups'
 
 const slots = useSlots()
 const tabKeys = Object.keys(slots)
@@ -29,11 +29,11 @@ const props = defineProps({
     type: Object,
     default: () => ({})
   },
-  // Kept for backward compatibility with pages that pass :bottom-line="false".
-  // The block now has its own border, so no extra rule is drawn.
-  bottomLine: {
-    type: Boolean,
-    default: true
+  // Answer the same question as other blocks under this name, where the
+  // wording differs too much for the grouping to spot it on its own.
+  group: {
+    type: String,
+    default: ''
   },
   // Force the segmented button row. Short tab sets get it automatically;
   // this only matters for a set the heuristic would put in a select.
@@ -66,10 +66,10 @@ const autoButtons = computed(() => {
 
 const useButtons = computed(() => !props.dropdown && (props.buttons || autoButtons.value))
 
-// Same choice, asked once per page: every TableTabs with the same set of tabs
-// (RPM/DEB/APK, Built-in/Loadable, …) shares one value, and the value is
-// remembered across pages.
-const groupKey = tabKeys.join('|')
+// Same choice, asked once per page: blocks asking the same question share one
+// answer, and it is remembered across pages. Keyed on the displayed names, not
+// the slot keys, so a tab set lines up with the CodeTabs blocks around it.
+const groupKey = props.group || groupKeyFor(tabKeys.map(tabLabel))
 
 const tabRefs = ref([])
 
@@ -128,17 +128,17 @@ onMounted(() => {
   }
 
   const remembered = groupChoice(groupKey) ?? storedGroupChoice(groupKey)
-  if (tabKeys.includes(remembered)) activeTab.value = remembered
+  if (tabKeys[remembered]) activeTab.value = tabKeys[remembered]
 })
 
 // Follow the other blocks of this group when one of them changes.
-watch(() => groupChoice(groupKey), (value) => {
-  if (tabKeys.includes(value)) activeTab.value = value
+watch(() => groupChoice(groupKey), (index) => {
+  if (tabKeys[index]) activeTab.value = tabKeys[index]
 })
 
 watch(activeTab, (newVal) => {
   if (!newVal) return
-  setGroupChoice(groupKey, newVal)
+  setGroupChoice(groupKey, tabKeys.indexOf(newVal))
   // Only the long sets still own the URL hash: the short ones are now button
   // rows, and having a dozen of them rewrite the hash broke heading anchors.
   if (!useButtons.value) {
@@ -237,13 +237,13 @@ watch(activeTab, (newVal) => {
    region is bracketed top and bottom, with no sides. */
 .tab-content {
   position: relative;
-  padding: .8rem .7rem 1rem;
+  padding: .8rem 0 1rem;
 }
 
 .table-tabs > .tab-content::after {
   content: '';
   position: absolute;
-  left: .7rem; right: .7rem; bottom: 0;
+  left: 0; right: 0; bottom: 0;
   border-bottom: 1px solid #e1e4e8;
 }
 

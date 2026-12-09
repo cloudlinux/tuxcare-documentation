@@ -46,7 +46,7 @@
 <script>
 import { useId } from 'vue'
 import { copyText, ensureLiveRegion } from '../utils/announce'
-import { groupChoice, setGroupChoice, storedGroupChoice } from '../utils/tabGroups'
+import { groupChoice, groupKeyFor, setGroupChoice, storedGroupChoice } from '../utils/tabGroups'
 
 export default {
   name: 'CodeTabs',
@@ -59,6 +59,12 @@ export default {
     label: {
       type: String,
       default: 'Code variants'
+    },
+    // Answer the same question as other blocks under this name, where the
+    // wording differs too much for the grouping to spot it on its own.
+    group: {
+      type: String,
+      default: ''
     }
   },
   setup() {
@@ -73,31 +79,28 @@ export default {
   },
   created() {
     this.tabRefs = []
-    // Same key as TableTabs: blocks offering the same set of variants answer
-    // the question once. A page full of Composer CLI / composer.json blocks
-    // follows the first choice, and an RPM/DEB/APK set lines up with the
-    // table above it.
-    this.groupKey = this.tabs.map((t) => t.title).join('|')
+    // Same key as TableTabs: blocks asking the same question answer it once.
+    // A page full of Composer CLI / composer.json blocks follows the first
+    // choice — so do the Composer CLI / auth.json blocks, since the question
+    // is the same one — and an RPM/DEB/APK set lines up with the table above.
+    this.groupKey = this.group || groupKeyFor(this.tabs.map((t) => t.title))
   },
   watch: {
     activeTab(index) {
       this.highlight()
       this.$nextTick(this.updateFade)
-      const title = this.tabs[index]?.title
-      if (title) setGroupChoice(this.groupKey, title)
+      setGroupChoice(this.groupKey, index)
     }
   },
   mounted() {
     const remembered = groupChoice(this.groupKey) ?? storedGroupChoice(this.groupKey)
-    const index = this.tabs.findIndex((t) => t.title === remembered)
-    if (index > -1) this.activeTab = index
+    if (this.tabs[remembered]) this.activeTab = remembered
 
     // Follow the other blocks of this group when one of them changes.
     this.$watch(
       () => groupChoice(this.groupKey),
-      (value) => {
-        const next = this.tabs.findIndex((t) => t.title === value)
-        if (next > -1) this.activeTab = next
+      (index) => {
+        if (this.tabs[index]) this.activeTab = index
       }
     )
 
@@ -191,7 +194,7 @@ export default {
 }
 
 .code-tabs > .tab-content {
-  margin: 0 0.7rem;
+  margin: 0;
 }
 
 /* No track of its own: the band is the only background, and the selected tab

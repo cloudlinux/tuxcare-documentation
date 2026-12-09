@@ -4,11 +4,8 @@
 
 - Designed to combine code, for example, one-purpose commands for different Linux systems.
 - Has a built-in copy button and scroll.
-- Uses the same control as TableTabs, and shares the reader's choice with it: blocks offering
-  the same set of titles answer the question once. Pick `composer.json` in one block and every
-  other `Composer CLI` / `composer.json` block on the page follows, including the TableTabs
-  blocks whose tab names match. The choice is remembered on the next page too, so keep the
-  titles spelled the same way across pages or the blocks will not line up.
+- Uses the same control as TableTabs, and shares the reader's choice with it. See
+  **Shared choice** at the end of this page.
 
 **Usage example**:
 
@@ -41,8 +38,8 @@
 - The control shape is chosen for you: two to four short options become a row of buttons,
   longer or more numerous sets stay a drop-down. Force either with `:buttons="true"` or
   `:dropdown="true"` when the automatic choice reads badly.
-- Shares the reader's choice with every other block offering the same tab names, CodeTabs
-  included, and remembers it on the next page.
+- Shares the reader's choice with the blocks around it, CodeTabs included, and remembers it on
+  the next page. See **Shared choice** at the end of this page.
 - Only the drop-down form writes the chosen option to the URL, so a link to one option can be
   sent to another person. The button form does not, because a page carrying a dozen of them
   used to overwrite the heading anchors.
@@ -51,11 +48,12 @@
 **Tab names**:
 
 - Written in the templates as `#XX_YY_ZZ`; when rendering, `_` becomes a space.
-- That is the only substitution there is, so a name that needs any other character — a dot in
-  `ASP.NET`, a hyphen in `react-router` — cannot be built from the template name. Pass it in
-  `:labels` instead: `<TableTabs :labels="{ react_router_7: 'react-router 7' }">`.
-- The names are also the key the blocks are grouped by, so two blocks line up only when their
-  tab names match exactly.
+- That is the only substitution, so everything else in the name survives as written: dots and
+  hyphens need nothing special (`#react-router_6.3.0` renders as *react-router 6.3.0*,
+  `#ASP.NET_Core_Runtime` as *ASP.NET Core Runtime*).
+- Use `:labels` when the name on screen has to differ from the template name — it needs a
+  literal `_`, or a character a template name cannot carry:
+  `<TableTabs :labels="{ com_dotnet: 'com_dotnet' }">`.
 
 **Known issues**: 
 
@@ -235,3 +233,29 @@ Where:
 - `ICON` — emoji (e.g. `🔒`) or markdown image (`![](/images/icon.webp)`)
 - `[Link text](url)` — the card title and destination (required)
 - `— Description` — text after the em-dash becomes the card subtitle (optional)
+
+## Shared choice (TableTabs and CodeTabs)
+
+A page asks the same question many times — RPM or DEB, Maven or Gradle, the Composer command
+or the file — and the reader should answer it once. Both components share one answer.
+
+**How blocks are matched**: by the first option's name with anything in brackets removed, plus
+how many options there are. So all of these answer together:
+
+- `Maven (pom.xml) / Gradle (build.gradle)`, `Maven (~/.m2/settings.xml) / Gradle (~/.gradle/gradle.properties)`
+  and `Maven / Gradle`
+- `Composer CLI / composer.json` and `Composer CLI / auth.json`
+- an `RPM / DEB / APK` table and the `RPM / DEB / APK` commands under it
+
+What is stored is the option's **position**, not its name, which is what lets differently
+worded sets follow each other. Sets of a different length stay separate: picking APK in an
+`RPM / DEB / APK` row leaves an `RPM / DEB` row alone.
+
+**When the match is wrong**: name the group yourself with `group`, on either component. Blocks
+sharing a `group` answer together whatever they are called, and a block with a `group` of its
+own is matched with nothing else.
+
+    <TableTabs group="package-format">
+    <CodeTabs group="package-format" :tabs="[ ... ]" />
+
+The answer is kept in `localStorage`, so it also carries to the next page.

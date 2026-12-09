@@ -3537,7 +3537,7 @@ Extensions marked *TS only* or *NTS only* are available only in the Thread Safe 
 
   <template #PHP_5.2_Windows_extensions>
 
-  <TableTabs buttons :bottom-line="false">
+  <TableTabs buttons>
 
   <template #Built-in>
 
@@ -3710,7 +3710,7 @@ Extensions marked *TS only* or *NTS only* are available only in the Thread Safe 
 
   <template #PHP_5.4_Windows_extensions>
 
-  <TableTabs buttons :bottom-line="false">
+  <TableTabs buttons>
 
   <template #Built-in>
 
@@ -3814,7 +3814,7 @@ Extensions marked *TS only* or *NTS only* are available only in the Thread Safe 
 
   <template #PHP_5.6_Windows_extensions>
 
-  <TableTabs buttons :bottom-line="false">
+  <TableTabs buttons>
 
   <template #Built-in>
 
@@ -3914,7 +3914,7 @@ Extensions marked *TS only* or *NTS only* are available only in the Thread Safe 
 
   <template #PHP_7.2_Windows_extensions>
 
-  <TableTabs buttons :bottom-line="false">
+  <TableTabs buttons>
 
   <template #Built-in>
 
@@ -4014,7 +4014,7 @@ Extensions marked *TS only* or *NTS only* are available only in the Thread Safe 
 
   <template #PHP_7.3_Windows_extensions>
 
-  <TableTabs buttons :bottom-line="false">
+  <TableTabs buttons>
 
   <template #Built-in>
 
@@ -4114,7 +4114,7 @@ Extensions marked *TS only* or *NTS only* are available only in the Thread Safe 
 
   <template #PHP_7.4_Windows_extensions>
 
-  <TableTabs buttons :bottom-line="false">
+  <TableTabs buttons>
 
   <template #Built-in>
 
@@ -4213,7 +4213,7 @@ Extensions marked *TS only* or *NTS only* are available only in the Thread Safe 
 
   <template #PHP_8.0_Windows_extensions>
 
-  <TableTabs buttons :bottom-line="false">
+  <TableTabs buttons>
 
   <template #Built-in>
 
@@ -4310,7 +4310,7 @@ Extensions marked *TS only* or *NTS only* are available only in the Thread Safe 
 
   <template #PHP_8.1_Windows_extensions>
 
-  <TableTabs buttons :bottom-line="false">
+  <TableTabs buttons>
 
   <template #Built-in>
 
