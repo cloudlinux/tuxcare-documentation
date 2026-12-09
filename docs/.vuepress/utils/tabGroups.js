@@ -1,18 +1,17 @@
 import { reactive } from 'vue'
 
-// Shared across every TableTabs and CodeTabs instance on the page: blocks that
-// ask the same question (RPM/DEB/APK, Maven/Gradle, Composer CLI or the file)
-// answer it once instead of asking again at every section.
+// Shared across every TableTabs instance on the page: blocks that ask the same
+// question (RPM/DEB/APK, the ecosystem, …) answer it once instead of asking
+// again at every section. CodeTabs keeps its own choice and is not part of it.
 // Written only from client-side interaction, so SSR never touches it.
 const choices = reactive({})
 
 const storageKey = (group) => `tuxcare-docs:table-tabs:${group}`
 
-// The same question is rarely worded the same way twice: a page offers
-// "Maven (pom.xml) / Gradle (build.gradle)" in one step and "Maven / Gradle"
-// in the next, or "Composer CLI / composer.json" here and
-// "Composer CLI / auth.json" there. Grouping on the full list of names splits
-// those into separate questions and the reader has to answer each one.
+// The same question is rarely worded the same way twice: one block offers
+// "RPM-based (YUM) / DEB-based (APT)" and the next "RPM-based / DEB-based".
+// Grouping on the full list of names splits those into separate questions and
+// the reader has to answer each one.
 //
 // So the group is keyed on the first option with any qualifier in brackets
 // removed, plus how many options there are. Sets of a different length stay
