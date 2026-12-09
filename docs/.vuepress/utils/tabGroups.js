@@ -32,7 +32,7 @@ export function groupChoice(group) {
 // right when a set lists the same options in another order; the position is
 // what carries it across sets that word the same option differently.
 export function setGroupChoice(group, index, label) {
-  const choice = { index, label: normalize(label) }
+  const choice = { index, name: String(label), label: normalize(label) }
   choices[group] = choice
   try {
     window.localStorage.setItem(storageKey(group), JSON.stringify(choice))
@@ -58,11 +58,21 @@ export function storedGroupChoice(group) {
 // points at nothing this block offers. The name wins: a page that lists
 // Java / JavaScript / Python / PHP / .NET must not hand a reader who chose PHP
 // the option that happens to sit in PHP's old position.
+//
+// Two options of one block can share a name once brackets are removed:
+// "Manual (via PowerShell script)" and "Manual" are both "Manual". So the
+// option at the remembered position is kept when its name still fits, the
+// exact name decides between several fits, and the first fit is the last
+// resort. Without this, picking "Manual" snapped back to the PowerShell tab.
 export function resolveChoice(choice, labels) {
   if (!choice) return -1
+  const atIndex = Number.isInteger(choice.index) && choice.index < labels.length ? choice.index : -1
   if (choice.label) {
+    if (atIndex > -1 && normalize(labels[atIndex]) === choice.label) return atIndex
+    const exact = choice.name ? labels.indexOf(choice.name) : -1
+    if (exact > -1) return exact
     const byName = labels.findIndex((label) => normalize(label) === choice.label)
     if (byName > -1) return byName
   }
-  return Number.isInteger(choice.index) && choice.index < labels.length ? choice.index : -1
+  return atIndex
 }
