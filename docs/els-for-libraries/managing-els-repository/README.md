@@ -89,7 +89,7 @@ dotnet build
 
 ## Source Code
 
-<TableTabs label="Choose the Ecosystem: " :labels="{ javaSources: 'Java', dotnetSources: '.NET' }">
+<TableTabs label="Choose the Ecosystem: " group="els-repository-sources" :labels="{ javaSources: 'Java', dotnetSources: '.NET' }">
 
 <template #javaSources>
 

@@ -46,7 +46,7 @@
 <script>
 import { useId } from 'vue'
 import { copyText, ensureLiveRegion } from '../utils/announce'
-import { groupChoice, groupKeyFor, setGroupChoice, storedGroupChoice } from '../utils/tabGroups'
+import { groupChoice, groupKeyFor, resolveChoice, setGroupChoice, storedGroupChoice } from '../utils/tabGroups'
 
 export default {
   name: 'CodeTabs',
@@ -83,24 +83,27 @@ export default {
     // A page full of Composer CLI / composer.json blocks follows the first
     // choice — so do the Composer CLI / auth.json blocks, since the question
     // is the same one — and an RPM/DEB/APK set lines up with the table above.
-    this.groupKey = this.group || groupKeyFor(this.tabs.map((t) => t.title))
+    this.tabLabels = this.tabs.map((t) => t.title)
+    this.groupKey = this.group || groupKeyFor(this.tabLabels)
   },
   watch: {
     activeTab(index) {
       this.highlight()
       this.$nextTick(this.updateFade)
-      setGroupChoice(this.groupKey, index)
+      setGroupChoice(this.groupKey, index, this.tabLabels[index])
     }
   },
   mounted() {
-    const remembered = groupChoice(this.groupKey) ?? storedGroupChoice(this.groupKey)
-    if (this.tabs[remembered]) this.activeTab = remembered
+    const remembered = resolveChoice(
+      groupChoice(this.groupKey) ?? storedGroupChoice(this.groupKey), this.tabLabels)
+    if (remembered > -1) this.activeTab = remembered
 
     // Follow the other blocks of this group when one of them changes.
     this.$watch(
       () => groupChoice(this.groupKey),
-      (index) => {
-        if (this.tabs[index]) this.activeTab = index
+      (choice) => {
+        const index = resolveChoice(choice, this.tabLabels)
+        if (index > -1) this.activeTab = index
       }
     )
 

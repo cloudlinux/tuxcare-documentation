@@ -1,6 +1,6 @@
 <script setup>
 import { ref, computed, useSlots, onMounted, watch, nextTick, useId } from 'vue'
-import { groupChoice, groupKeyFor, setGroupChoice, storedGroupChoice } from '../utils/tabGroups'
+import { groupChoice, groupKeyFor, resolveChoice, setGroupChoice, storedGroupChoice } from '../utils/tabGroups'
 
 const slots = useSlots()
 const tabKeys = Object.keys(slots)
@@ -69,7 +69,8 @@ const useButtons = computed(() => !props.dropdown && (props.buttons || autoButto
 // Same choice, asked once per page: blocks asking the same question share one
 // answer, and it is remembered across pages. Keyed on the displayed names, not
 // the slot keys, so a tab set lines up with the CodeTabs blocks around it.
-const groupKey = props.group || groupKeyFor(tabKeys.map(tabLabel))
+const tabLabels = tabKeys.map(tabLabel)
+const groupKey = props.group || groupKeyFor(tabLabels)
 
 const tabRefs = ref([])
 
@@ -127,18 +128,20 @@ onMounted(() => {
     return
   }
 
-  const remembered = groupChoice(groupKey) ?? storedGroupChoice(groupKey)
-  if (tabKeys[remembered]) activeTab.value = tabKeys[remembered]
+  const remembered = resolveChoice(groupChoice(groupKey) ?? storedGroupChoice(groupKey), tabLabels)
+  if (remembered > -1) activeTab.value = tabKeys[remembered]
 })
 
 // Follow the other blocks of this group when one of them changes.
-watch(() => groupChoice(groupKey), (index) => {
-  if (tabKeys[index]) activeTab.value = tabKeys[index]
+watch(() => groupChoice(groupKey), (choice) => {
+  const index = resolveChoice(choice, tabLabels)
+  if (index > -1) activeTab.value = tabKeys[index]
 })
 
 watch(activeTab, (newVal) => {
   if (!newVal) return
-  setGroupChoice(groupKey, tabKeys.indexOf(newVal))
+  const index = tabKeys.indexOf(newVal)
+  setGroupChoice(groupKey, index, tabLabels[index])
   // Only the long sets still own the URL hash: the short ones are now button
   // rows, and having a dozen of them rewrite the hash broke heading anchors.
   if (!useButtons.value) {

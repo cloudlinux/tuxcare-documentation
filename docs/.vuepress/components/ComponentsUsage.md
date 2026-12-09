@@ -247,13 +247,18 @@ how many options there are. So all of these answer together:
 - `Composer CLI / composer.json` and `Composer CLI / auth.json`
 - an `RPM / DEB / APK` table and the `RPM / DEB / APK` commands under it
 
-What is stored is the option's **position**, not its name, which is what lets differently
-worded sets follow each other. Sets of a different length stay separate: picking APK in an
-`RPM / DEB / APK` row leaves an `RPM / DEB` row alone.
+What is stored is the option's **name and its position**. The name is tried first, so a page
+listing *Java / JavaScript / Python / PHP / .NET* gives a reader who chose PHP that PHP, not
+whatever now sits in PHP's old place. The position is the fallback, and it is what lets
+differently worded sets follow each other. Sets of a different length stay separate: picking
+APK in an `RPM / DEB / APK` row leaves an `RPM / DEB` row alone.
 
 **When the match is wrong**: name the group yourself with `group`, on either component. Blocks
 sharing a `group` answer together whatever they are called, and a block with a `group` of its
-own is matched with nothing else.
+own is matched with nothing else. Reach for it when two sets of the same length start with the
+same option but offer different ones after it — `Java / .NET` and `Java / Go` would otherwise
+hand a reader who chose .NET the Go feeds, which is why the ecosystem block in
+`managing-els-repository` carries `group="els-repository-sources"`.
 
     <TableTabs group="package-format">
     <CodeTabs group="package-format" :tabs="[ ... ]" />
