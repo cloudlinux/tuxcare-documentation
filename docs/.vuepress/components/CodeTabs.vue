@@ -1,5 +1,6 @@
 <template>
   <div class="code-tabs">
+    <div class="tab-header">
     <div class="tab-buttons" role="tablist" :aria-label="label">
       <button
         v-for="(tab, index) in tabs"
@@ -17,6 +18,7 @@
       >
         {{ tab.title }}
       </button>
+    </div>
     </div>
 
     <div
@@ -44,6 +46,7 @@
 <script>
 import { useId } from 'vue'
 import { copyText, ensureLiveRegion } from '../utils/announce'
+import { groupChoice, setGroupChoice, storedGroupChoice } from '../utils/tabGroups'
 
 export default {
   name: 'CodeTabs',
@@ -70,14 +73,34 @@ export default {
   },
   created() {
     this.tabRefs = []
+    // Same key as TableTabs: blocks offering the same set of variants answer
+    // the question once. A page full of Composer CLI / composer.json blocks
+    // follows the first choice, and an RPM/DEB/APK set lines up with the
+    // table above it.
+    this.groupKey = this.tabs.map((t) => t.title).join('|')
   },
   watch: {
-    activeTab() {
+    activeTab(index) {
       this.highlight()
       this.$nextTick(this.updateFade)
+      const title = this.tabs[index]?.title
+      if (title) setGroupChoice(this.groupKey, title)
     }
   },
   mounted() {
+    const remembered = groupChoice(this.groupKey) ?? storedGroupChoice(this.groupKey)
+    const index = this.tabs.findIndex((t) => t.title === remembered)
+    if (index > -1) this.activeTab = index
+
+    // Follow the other blocks of this group when one of them changes.
+    this.$watch(
+      () => groupChoice(this.groupKey),
+      (value) => {
+        const next = this.tabs.findIndex((t) => t.title === value)
+        if (next > -1) this.activeTab = next
+      }
+    )
+
     ensureLiveRegion()
     this.highlight()
     this.$nextTick(this.updateFade)
@@ -152,35 +175,71 @@ export default {
 
 <style scoped>
 .code-tabs {
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  overflow: hidden;
   margin-bottom: 1.5rem;
 }
 
+/* Same band and same segmented control as TableTabs, so a page never shows
+   two different languages for "pick a variant". */
+/* Same rule as TableTabs: the band sets the width of the region and the code
+   block sits under it, never wider. */
+.tab-header {
+  display: flex; align-items: center; flex-wrap: wrap;
+  background: #f3f4f6;
+  border-radius: 8px;
+  padding: 0.5rem 0.7rem;
+  margin-bottom: 0.5rem;
+}
+
+.code-tabs > .tab-content {
+  margin: 0 0.7rem;
+}
+
+/* No track of its own: the band is the only background, and the selected tab
+   is the only thing that gets a surface. */
 .tab-buttons {
-  display: flex;
-  background-color: #2d2d2d;
-  border-bottom: 1px solid #444;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
 }
 
 .tab-buttons button {
-  padding: 0.85em;
-  flex: 1;
-  background: none;
+  padding: 0.35rem 0.75rem;
   border: none;
+  border-radius: 5px;
+  background: transparent;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #55606e;
   cursor: pointer;
-  font-weight: 500;
-  color: #ccc;
+  transition: all 0.15s ease;
+  white-space: nowrap;
 }
 
+.tab-buttons button:hover {
+  color: #1b1f27;
+}
+
+/* Selected state needs a non-colour cue with >= 3:1 contrast (WCAG 1.4.11). */
 .tab-buttons button.active {
-  color: #fff;
-  border-bottom: 2px solid #1994f9;
-  font-weight: bold;
+  background: #fff;
+  color: #12243d;
+  box-shadow: inset 0 -2px 0 #163055, 0 1px 2px rgba(0, 0, 0, 0.1);
 }
 
-.tab-buttons button:focus-visible,
+.tab-buttons button:focus-visible {
+  outline: 2px solid #0b5cad;
+  outline-offset: 1px;
+}
+
+/* box-shadow is dropped in forced-colors mode; keep a visible selected cue. */
+@media (forced-colors: active) {
+  .tab-buttons button.active {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+}
+
 .copy-button:focus-visible,
 pre:focus-visible {
   outline: 2px solid #1994f9;
@@ -199,6 +258,7 @@ pre:focus-visible {
   padding: 12px;
   position: relative;
   overflow: hidden;
+  border-radius: 8px;
 }
 
 .code-fade-mask {

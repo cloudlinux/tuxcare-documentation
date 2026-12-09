@@ -4,6 +4,11 @@
 
 - Designed to combine code, for example, one-purpose commands for different Linux systems.
 - Has a built-in copy button and scroll.
+- Uses the same control as TableTabs, and shares the reader's choice with it: blocks offering
+  the same set of titles answer the question once. Pick `composer.json` in one block and every
+  other `Composer CLI` / `composer.json` block on the page follows, including the TableTabs
+  blocks whose tab names match. The choice is remembered on the next page too, so keep the
+  titles spelled the same way across pages or the blocks will not line up.
 
 **Usage example**:
 
@@ -32,11 +37,25 @@
 **Description**:
 
 - Designed to combine content (version-tables, text informtation, etc).
-- Lines help distinguish interactive content beginning and finish.
-- Has a drop-down selector to choose what content to show.
-- Each option in selector has a anchor to be able to get an individual link and send it to another person who will see the respective content when clicking the link.
-- A `label` can be added before selector as an option intro-phrase like *Choose version*.
-- Dropdown item names are written in respective templates as `#XX_YY_ZZ`, when rendering `_` will be replaced with space ` `.
+- The control sits in a tinted band above the content; the content itself is not boxed.
+- The control shape is chosen for you: two to four short options become a row of buttons,
+  longer or more numerous sets stay a drop-down. Force either with `:buttons="true"` or
+  `:dropdown="true"` when the automatic choice reads badly.
+- Shares the reader's choice with every other block offering the same tab names, CodeTabs
+  included, and remembers it on the next page.
+- Only the drop-down form writes the chosen option to the URL, so a link to one option can be
+  sent to another person. The button form does not, because a page carrying a dozen of them
+  used to overwrite the heading anchors.
+- A `label` can be added before the control as an option intro-phrase like *Choose version*.
+
+**Tab names**:
+
+- Written in the templates as `#XX_YY_ZZ`; when rendering, `_` becomes a space.
+- That is the only substitution there is, so a name that needs any other character — a dot in
+  `ASP.NET`, a hyphen in `react-router` — cannot be built from the template name. Pass it in
+  `:labels` instead: `<TableTabs :labels="{ react_router_7: 'react-router 7' }">`.
+- The names are also the key the blocks are grouped by, so two blocks line up only when their
+  tab names match exactly.
 
 **Known issues**: 
 

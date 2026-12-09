@@ -76,7 +76,7 @@ Follow the [SecureChain installation instructions](https://sc.tuxcare.cloud/guid
 
      Manually update your `package.json` file by replacing your react-router dependencies with the TuxCare packages. This method gives you full control over which packages to update.
 
-     <TableTabs label="Choose react-router version: " >
+     <TableTabs label="Choose react-router version: " :labels="{ 'react_router_6.3.0': 'react-router 6.3.0', 'react_router_6.30.3': 'react-router 6.30.3', 'react_router_6.30.6': 'react-router 6.30.6', 'react_router_7.5.1': 'react-router 7.5.1' }" >
 
       <template #react_router_6.3.0>
 
