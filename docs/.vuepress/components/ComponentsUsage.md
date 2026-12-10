@@ -32,11 +32,26 @@
 **Description**:
 
 - Designed to combine content (version-tables, text informtation, etc).
-- Lines help distinguish interactive content beginning and finish.
-- Has a drop-down selector to choose what content to show.
-- Each option in selector has a anchor to be able to get an individual link and send it to another person who will see the respective content when clicking the link.
-- A `label` can be added before selector as an option intro-phrase like *Choose version*.
-- Dropdown item names are written in respective templates as `#XX_YY_ZZ`, when rendering `_` will be replaced with space ` `.
+- The control sits in a tinted band above the content; the content itself is not boxed.
+- The control shape is chosen for you: two to four short options become a row of buttons,
+  longer or more numerous sets stay a drop-down. Force either with `:buttons="true"` or
+  `:dropdown="true"` when the automatic choice reads badly.
+- Shares the reader's choice with the other TableTabs blocks around it, and remembers it on the
+  next page. See **Shared choice** at the end of this page. CodeTabs keeps its own choice.
+- Only the drop-down form writes the chosen option to the URL, so a link to one option can be
+  sent to another person. The button form does not, because a page carrying a dozen of them
+  used to overwrite the heading anchors.
+- A `label` can be added before the control as an option intro-phrase like *Choose version*.
+
+**Tab names**:
+
+- Written in the templates as `#XX_YY_ZZ`; when rendering, `_` becomes a space.
+- That is the only substitution, so everything else in the name survives as written: dots and
+  hyphens need nothing special (`#react-router_6.3.0` renders as *react-router 6.3.0*,
+  `#ASP.NET_Core_Runtime` as *ASP.NET Core Runtime*).
+- Use `:labels` when the name on screen has to differ from the template name — it needs a
+  literal `_`, or a character a template name cannot carry:
+  `<TableTabs :labels="{ com_dotnet: 'com_dotnet' }">`.
 
 **Known issues**: 
 
@@ -216,3 +231,32 @@ Where:
 - `ICON` — emoji (e.g. `🔒`) or markdown image (`![](/images/icon.webp)`)
 - `[Link text](url)` — the card title and destination (required)
 - `— Description` — text after the em-dash becomes the card subtitle (optional)
+
+## Shared choice (TableTabs)
+
+A page asks the same question many times — RPM or DEB, or which ecosystem — and the reader
+should answer it once. TableTabs blocks share one answer. CodeTabs is not part of this: each
+CodeTabs block keeps its own choice.
+
+**How blocks are matched**: by the first option's name with anything in brackets removed, plus
+how many options there are. So all of these answer together:
+
+- `RPM-based (YUM) / DEB-based (APT)` and `RPM-based / DEB-based`
+- every `RPM / DEB / APK` table on a page
+
+What is stored is the option's **name and its position**. The name is tried first, so a page
+listing *Java / JavaScript / Python / PHP / .NET* gives a reader who chose PHP that PHP, not
+whatever now sits in PHP's old place. The position is the fallback, and it is what lets
+differently worded sets follow each other. Sets of a different length stay separate: picking
+APK in an `RPM / DEB / APK` row leaves an `RPM / DEB` row alone.
+
+**When the match is wrong**: name the group yourself with `group`. Blocks
+sharing a `group` answer together whatever they are called, and a block with a `group` of its
+own is matched with nothing else. Reach for it when two sets of the same length start with the
+same option but offer different ones after it — `Java / .NET` and `Java / Go` would otherwise
+hand a reader who chose .NET the Go feeds, which is why the ecosystem block in
+`managing-els-repository` carries `group="els-repository-sources"`.
+
+    <TableTabs group="package-format">
+
+The answer is kept in `localStorage`, so it also carries to the next page.
