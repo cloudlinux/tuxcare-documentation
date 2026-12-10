@@ -568,7 +568,10 @@ The automated setup method uses a Microsoft-signed helper binary that automatica
 
 **Supported Distributions:**
 
-The automated setup method is supported on RPM-based distributions (RHEL, CentOS, AlmaLinux, Rocky Linux, Oracle Linux, CloudLinux, Amazon Linux) with EFI boot, shim installed, and Secure Boot enabled. Not available for Debian/Ubuntu.
+The automated setup method is supported on systems with EFI boot, shim installed, and Secure Boot enabled:
+
+* **RPM-based distributions:** RHEL, CentOS, AlmaLinux, Rocky Linux, Oracle Linux, CloudLinux and Amazon Linux.
+* **Debian and Ubuntu,** from KernelCare Agent 3.4-1.
 
 **Setup steps:**
 
