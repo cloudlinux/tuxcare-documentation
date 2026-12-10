@@ -111,12 +111,13 @@ Endless Lifecycle Support (ELS) for JavaScript Libraries from TuxCare provides s
 * **glob** 3.2.11, 6.0.4, 7.1.6, 7.2.3, 9.3.5, 10.2.6, 10.3.3, 10.3.10, 10.3.16, 10.4.2, 10.4.5, 10.5.0, 11.0.3, 11.1.0, 13.0.7
 * **googleapis** 37.2.0
 * **got** 2.9.2, 6.7.1, 7.1.0, 8.3.2, 9.6.0, 10.7.0
-* **graphql** 16.5.0
 * **GraphQL (The Guild tooling)**
   * **graphql-tools-executor-legacy-ws** 0.0.11, 1.0.6
   * **graphql-tools-mock** 7.0.0
   * **graphql-tools-schema** 7.0.0
   * **graphql-tools-utils** 6.0.9, 7.0.0, 7.10.0, 8.0.2, 8.6.5, 8.8.0, 8.9.0, 8.9.1, 8.12.0, 8.13.1, 9.1.1, 9.1.3, 9.2.1, 10.0.0, 10.2.0, 10.5.6, 10.6.1, 10.8.6, 10.9.1, 10.10.3, 10.11.0, 11.0.1, 11.1.0, 11.2.2, 12.0.0
+* **GraphQL.js & ecosystem**
+  * **graphql** 16.5.0
 * **growl** 1.7.0, 1.9.2
 * **grpc-grpc-js** 1.6.12, 1.8.22
 * **h3** 1.13.0, 1.15.3, 1.15.11
@@ -180,8 +181,9 @@ Endless Lifecycle Support (ELS) for JavaScript Libraries from TuxCare provides s
 * **knex** 0.95.15
 * **koa-cors** 3.4.3
 * **kysely** 0.27.6
-* **langchain** 0.1.37
-* **langchain-core** 0.1.63
+* **LangChain**
+  * **langchain** 0.1.37
+  * **langchain-core** 0.1.63
 * **lightbox2** 2.6.0
 * **linkifyjs** 4.1.3
 * **locutus** 2.0.39

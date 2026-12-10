@@ -127,6 +127,19 @@ Follow the [SecureChain installation instructions](https://sc.tuxcare.cloud/guid
 
       </template>
 
+      <template #svelte_5.2.2>
+
+      ```text
+      "dependencies": {
+        "svelte": "npm:@els-js/svelte@>=5.2.2-tuxcare.1"
+      },
+      "overrides": {
+        "svelte@5.2.2": "npm:@els-js/svelte@>=5.2.2-tuxcare.1"
+      }
+      ```
+
+      </template>
+
      </TableTabs>
 
    * **Option 2: TuxCare Patcher (Automated)**

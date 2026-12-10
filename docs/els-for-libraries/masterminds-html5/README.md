@@ -1,4 +1,4 @@
-# masterminds/html5
+# masterminds/<wbr>html5
 
 Endless Lifecycle Support (ELS) for masterminds/html5 from TuxCare provides security fixes for masterminds/html5 library versions that have reached their end-of-life. With ELS, you can continue running your applications without vulnerability concerns, even after official support has ended.
 
@@ -13,7 +13,7 @@ Other versions upon request.
 <ELSPrerequisites>
 
 * Nexus repository access credentials (username and password) — contact [sales@tuxcare.com](mailto:sales@tuxcare.com)
-* To browse available artifacts, visit TuxCare [Nexus](https://nexus.repo.tuxcare.com/#browse/browse:els_php) and click Sign in in the top right corner. You may need to refresh the page after logging in.
+* To browse available artifacts, visit TuxCare [Nexus](https://nexus.repo.tuxcare.com/#browse/browse:els_php) and click Sign in at the top right corner. You may need to refresh the page after logging in.
 
 </ELSPrerequisites>
 
@@ -23,14 +23,14 @@ Other versions upon request.
 
    Composer reads credentials from a per-user `auth.json`. Create or edit the file at:
 
-   * **Linux/macOS**: 
-     
+   * **Linux/macOS**:
+
      ```
      ~/.composer/auth.json
      ```
 
    * **Windows**:
-   
+
      ```
      %APPDATA%\Composer\auth.json
      ```
@@ -69,11 +69,11 @@ Other versions upon request.
    :::tip
 
    If you edited `composer.json` manually, run `composer update` to install the package:
-   
+
    ```
    composer update
    ```
-   
+
    Composer will resolve dependencies against the TuxCare repository and install the patched releases.
 
    :::
