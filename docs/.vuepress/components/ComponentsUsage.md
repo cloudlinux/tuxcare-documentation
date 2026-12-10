@@ -4,8 +4,6 @@
 
 - Designed to combine code, for example, one-purpose commands for different Linux systems.
 - Has a built-in copy button and scroll.
-- Uses the same control as TableTabs, and shares the reader's choice with it. See
-  **Shared choice** at the end of this page.
 
 **Usage example**:
 
@@ -38,8 +36,8 @@
 - The control shape is chosen for you: two to four short options become a row of buttons,
   longer or more numerous sets stay a drop-down. Force either with `:buttons="true"` or
   `:dropdown="true"` when the automatic choice reads badly.
-- Shares the reader's choice with the blocks around it, CodeTabs included, and remembers it on
-  the next page. See **Shared choice** at the end of this page.
+- Shares the reader's choice with the other TableTabs blocks around it, and remembers it on the
+  next page. See **Shared choice** at the end of this page. CodeTabs keeps its own choice.
 - Only the drop-down form writes the chosen option to the URL, so a link to one option can be
   sent to another person. The button form does not, because a page carrying a dozen of them
   used to overwrite the heading anchors.
@@ -234,18 +232,17 @@ Where:
 - `[Link text](url)` — the card title and destination (required)
 - `— Description` — text after the em-dash becomes the card subtitle (optional)
 
-## Shared choice (TableTabs and CodeTabs)
+## Shared choice (TableTabs)
 
-A page asks the same question many times — RPM or DEB, Maven or Gradle, the Composer command
-or the file — and the reader should answer it once. Both components share one answer.
+A page asks the same question many times — RPM or DEB, or which ecosystem — and the reader
+should answer it once. TableTabs blocks share one answer. CodeTabs is not part of this: each
+CodeTabs block keeps its own choice.
 
 **How blocks are matched**: by the first option's name with anything in brackets removed, plus
 how many options there are. So all of these answer together:
 
-- `Maven (pom.xml) / Gradle (build.gradle)`, `Maven (~/.m2/settings.xml) / Gradle (~/.gradle/gradle.properties)`
-  and `Maven / Gradle`
-- `Composer CLI / composer.json` and `Composer CLI / auth.json`
-- an `RPM / DEB / APK` table and the `RPM / DEB / APK` commands under it
+- `RPM-based (YUM) / DEB-based (APT)` and `RPM-based / DEB-based`
+- every `RPM / DEB / APK` table on a page
 
 What is stored is the option's **name and its position**. The name is tried first, so a page
 listing *Java / JavaScript / Python / PHP / .NET* gives a reader who chose PHP that PHP, not
@@ -253,7 +250,7 @@ whatever now sits in PHP's old place. The position is the fallback, and it is wh
 differently worded sets follow each other. Sets of a different length stay separate: picking
 APK in an `RPM / DEB / APK` row leaves an `RPM / DEB` row alone.
 
-**When the match is wrong**: name the group yourself with `group`, on either component. Blocks
+**When the match is wrong**: name the group yourself with `group`. Blocks
 sharing a `group` answer together whatever they are called, and a block with a `group` of its
 own is matched with nothing else. Reach for it when two sets of the same length start with the
 same option but offer different ones after it — `Java / .NET` and `Java / Go` would otherwise
@@ -261,6 +258,5 @@ hand a reader who chose .NET the Go feeds, which is why the ecosystem block in
 `managing-els-repository` carries `group="els-repository-sources"`.
 
     <TableTabs group="package-format">
-    <CodeTabs group="package-format" :tabs="[ ... ]" />
 
 The answer is kept in `localStorage`, so it also carries to the next page.

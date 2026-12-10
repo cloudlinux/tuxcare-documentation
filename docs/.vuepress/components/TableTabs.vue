@@ -68,7 +68,7 @@ const useButtons = computed(() => !props.dropdown && (props.buttons || autoButto
 
 // Same choice, asked once per page: blocks asking the same question share one
 // answer, and it is remembered across pages. Keyed on the displayed names, not
-// the slot keys, so a tab set lines up with the CodeTabs blocks around it.
+// the slot keys, so blocks that word a tab differently still line up.
 const tabLabels = tabKeys.map(tabLabel)
 const groupKey = props.group || groupKeyFor(tabLabels)
 
@@ -301,8 +301,8 @@ watch(activeTab, (newVal) => {
   .tab-select:focus-visible { outline-color: Highlight; }
 }
 
-/* Segmented toggle, same language as the WhatsNext version switcher and the
-   CodeTabs row (light pill, active tab white with a dark underline bar). */
+/* Segmented toggle, same language as the WhatsNext version switcher (light
+   pill, active tab white with a dark underline bar). */
 /* No track of its own: the band is the only background, and the selected tab
    is the only thing that gets a surface. */
 .tab-buttons {

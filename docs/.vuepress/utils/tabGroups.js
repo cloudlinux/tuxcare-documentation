@@ -1,18 +1,17 @@
 import { reactive } from 'vue'
 
-// Shared across every TableTabs and CodeTabs instance on the page: blocks that
-// ask the same question (RPM/DEB/APK, Maven/Gradle, Composer CLI or the file)
-// answer it once instead of asking again at every section.
+// Shared across every TableTabs instance on the page: blocks that ask the same
+// question (RPM/DEB/APK, the ecosystem, …) answer it once instead of asking
+// again at every section. CodeTabs keeps its own choice and is not part of it.
 // Written only from client-side interaction, so SSR never touches it.
 const choices = reactive({})
 
 const storageKey = (group) => `tuxcare-docs:table-tabs:${group}`
 
-// The same question is rarely worded the same way twice: a page offers
-// "Maven (pom.xml) / Gradle (build.gradle)" in one step and "Maven / Gradle"
-// in the next, or "Composer CLI / composer.json" here and
-// "Composer CLI / auth.json" there. Grouping on the full list of names splits
-// those into separate questions and the reader has to answer each one.
+// The same question is rarely worded the same way twice: one block offers
+// "RPM-based (YUM) / DEB-based (APT)" and the next "RPM-based / DEB-based".
+// Grouping on the full list of names splits those into separate questions and
+// the reader has to answer each one.
 //
 // So the group is keyed on the first option with any qualifier in brackets
 // removed, plus how many options there are. Sets of a different length stay
@@ -33,7 +32,7 @@ export function groupChoice(group) {
 // right when a set lists the same options in another order; the position is
 // what carries it across sets that word the same option differently.
 export function setGroupChoice(group, index, label) {
-  const choice = { index, label: normalize(label) }
+  const choice = { index, name: String(label), label: normalize(label) }
   choices[group] = choice
   try {
     window.localStorage.setItem(storageKey(group), JSON.stringify(choice))
@@ -59,11 +58,21 @@ export function storedGroupChoice(group) {
 // points at nothing this block offers. The name wins: a page that lists
 // Java / JavaScript / Python / PHP / .NET must not hand a reader who chose PHP
 // the option that happens to sit in PHP's old position.
+//
+// Two options of one block can share a name once brackets are removed:
+// "Manual (via PowerShell script)" and "Manual" are both "Manual". So the
+// option at the remembered position is kept when its name still fits, the
+// exact name decides between several fits, and the first fit is the last
+// resort. Without this, picking "Manual" snapped back to the PowerShell tab.
 export function resolveChoice(choice, labels) {
   if (!choice) return -1
+  const atIndex = Number.isInteger(choice.index) && choice.index < labels.length ? choice.index : -1
   if (choice.label) {
+    if (atIndex > -1 && normalize(labels[atIndex]) === choice.label) return atIndex
+    const exact = choice.name ? labels.indexOf(choice.name) : -1
+    if (exact > -1) return exact
     const byName = labels.findIndex((label) => normalize(label) === choice.label)
     if (byName > -1) return byName
   }
-  return Number.isInteger(choice.index) && choice.index < labels.length ? choice.index : -1
+  return atIndex
 }
