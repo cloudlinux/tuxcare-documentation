@@ -88,6 +88,8 @@ You will need a trial activation key to be able to use the KernelCare. The trial
 
 KernelCare is compatible with 64-bit versions of CloudLinuxOS/CentOS 6, 7 and 8, AlmaLinux/RHEL 6, 7, 8 and 9, Oracle Linux 6 and 7, Amazon Linux 1 and 2, Virtuozzo/PCS/OpenVZ 2.6.32, Debian 8, 9 and 10, Proxmox VE 5 and 6, Virt-SIG/Xen4CentOS 6 and 7, Ubuntu 14.04, 15.04, 16.04, 18.04 and 20.04 kernels. The list of compatible kernels can be found at the following link: [https://patches.kernelcare.com/](https://patches.kernelcare.com/)
 
+If the server already receives live patches from Oracle Ksplice or Canonical Livepatch, follow [Switch from Oracle Ksplice](#switch-from-oracle-ksplice) or [Switch from Canonical Livepatch](#switch-from-canonical-livepatch) instead.
+
 To install KernelCare, run the following as root:
 
 ```text
@@ -141,6 +143,152 @@ or:
 ```text
 $ wget -qq -O - https://kernelcare.com/checker | python
 ```
+
+#### Switch from Oracle Ksplice
+
+Use these steps on a server that receives live patches from Oracle Ksplice.
+
+The `ksplice2kcare` script replaces the Oracle Ksplice Uptrack client with KernelCare: it removes the applied Ksplice updates and the `uptrack` and `ksplice-uptrack` packages, then installs KernelCare. With a key-based license, it also registers the server and applies the latest patches.
+
+The script runs only on x86_64 servers.
+
+1. Check that KernelCare supports the running kernel
+
+   ```text
+   $ curl -s -L https://kernelcare.com/checker | python
+   ```
+
+   The output is `COMPATIBLE` if KernelCare supports the kernel. If the output is different, do not run the script: it removes Ksplice before it installs KernelCare. Contact the [TuxCare Support Portal](https://tuxcare.com/support-portal/) instead.
+
+2. Run the script
+
+   Download the script: [https://patches.kernelcare.com/ksplice2kcare](https://patches.kernelcare.com/ksplice2kcare)
+
+   With a key-based license, run the script with your KernelCare key. You can create or retrieve the key in the KernelCare Keys section of CLN.
+
+   ```text
+   # bash ksplice2kcare <KERNELCARE_KEY>
+   ```
+
+   With an IP-based license, add an IP license for the server first. Then run the script with the two letters `IP`, not the server's IP address:
+
+   ```text
+   # bash ksplice2kcare IP
+   ```
+
+   If Ksplice modules stay loaded after the script removes the updates, it waits 60 seconds and tries again, up to 3 times. To change this, edit `RETRY` and `SLEEP` in the script. To avoid waiting, run the script with `nohup`.
+
+   On success, the script prints `DONE`. On failure, it prints an error, for example `Error removing ksplice modules`, and exits with a non-zero code. The full log is in `/var/log/ksplice2kcare.log`.
+
+3. Verify that KernelCare has taken over
+
+   Check that `lsmod` lists no Ksplice modules. The command prints nothing:
+
+   ```text
+   # lsmod | grep ksplice
+   ```
+
+   With an IP-based license, the script does not apply patches. Apply them now, or KernelCare applies them at its next automatic check:
+
+   ```text
+   # kcarectl --update
+   ```
+
+   Check the patch status:
+
+   ```text
+   # kcarectl --status; echo $?
+   ```
+
+   Exit code `0` means the kernel is at the latest patch level. For other exit codes, see [kcarectl](#kcarectl).
+
+4. Roll back to Ksplice
+
+   Unload the KernelCare patches:
+
+   ```text
+   # kcarectl --unload
+   ```
+
+   Remove KernelCare as described in [Uninstalling](#uninstalling). Then install the Ksplice client again as described in [Installing the Ksplice Client From ULN](https://docs.oracle.com/en/operating-systems/oracle-linux/ksplice-user/ksplice-InstallingtheKspliceClientsFromULN.html) in the Oracle Linux Ksplice User's Guide.
+
+#### Switch from Canonical Livepatch
+
+Use these steps on an Ubuntu server with Ubuntu Pro that receives live patches from Canonical Livepatch.
+
+::: warning
+KernelCare is not compatible with Canonical Livepatch: do not run both on the same server.
+:::
+
+1. Check that KernelCare supports the running kernel
+
+   ```text
+   $ curl -s -L https://kernelcare.com/checker | python3
+   ```
+
+   The output is `COMPATIBLE` if KernelCare supports the kernel. If the output is different, keep Canonical Livepatch and contact the [TuxCare Support Portal](https://tuxcare.com/support-portal/).
+
+2. Disable Canonical Livepatch
+
+   ```text
+   # pro disable livepatch
+   ```
+
+   Check that the `livepatch` row in the output no longer shows `enabled`:
+
+   ```text
+   # pro status
+   ```
+
+3. Install KernelCare
+
+   ```text
+   # curl -s -L https://kernelcare.com/installer | bash
+   ```
+
+   With a key-based license, register the server with your KernelCare key. With an IP-based license, skip this command.
+
+   ```text
+   # kcarectl --register <KEY>
+   ```
+
+4. Verify that KernelCare has taken over
+
+   Apply the latest patches:
+
+   ```text
+   # kcarectl --update
+   ```
+
+   Check the patch status:
+
+   ```text
+   # kcarectl --status; echo $?
+   ```
+
+   Exit code `0` means the kernel is at the latest patch level. For other exit codes, see [kcarectl](#kcarectl).
+
+   List the applied patches:
+
+   ```text
+   # kcarectl --patch-info
+   ```
+
+5. Roll back to Canonical Livepatch
+
+   Unload the KernelCare patches:
+
+   ```text
+   # kcarectl --unload
+   ```
+
+   Remove KernelCare as described in [Uninstalling](#uninstalling). Then enable Canonical Livepatch again:
+
+   ```text
+   # pro enable livepatch
+   ```
+
+   The output includes `Canonical livepatch enabled.`
 
 #### Update
 
@@ -199,44 +347,6 @@ or:
 ```
 
 This will also unlink the system from its activation key (provided there is network connectivity to the CLN Portal). However, you'll need to remove the license from the CLN Portal manually if you don't plan to use the service anymore.
-
-#### Switching from Ksplice
-
-To switch from Ksplice to KernelCare, use the following script that uninstalls Ksplice and installs KernelCare instead.
-
-It will automatically detect and abort if the system is not 64-bit (as KernelCare doesn't support it).
-
-It will also detect when the Ksplice module cannot be uninstalled and retries multiple times.
-
-Download the script here: [https://patches.kernelcare.com/ksplice2kcare](https://patches.kernelcare.com/ksplice2kcare)
-
-Run the command:
-
-```text
-# bash ksplice2kcare <KERNELCARE_KEY>
-```
-
-The key can be created/retrieved in KernelCare Keys section of CLN.
-
-If you want to use IP based licenses, run:
-
-```text
-# bash ksplice2kcare IP
-```
-
-You have to add an IP license for that server, and it is just the two letters `IP`, not your actual IP address.
-
-By default the script will attempt 3 times to uninstall Ksplice, waiting 60 seconds in between. You can run it using `nohup` if you don't want to wait.
-
-You can change that by editing the script and changing `RETRY` and `SLEEP` values.
-
-The script will exit with exit code `0` and message `Done` on success. Otherwise, it will produce exit code `-1`
-
-The complete log file can be found at `/var/log/ksplice2kcare.log`
-
-##### Canonical Livepatch
-
-KernelCare is not compatible with Canonical Livepatch and should not be used on the same system.
 
 #### Basic management
 
