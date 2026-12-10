@@ -4,7 +4,7 @@ Endless Lifecycle Support (ELS) for Craft CMS from TuxCare provides security fix
 
 ## Supported Versions
 
-* **Craft CMS** 3.9.15, 4.18.7, 4.18.9
+* **Craft CMS** 3.5.19.1, 3.9.15, 4.18.7, 4.18.9
 
 Other versions upon request.
 

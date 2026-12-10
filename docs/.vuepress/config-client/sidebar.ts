@@ -377,6 +377,10 @@ export default {
                     icon: '/images/livewire-logo.webp',
                 },
                 {
+                    path: '/els-for-libraries/masterminds-html5/',
+                    icon: '/images/TuxCare_color_icon.webp',
+                },
+                {
                     path: '/els-for-libraries/mobile-detect/',
                     icon: '/images/TuxCare_color_icon.webp',
                 },

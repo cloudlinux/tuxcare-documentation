@@ -19,7 +19,7 @@ TuxCare's Endless Lifecycle Support (ELS) for Jackson provides security patches 
 
 | Module | Version |
 |---|---|
-| jackson-databind | 3.1.2 |
+| jackson-databind | 2.7.9.3, 2.8.4, 2.9.6, 2.12.2, 2.12.6, 2.12.6.1, 3.1.2 |
 </template>
 
 <template #Core>
@@ -113,14 +113,14 @@ TuxCare's Endless Lifecycle Support (ELS) for Jackson provides security patches 
 
 | Module | Version |
 |---|---|
-| jackson-core-asl | 1.9.13 |
-| jackson-core-lgpl | 1.9.13 |
-| jackson-jaxrs | 1.9.13 |
-| jackson-mapper-asl | 1.9.13 |
-| jackson-mapper-lgpl | 1.9.13 |
-| jackson-mrbean | 1.9.13 |
-| jackson-smile | 1.9.13 |
-| jackson-xc | 1.9.13 |
+| jackson-core-asl | 1.9.12, 1.9.13 |
+| jackson-core-lgpl | 1.9.12, 1.9.13 |
+| jackson-jaxrs | 1.9.12, 1.9.13 |
+| jackson-mapper-asl | 1.9.12, 1.9.13 |
+| jackson-mapper-lgpl | 1.9.12, 1.9.13 |
+| jackson-mrbean | 1.9.12, 1.9.13 |
+| jackson-smile | 1.9.12, 1.9.13 |
+| jackson-xc | 1.9.12, 1.9.13 |
 </template>
 
 </TableTabs>
