@@ -190,7 +190,7 @@ export default {
    block sits under it, never wider. */
 .tab-header {
   display: flex; align-items: center; flex-wrap: wrap;
-  background: #f3f4f6;
+  background: #d7e0ee;
   border-radius: 8px;
   padding: 0.5rem 0.7rem;
   margin-bottom: 0.5rem;
