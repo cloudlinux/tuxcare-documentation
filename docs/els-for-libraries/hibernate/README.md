@@ -5,8 +5,8 @@ TuxCare's Endless Lifecycle Support (ELS) for Hibernate provides security patche
 ## Supported Versions
 
 * Hibernate Commons Annotations 5.1.2.Final
-* Hibernate ORM 3.2.2.ga, 4.2.5.Final, 4.3.11.Final, 5.3.6.Final, 5.3.7.Final, 5.3.12.Final, 5.3.28.Final, 5.4.3.Final, 5.4.17.Final, 5.4.23.Final, 5.4.30.Final, 5.4.31.Final, 5.4.32.Final, 5.4.33.Final, 5.5.6.Final, 5.5.9.Final, 5.6.15.Final, 6.0.2.Final, 6.1.7.Final, 6.2.20.Final, 6.4.10.Final, 6.5.3.Final, 6.6.35.Final, 6.6.36.Final, 6.6.38.Final, 6.6.39.Final, 6.6.52.Final
-* Hibernate Search 5.5.8.Final, 5.11.10.Final
+* Hibernate ORM 3.2.2.ga, 4.2.5.Final, 4.3.6.Final, 4.3.11.Final, 5.3.6.Final, 5.3.7.Final, 5.3.12.Final, 5.3.28.Final, 5.4.3.Final, 5.4.17.Final, 5.4.23.Final, 5.4.30.Final, 5.4.31.Final, 5.4.32.Final, 5.4.33.Final, 5.5.6.Final, 5.5.9.Final, 5.6.15.Final, 6.0.2.Final, 6.1.7.Final, 6.2.20.Final, 6.4.10.Final, 6.5.3.Final, 6.6.35.Final, 6.6.36.Final, 6.6.38.Final, 6.6.39.Final, 6.6.52.Final
+* Hibernate Search 5.5.8.Final, 5.11.10.Final, 6.1.7.Final
 * Hibernate Validator 5.0.0.Final, 5.4.3.Final, 6.0.17.Final, 6.0.23.Final, 6.2.5.Final, 8.0.2.Final
 
 ## Installation

@@ -4,7 +4,7 @@ Endless Lifecycle Support (ELS) for MongoDB driver from TuxCare provides securit
 
 ## Supported Versions
 
-* MongoDB Driver 2.2.36
+* MongoDB Driver 2.2.36, 6.21.0
 
 ## Installation
 

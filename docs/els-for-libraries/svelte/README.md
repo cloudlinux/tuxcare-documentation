@@ -4,7 +4,7 @@ Endless Lifecycle Support (ELS) for Svelte from TuxCare provides security fixes 
 
 ## Supported Versions
 
-* Svelte 0.3.0, 1.64.1, 2.16.1, 3.59.2, 4.2.20
+* Svelte 0.3.0, 1.64.1, 2.16.1, 3.59.2, 4.2.20, 5.2.2
 
 ## Installation
 
@@ -122,6 +122,19 @@ Follow the [SecureChain installation instructions](https://sc.tuxcare.cloud/guid
       },
       "overrides": {
         "svelte@4.2.20": "npm:@els-js/svelte@>=4.2.20-tuxcare.1"
+      }
+      ```
+
+      </template>
+
+      <template #svelte_5.2.2>
+
+      ```text
+      "dependencies": {
+        "svelte": "npm:@els-js/svelte@>=5.2.2-tuxcare.1"
+      },
+      "overrides": {
+        "svelte@5.2.2": "npm:@els-js/svelte@>=5.2.2-tuxcare.1"
       }
       ```
 

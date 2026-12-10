@@ -7,7 +7,7 @@ The ELS for Apache Hadoop service provides solutions for organizations that are 
 
 | Package | Versions |
 | --- | --- |
-| hadoop | 2.3.0, 2.6.0, 2.6.1, 2.6.4, 2.6.5, 2.7.1, 2.7.3, 2.7.4, 2.8.5, 2.10.0 |
+| hadoop | 2.3.0, 2.5.1, 2.6.0, 2.6.1, 2.6.4, 2.6.5, 2.7.1, 2.7.3, 2.7.4, 2.8.5, 2.10.0 |
 | hadoop-thirdparty | 1.1.1, 1.2.0 |
 
 ## Installation
