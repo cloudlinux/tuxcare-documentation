@@ -27,7 +27,7 @@ TuxCare publishes react-router packages under the `@els-js` scope. For example, 
 <ELSBadge heading>Docker compatible</ELSBadge>
 
 :::tip Have a SecureChain token?
-Follow the [SecureChain installation instructions](https://sc.tuxcare.cloud/guide/start) instead. The steps below work only with an ELS token.
+Follow the [TuxCare registry guide](https://sc.tuxcare.cloud/guide/registry) instead. The steps below work only with an ELS token.
 :::
 
 <ELSPrerequisites>
