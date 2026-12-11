@@ -734,7 +734,7 @@ What to do:
 
 The **What to do** section depends on how the host trusts KernelCare modules:
 
-* **Helper binary installed by `setup_kcare_certs.sh`, shim 16.0 or later: reboot.** This is the host set up as in [Automated Setup](#automated-setup-recommended). The package upgrade has already replaced the helper binary next to shim with one that carries both keys, and printed:
+* **Helper binary installed by `setup_kcare_certs.sh`, shim 16.0 or later: reboot before 2027-01-13.** This is the host set up as in [Automated Setup](#automated-setup-recommended). The package upgrade has already replaced the helper binary next to shim with one that carries both keys, and printed:
 
   ```text
   Found KernelCare certificates at /boot/efi/EFI/almalinux/shim_certificate.efi, updating...
@@ -748,7 +748,7 @@ The **What to do** section depends on how the host trusts KernelCare modules:
     Reboot, so that the kernel trusts 9235c135 (2027-01-13 to 2032-01-13).
   ```
 
-  Reboot before 2027-01-13. After the reboot, `--info` shows `What to do: nothing.`
+  The reboot does not need to happen right away. Until 2027-01-13, the kernel keeps loading KernelCare modules with the 2022–2027 key, so any planned reboot before that date is enough. After the reboot, `--info` shows `What to do: nothing.`
 
 * **Helper binary installed by `setup_kcare_certs.sh`, shim older than 16.0: update shim, or wait for 2027-01-13.** Shim older than 16.0 loads only the first certificate of the helper binary. In the new helper binary, the first certificate is the 2027–2032 key, which is valid only from 2027-01-13. Before that date, a kernel that trusts only that key loads no KernelCare modules. So the package upgrade leaves the old helper binary in place and prints a warning:
 
@@ -771,18 +771,22 @@ The **What to do** section depends on how the host trusts KernelCare modules:
 
   Do one of the following:
 
-  * **Update shim** to 16.0 or later from your distribution. Then run as root, and reboot:
+  * **Update shim** to 16.0 or later from your distribution. Then run as root:
 
     ```bash
     $ /usr/share/kcare/secure_boot/setup_kcare_certs.sh
     ```
 
-  * **Wait for 2027-01-13.** On or after that date, run as root, then reboot:
+    Then reboot, at any time before 2027-01-13. Until the reboot, the kernel keeps loading KernelCare modules with the 2022–2027 key.
+
+  * **Wait for 2027-01-13.** On or after that date, run as root:
 
     ```bash
     $ kcarectl --update
     $ /usr/share/kcare/secure_boot/setup_kcare_certs.sh --force
     ```
+
+    Then reboot as soon as you can. From 2027-01-13 until the reboot, the kernel loads no new KernelCare modules.
 
   On such a host, do not run `setup_kcare_certs.sh --force` before 2027-01-13: until then, the 2027–2032 key is not valid yet. `kcarectl --update` downloads the latest KernelCare modules, which are signed with both keys. A module the host downloaded before KernelCare began signing with both keys may be signed with the 2022–2027 key only. After the reboot, the kernel does not trust that key.
 
@@ -796,8 +800,8 @@ The **What to do** section depends on how the host trusts KernelCare modules:
 
   Do one of the following:
 
-  * **Install the helper binary,** as `--info` says. The MOK keeps the kernel trusting the 2022–2027 key until 2027-01-13.
-  * **Enroll the 2027–2032 certificate as a MOK too.** Repeat the steps of [Manual Setup](#manual-setup) with `kernelcare_pub_longterm_2032.der`: import it with `mokutil --import`, reboot, and confirm the enrollment in the MOK manager. Keep the 2022–2027 certificate enrolled. After that, `--info` adds:
+  * **Install the helper binary,** as `--info` says. The reboot can wait until any time before 2027-01-13: until then, the MOK keeps the kernel trusting the 2022–2027 key.
+  * **Enroll the 2027–2032 certificate as a MOK too.** Repeat the steps of [Manual Setup](#manual-setup) with `kernelcare_pub_longterm_2032.der`: import it with `mokutil --import`, reboot, and confirm the enrollment in the MOK manager. The reboot can wait until any time before 2027-01-13, when someone can confirm the enrollment at the console. Keep the 2022–2027 certificate enrolled. After that, `--info` adds:
 
     ```text
       Not needed if 9235c135 (2027-01-13 to 2032-01-13) is enrolled as a MOK.
