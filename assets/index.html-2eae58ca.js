@@ -1,0 +1,1 @@
+const e=JSON.parse('{"key":"v-13274875","path":"/endless-lifecycle-support/","title":"Endless Lifecycle Support","lang":"en-US","frontmatter":{"head":[["link",{"rel":"canonical","href":"https://docs.tuxcare.com/endless-lifecycle-support/"}]]},"headers":[{"level":2,"title":"Related Pages","slug":"related-pages","link":"#related-pages","children":[]}]}');export{e as data};
