@@ -5,7 +5,7 @@
 If your JavaScript project installs patched packages from another security provider — Chainguard Libraries, for example — you can move it to SecureChain without changing the versions your application runs. Each dependency keeps its version and moves to the TuxCare build of that version.
 
 :::tip Documentation
-This page covers only what is specific to switching providers. Registry setup, the full command reference and common errors are in the [TuxCare Pulse user guide](https://sc.tuxcare.cloud/guide).
+Registry setup, the full command reference and common errors are in the [TuxCare Pulse user guide](https://sc.tuxcare.cloud/guide).
 :::
 
 <ELSPrerequisites>
