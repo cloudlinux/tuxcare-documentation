@@ -675,6 +675,10 @@ export default {
                     path: '/securechain/cli/',
                     icon: '/images/TuxCare_color_icon.webp',
                 },
+                {
+                    path: '/securechain/switch-from-another-provider/',
+                    icon: '/images/TuxCare_color_icon.webp',
+                },
             ]
         },
     ],
