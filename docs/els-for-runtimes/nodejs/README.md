@@ -197,6 +197,31 @@ A dash in the Version column means the source tree records no upstream version f
 
   </template>
 
+  <template #Node.js_17>
+
+| Component | Version | Path in the source tree |
+| --- | --- | --- |
+| acorn | 8.6.0 | `deps/acorn/acorn` |
+| acorn-walk | 8.2.0 | `deps/acorn/acorn-walk` |
+| brotli | 1.0.9 | `deps/brotli` |
+| c-ares | 1.18.1 | `deps/cares` |
+| cjs-module-lexer | 1.2.2 | `deps/cjs-module-lexer` |
+| corepack | 0.10.0 | `deps/corepack` |
+| HdrHistogram_c | — | `deps/histogram` |
+| icu | 70.1 | `deps/icu-small` |
+| libuv | 1.43.0 | `deps/uv` |
+| llhttp | 6.1.1 | `deps/llhttp` |
+| nghttp2 | 1.47.0 | `deps/nghttp2` |
+| npm | 8.11.0 | `deps/npm` |
+| siphash | — | `deps/v8/src/third_party/siphash` |
+| undici | 4.16.0 | `deps/undici` |
+| uvwasi | 0.0.12 | `deps/uvwasi` |
+| v8 | 9.6.180.15 | `deps/v8` |
+| v8-inspector_protocol | — | `deps/v8/third_party/inspector_protocol` |
+| v8-zlib | 1.2.11 | `deps/v8/third_party/zlib` |
+
+  </template>
+
   <template #Node.js_18>
 
 | Component | Version | Path in the source tree |
