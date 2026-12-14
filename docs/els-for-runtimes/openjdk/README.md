@@ -26,6 +26,7 @@ Endless Lifecycle Support (ELS) from TuxCare provides security fixes for OpenJDK
 
 * A valid TuxCare ELS license key — contact [sales@tuxcare.com](mailto:sales@tuxcare.com) to obtain one
 * Root or `sudo` access to the server
+* TCP port 443 open to `cln.cloudlinux.com`, `repo.tuxcare.com`, and `repo.tuxcare.bunny.cl-mirror.net` (CDN)
 
 </ELSPrerequisites>
 
@@ -114,6 +115,7 @@ Each release provides three files:
 * A valid TuxCare ELS license key or access to the secure download URL — contact [sales@tuxcare.com](mailto:sales@tuxcare.com) to obtain one
 * A supported Windows version — see [Supported OS and OpenJDK versions](#supported-os-and-openjdk-versions) above
 * Administrator access is required only for a machine-wide installation (step 4b); a single-user installation (step 4a) needs no elevation
+* TCP port 443 open to `repo.tuxcare.com`, which serves the Windows builds
 
 </ELSPrerequisites>
 
