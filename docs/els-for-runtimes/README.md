@@ -6,6 +6,12 @@
 
 <ContactSales text="Need a runtime or version not listed? Contact sales@tuxcare.com for more information." />
 
+## Network Requirements
+
+ELS for Runtimes installs and updates over HTTPS on TCP port 443. Prerequisites on each product page lists the hosts that product needs. Allow them by hostname, not by IP address.
+
+If your license is bound to an IP address rather than issued as a license key, and the server has IPv6 connectivity, requests are redirected to a regional `ipv4.repo.tuxcare.<region>.cl-mirror.net` host, which must be allowed as well.
+
 ## Vulnerability Coverage and Target Response Times
 
 TuxCare employs the Common Vulnerability Scoring System (CVSS) to assess the severity of security vulnerabilities. TuxCare's severity rating system integrates both NVD scoring and vendor scoring (when available); when the vendor's score is lower than the NVD score, the NVD score takes priority.

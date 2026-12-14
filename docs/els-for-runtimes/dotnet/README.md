@@ -63,6 +63,7 @@ TuxCare provides three ways to install ELS .NET on Windows: the **TuxCare Instal
 * A valid TuxCare ELS license key — contact [sales@tuxcare.com](mailto:sales@tuxcare.com) to obtain one
 * Administrator access to the Windows system
 * A supported Windows version — see the [compatibility table](#supported-versions) above
+* TCP port 443 open to `cln.cloudlinux.com`, `windows.tuxcare.com`, and `windows.tuxcare.bunny.cl-mirror.net` (CDN)
 
 </ELSPrerequisites>
 
