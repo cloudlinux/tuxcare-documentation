@@ -195,27 +195,139 @@ On DEB and APK, `apt` and `apk` verify the signed repository index (`InRelease`/
 
 ## Windows Runtimes Signature Verification (Authenticode)
 
-You download ELS runtimes for Windows (for example .NET and PHP for Windows) from `windows.tuxcare.com` instead of installing them with a Linux package manager, so the GPG steps above do not apply to them. TuxCare signs the Windows executables, libraries, installers, and installer scripts it builds (`.exe`, `.dll`, `.msi`, `.ps1`) with an Authenticode code-signing certificate:
+You download ELS runtimes for Windows (.NET and PHP for Windows) from `windows.tuxcare.com` instead of installing them with a Linux package manager, so the GPG steps above do not apply to them. Instead, TuxCare signs every Windows file it ships with an Authenticode code-signing certificate and publishes checksums next to the files, so you can confirm both authenticity and integrity with PowerShell 5.1, which comes with Windows.
 
-* **Signer** — `Cloud Linux Software, Inc`, the verified publisher Windows shows in the User Account Control prompt of `TuxCare.Installer.exe`.
-* **Issuer** — `Sectigo Public Code Signing CA EV R36` (an Extended Validation code-signing certificate).
+### What TuxCare Signs
 
-A `.zip` archive carries no signature of its own: extract it and verify the `.exe` and `.dll` files inside. Run in PowerShell:
+A `.zip` archive cannot carry an Authenticode signature, so for archives TuxCare signs the files inside, and a checksum covers the archive as a whole.
 
-<CodeTabs :tabs="[
-{ title: 'Single file', content:
-`Get-AuthenticodeSignature -FilePath tuxcare-installer.ps1 | Format-List Status, SignerCertificate` },
-{ title: 'Extracted archive', content:
-`Get-ChildItem php -Recurse -Include *.exe, *.dll |
-  Get-AuthenticodeSignature |
-  Where-Object { $_.Status -ne 'Valid' -or
-    $_.SignerCertificate.GetNameInfo('SimpleName', $false) -notin 'Cloud Linux Software, Inc', 'Microsoft Corporation' } |
-  Format-Table Path, Status` }
-]" />
+* **TuxCare Installer and the installer script** — `TuxCare.Installer.exe` and `tuxcare-installer.ps1`.
+* **PHP** — each release is a ZIP archive, for example `php-8.2.29-tuxcare-els5-nts-Win32-vs16-x64-signed.zip`. TuxCare signs every executable and library inside: `php.exe`, `php-cgi.exe`, `php-win.exe`, `phpdbg.exe`, `php<major>.dll`, `php<major>ts.dll`, every extension in `ext\*.dll`, and the other `.exe` and `.dll` files in the archive.
+* **.NET** — the SDK and runtime installers and archives:
+  * `.exe` installers and bundles, for example `dotnet-sdk-6.0.429-tuxcare.3-win-x64.exe`: TuxCare signs the bundle and the MSI packages and binaries inside it.
+  * `.msi` packages, for example `dotnet-host-6.0.37-tuxcare.3-win-x64.msi`: TuxCare signs the package and the `.exe` and `.dll` files it installs.
+  * `.zip` archives, for example `dotnet-runtime-6.0.37-tuxcare.3-win-x64.zip`: TuxCare signs its own `.exe` and `.dll` files inside. The Windows and third-party components in the archive, such as `api-ms-win-*.dll`, `ucrtbase.dll`, and `msquic.dll`, keep their Microsoft signature.
+  * `.nupkg` packages: TuxCare signs the `.dll` and `.exe` files inside with Authenticode, but does not NuGet author-sign the package itself.
 
-For a single file, `Status` must be `Valid` and the `SignerCertificate` subject must name `Cloud Linux Software, Inc`. For an extracted archive, replace `php` with the folder you extracted to; the command lists only the files that are not validly signed by Cloud Linux Software, Inc or by Microsoft Corporation (some .NET archives include Microsoft components). Empty output means every binary passed. With the Windows SDK installed, `signtool verify /pa /v <file>` also checks a signature and prints the signer.
+### Signing Certificate
 
-A `NotSigned`, `HashMismatch`, or other non-`Valid` status means the file is not verified: do not run it, and report it through the [TuxCare Support Portal](https://tuxcare.com/support-portal/).
+TuxCare signs all of these files with its Extended Validation (EV) code-signing certificate:
+
+| Field | Value |
+| --- | --- |
+| Signer (subject) | `CN="Cloud Linux Software, Inc", O="Cloud Linux Software, Inc", S=Florida, C=US` |
+| Issuer | `CN=Sectigo Public Code Signing CA EV R36, O=Sectigo Limited, C=GB` |
+| Thumbprint (SHA-1) | `8873DB9312B98C6CFC88E2576E0082B113C78A40` — current certificate, valid from 2025-01-13 to 2028-01-14 |
+| Timestamp authority | DigiCert (`CN=DigiCert SHA256 RSA4096 Timestamp Responder ...`) |
+
+Signatures use SHA-256 digests and carry an RFC 3161 timestamp, so they stay valid after the certificate expires.
+
+`Cloud Linux Software, Inc` is also the verified publisher that Windows shows in the User Account Control prompt when you run TuxCare Installer or a .NET installer. If the prompt shows **Unknown publisher**, do not continue.
+
+### Verify a Signature
+
+`Get-AuthenticodeSignature` checks `.exe`, `.dll`, `.msi`, and `.ps1` files directly. For one file, run:
+
+```text
+$sig = Get-AuthenticodeSignature -FilePath .\dotnet-sdk-6.0.429-tuxcare.3-win-x64.exe
+$sig.Status                              # must be Valid
+$sig.SignerCertificate.Subject           # must start with CN="Cloud Linux Software, Inc"
+$sig.SignerCertificate.Thumbprint        # 8873DB9312B98C6CFC88E2576E0082B113C78A40 for the current certificate
+$sig.TimeStamperCertificate.Subject      # present when the signature has a timestamp
+```
+
+Example output:
+
+```text
+Valid
+CN="Cloud Linux Software, Inc", O="Cloud Linux Software, Inc", S=Florida, C=US, OID.2.5.4.15=Private Organization, ...
+8873DB9312B98C6CFC88E2576E0082B113C78A40
+CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O="DigiCert, Inc.", C=US
+```
+
+For a `.zip` archive, extract it and check every `.exe` and `.dll` inside:
+
+```text
+$zip = '.\php-8.2.29-tuxcare-els5-nts-Win32-vs16-x64-signed.zip'
+$dir = Join-Path $env:TEMP ([IO.Path]::GetFileNameWithoutExtension($zip))
+Expand-Archive -LiteralPath $zip -DestinationPath $dir -Force
+
+Get-ChildItem $dir -Recurse -Include *.exe, *.dll |
+    ForEach-Object { Get-AuthenticodeSignature $_.FullName } |
+    Where-Object { $_.Status -ne 'Valid' -or
+        $_.SignerCertificate.GetNameInfo('SimpleName', $false) -notin 'Cloud Linux Software, Inc', 'Microsoft Corporation' } |
+    Format-Table Status, Path -AutoSize
+```
+
+The command lists only the files that do not carry a valid signature of `Cloud Linux Software, Inc` or, for the Windows components in .NET archives, `Microsoft Corporation`. Empty output means every file passed.
+
+With the Windows SDK installed, `signtool` also shows the full certificate chain and the timestamp:
+
+```text
+signtool verify /pa /v dotnet-host-6.0.37-tuxcare.3-win-x64.msi
+```
+
+### Verify Checksums
+
+TuxCare computes the checksums after signing, and publishes them in the same folders as the files:
+
+* **PHP** — every release folder (`tuxcare.els<N>/`) contains a `sha256sum.txt` with one line per ZIP archive in that folder, in GNU `sha256sum` binary format:
+
+  ```text
+  <sha256 lowercase hex> *<file name>.zip
+  ```
+
+* **.NET** — the version folder contains one manifest, `<version>-sha.txt`, with one line per installer and archive and paths relative to the version folder, and next to every file in the manifest there is a `<file>.sha512` file:
+
+  ```text
+  <sha512 lowercase hex>  win/x64/installer/Shipping/dotnet-sdk-6.0.429-tuxcare.3-win-x64.exe
+  <sha512 lowercase hex>  <file name>
+  ```
+
+  Both files use two spaces between the hash and the path, LF line endings, and no byte order mark.
+
+To check PHP archives, run in the folder that holds the ZIP archives and the `sha256sum.txt` from the same release folder:
+
+```text
+Get-Content .\sha256sum.txt | ForEach-Object {
+    $hash, $name = $_ -split ' \*', 2
+    if (Test-Path -LiteralPath $name) {
+        $actual = (Get-FileHash -LiteralPath $name -Algorithm SHA256).Hash
+        [pscustomobject]@{ File = $name; OK = ($actual -ieq $hash) }
+    }
+}
+```
+
+To check one .NET file against its `.sha512` file, run in the folder that holds both:
+
+```text
+$file = '.\dotnet-sdk-6.0.429-tuxcare.3-win-x64.exe'
+$expected = ((Get-Content "$file.sha512" -First 1) -split ' ')[0]
+$actual = (Get-FileHash -LiteralPath $file -Algorithm SHA512).Hash
+$actual -ieq $expected        # True means the file is intact
+```
+
+To check several .NET files at once against `<version>-sha.txt`, download them keeping the folder layout of the version folder, put `<version>-sha.txt` at the top of that layout, and run from there:
+
+```text
+Get-Content .\6.0.37-tuxcare.3-sha.txt | ForEach-Object {
+    $hash, $path = $_ -split '  ', 2
+    $local = $path -replace '/', '\'
+    if (Test-Path -LiteralPath $local) {
+        $actual = (Get-FileHash -LiteralPath $local -Algorithm SHA512).Hash
+        [pscustomobject]@{ File = $path; OK = ($actual -ieq $hash) }
+    }
+}
+```
+
+Every file in the output must report `OK` as `True`. The command skips files you did not download. On Linux or macOS, the same manifest works with `sha512sum -c 6.0.37-tuxcare.3-sha.txt`.
+
+### If a Check Fails
+
+* **Checksum mismatch** — the download is incomplete, or something changed it in transit. Download the file again from `windows.tuxcare.com`. If the check still fails, report it through the [TuxCare Support Portal](https://tuxcare.com/support-portal/) with the file name and the hash you computed.
+* **`HashMismatch`** — someone modified the file after TuxCare signed it. Do not install it, and report it through the [TuxCare Support Portal](https://tuxcare.com/support-portal/).
+* **`NotSigned`** on a file from [What TuxCare Signs](#what-tuxcare-signs) — do not install it, and report it through the [TuxCare Support Portal](https://tuxcare.com/support-portal/).
+* **`NotTrusted` or `UnknownError`** — Windows cannot build the certificate chain, usually because of a missing root certificate or no internet access for revocation checks. Check that the machine can reach the certificate authority (through a proxy, or on an offline system) and that its root certificate store is up to date before concluding that the file is bad.
 
 ## Integrity Violation Events
 
