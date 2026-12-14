@@ -76,6 +76,8 @@ TuxCare provides additional security support for Node.js versions after the end 
 
 ## Bundled Components
 
+A dash in the Version column means the source tree records no upstream version for that component.
+
 <TableTabs>
 
   <template #Node.js_10>
