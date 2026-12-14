@@ -155,7 +155,7 @@ The script runs only on x86_64 servers.
 1. Check that KernelCare supports the running kernel
 
    ```text
-   $ curl -s -L https://kernelcare.com/checker | python
+   $ curl -s -L https://kernelcare.com/checker | python3
    ```
 
    The output is `COMPATIBLE` if KernelCare supports the kernel. If the output is different, do not run the script: it removes Ksplice before it installs KernelCare. Contact the [TuxCare Support Portal](https://tuxcare.com/support-portal/) instead.
@@ -178,7 +178,7 @@ The script runs only on x86_64 servers.
 
    If Ksplice modules stay loaded after the script removes the updates, it waits 60 seconds and tries again, up to 3 times. To change this, edit `RETRY` and `SLEEP` in the script. To avoid waiting, run the script with `nohup`.
 
-   On success, the script prints `DONE`. On failure, it prints an error, for example `Error removing ksplice modules`, and exits with a non-zero code. The full log is in `/var/log/ksplice2kcare.log`.
+   When the script finishes, it prints `DONE`. `DONE` means only that the script removed Ksplice: the script prints it even if the KernelCare installation or registration fails. Check the result in the next step and in the full log, `/var/log/ksplice2kcare.log`. If Ksplice modules stay loaded after the last attempt, the script prints `Error removing ksplice modules` and exits with a non-zero code.
 
 3. Verify that KernelCare has taken over
 
