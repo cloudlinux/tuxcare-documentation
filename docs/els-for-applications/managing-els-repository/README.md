@@ -42,9 +42,10 @@ sh install-mariadb-els-repo.sh --delete
 
 <template #MySQL>
 
-```text
-sh install-mysql-els-repo.sh --delete
-```
+<CodeTabs :tabs="[
+  { title: 'RPM', content: `sh install-mysql-els-repo.sh --delete` },
+  { title: 'DEB', content: `bash install-mysql-els-deb-repo.sh --delete` }
+]" />
 
 </template>
 
