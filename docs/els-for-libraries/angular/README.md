@@ -4,7 +4,7 @@ Endless Lifecycle Support (ELS) for Angular from TuxCare provides security fixes
 
 ## Supported Versions
 
-Angular versions from 4 to 19 are supported.
+Angular versions from 4 to 20 are supported.
 
 For the packages covered, see the [CVE Tracker](https://tuxcare.com/cve-tracker/technologies/?q=angular&license=els).
 
@@ -63,6 +63,36 @@ Follow the [TuxCare registry guide](https://sc.tuxcare.cloud/guide/registry) ins
    Manually update your `package.json` file by replacing Angular dependencies with TuxCare-maintained packages.
 
      <TableTabs label="Choose Angular version: " >
+
+      <template #Angular_20>
+
+      :::tip
+      Use "SSR ON" if your project is configured with Server-Side Rendering, otherwise use "SSR OFF".
+
+      To check whether your Angular project is configured with Server-Side Rendering, look for `@angular/ssr` listed in your original `package.json` file before replacing dependencies. If you see `@angular/ssr` listed, **SSR is ON**, otherwise **SSR is OFF**.
+      :::
+
+      <CodeTabs :tabs="[
+        { title: 'SSR ON', content: Angular20WithSSR },
+        { title: 'SSR OFF', content: Angular20WithoutSSR }
+      ]" />
+
+      :::tip
+      For Angular 20, `@angular/cli`, `@angular/ssr` and `@angular-devkit/build-angular` are installed from the public npm registry. Keep them on the latest 20.x release.
+      :::
+
+      :::tip
+      If you use any of the following **non-default Angular modules**, update their versions as shown below:
+
+      * "@angular/animations": "npm:@els-angular/angular-animations@>=20.3.35-tuxcare.1",
+      * "@angular/language-service": "npm:@els-angular/angular-language-service@>=20.3.35-tuxcare.1",
+      * "@angular/upgrade": "npm:@els-angular/angular-upgrade@>=20.3.35-tuxcare.1",
+      * "@angular/elements": "npm:@els-angular/angular-elements@>=20.3.35-tuxcare.1",
+      * "@angular/service-worker": "npm:@els-angular/angular-service-worker@>=20.3.35-tuxcare.1",
+
+      After adding these aliases, make sure the same modules are also listed in the `overrides` section, just like the default ones.
+      :::
+      </template>
 
       <template #Angular_19>
 
@@ -904,6 +934,65 @@ Follow the [TuxCare registry guide](https://sc.tuxcare.cloud/guide/registry) ins
 </RelatedPages>
 
 <script setup>
+const Angular20WithSSR =
+`"dependencies": {
+  "@angular/common": "npm:@els-angular/angular-common@>=20.3.35-tuxcare.1",
+  "@angular/compiler": "npm:@els-angular/angular-compiler@>=20.3.35-tuxcare.1",
+  "@angular/core": "npm:@els-angular/angular-core@>=20.3.35-tuxcare.1",
+  "@angular/forms": "npm:@els-angular/angular-forms@>=20.3.35-tuxcare.1",
+  "@angular/platform-browser": "npm:@els-angular/angular-platform-browser@>=20.3.35-tuxcare.1",
+  "@angular/platform-browser-dynamic": "npm:@els-angular/angular-platform-browser-dynamic@>=20.3.35-tuxcare.1",
+  "@angular/platform-server": "npm:@els-angular/angular-platform-server@>=20.3.35-tuxcare.1",
+  "@angular/router": "npm:@els-angular/angular-router@>=20.3.35-tuxcare.1",
+  "@angular/ssr": "20.3.43"
+},
+"devDependencies": {
+  "@angular-devkit/build-angular": "20.3.43",
+  "@angular/cli": "20.3.43",
+  "@angular/compiler-cli": "npm:@els-angular/angular-compiler-cli@>=20.3.35-tuxcare.1"
+},
+"overrides": {
+  "@angular/common": "npm:@els-angular/angular-common@>=20.3.35-tuxcare.1",
+  "@angular/compiler": "npm:@els-angular/angular-compiler@>=20.3.35-tuxcare.1",
+  "@angular/core": "npm:@els-angular/angular-core@>=20.3.35-tuxcare.1",
+  "@angular/forms": "npm:@els-angular/angular-forms@>=20.3.35-tuxcare.1",
+  "@angular/platform-browser": "npm:@els-angular/angular-platform-browser@>=20.3.35-tuxcare.1",
+  "@angular/platform-browser-dynamic": "npm:@els-angular/angular-platform-browser-dynamic@>=20.3.35-tuxcare.1",
+  "@angular/platform-server": "npm:@els-angular/angular-platform-server@>=20.3.35-tuxcare.1",
+  "@angular/router": "npm:@els-angular/angular-router@>=20.3.35-tuxcare.1",
+  "@angular/compiler-cli": "npm:@els-angular/angular-compiler-cli@>=20.3.35-tuxcare.1",
+  "@angular/localize": "npm:@els-angular/angular-localize@>=20.3.35-tuxcare.1",
+  "@angular/service-worker": "npm:@els-angular/angular-service-worker@>=20.3.35-tuxcare.1"
+}`
+
+const Angular20WithoutSSR =
+`"dependencies": {
+  "@angular/common": "npm:@els-angular/angular-common@>=20.3.35-tuxcare.1",
+  "@angular/compiler": "npm:@els-angular/angular-compiler@>=20.3.35-tuxcare.1",
+  "@angular/core": "npm:@els-angular/angular-core@>=20.3.35-tuxcare.1",
+  "@angular/forms": "npm:@els-angular/angular-forms@>=20.3.35-tuxcare.1",
+  "@angular/platform-browser": "npm:@els-angular/angular-platform-browser@>=20.3.35-tuxcare.1",
+  "@angular/platform-browser-dynamic": "npm:@els-angular/angular-platform-browser-dynamic@>=20.3.35-tuxcare.1",
+  "@angular/router": "npm:@els-angular/angular-router@>=20.3.35-tuxcare.1"
+},
+"devDependencies": {
+  "@angular-devkit/build-angular": "20.3.43",
+  "@angular/cli": "20.3.43",
+  "@angular/compiler-cli": "npm:@els-angular/angular-compiler-cli@>=20.3.35-tuxcare.1"
+},
+"overrides": {
+  "@angular/common": "npm:@els-angular/angular-common@>=20.3.35-tuxcare.1",
+  "@angular/compiler": "npm:@els-angular/angular-compiler@>=20.3.35-tuxcare.1",
+  "@angular/core": "npm:@els-angular/angular-core@>=20.3.35-tuxcare.1",
+  "@angular/forms": "npm:@els-angular/angular-forms@>=20.3.35-tuxcare.1",
+  "@angular/platform-browser": "npm:@els-angular/angular-platform-browser@>=20.3.35-tuxcare.1",
+  "@angular/platform-browser-dynamic": "npm:@els-angular/angular-platform-browser-dynamic@>=20.3.35-tuxcare.1",
+  "@angular/router": "npm:@els-angular/angular-router@>=20.3.35-tuxcare.1",
+  "@angular/platform-server": "npm:@els-angular/angular-platform-server@>=20.3.35-tuxcare.1",
+  "@angular/service-worker": "npm:@els-angular/angular-service-worker@>=20.3.35-tuxcare.1",
+  "@angular/compiler-cli": "npm:@els-angular/angular-compiler-cli@>=20.3.35-tuxcare.1"
+}`
+
 const Angular19WithSSR =
 `"dependencies": {
   "@angular/common": "npm:@els-angular/angular-common@>=19.2.23-tuxcare.1",
