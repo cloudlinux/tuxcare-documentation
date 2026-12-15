@@ -10,8 +10,10 @@ This product ships MySQL Community Server only. Percona Server is patched separa
 | :-----------------------------------------------------: | :----------: | :--------: | :-----------: |
 | EL 7 (CentOS, CloudLinux, Oracle Linux, etc.)          | RPM          | 7.x        | 8.0           |
 | EL 8 (AlmaLinux, CloudLinux, RHEL, etc.)               | RPM          | 8.x        | 8.0           |
+| Ubuntu                                                  | DEB          | 22.04      | 8.0           |
+| Ubuntu                                                  | DEB          | 24.04      | 8.0           |
 
-**Supported architecture:** x86_64 (64-bit)
+**Supported architectures:** x86_64 (64-bit) for RPM, amd64 for DEB
 
 <ContactSales text="Other versions and architectures available upon request. Contact sales@tuxcare.com for more information." />
 
@@ -28,21 +30,24 @@ This product ships MySQL Community Server only. Percona Server is patched separa
 
 1. Download the installer script
 
-   ```text
-   wget https://repo.tuxcare.com/mysql-els/install-mysql-els-repo.sh
-   ```
+   <CodeTabs :tabs="[
+     { title: 'RPM', content: `wget https://repo.tuxcare.com/mysql-els/install-mysql-els-repo.sh` },
+     { title: 'DEB', content: `wget https://repo.tuxcare.com/mysql-els/install-mysql-els-deb-repo.sh` }
+   ]" />
 
 2. Run the installer script with your license key
 
-   ```text
-   sh install-mysql-els-repo.sh --license-key XXXXXXXX
-   ```
+   <CodeTabs :tabs="[
+     { title: 'RPM', content: `sh install-mysql-els-repo.sh --license-key XXXXXXXX` },
+     { title: 'DEB', content: `bash install-mysql-els-deb-repo.sh --license-key XXXXXXXX` }
+   ]" />
 
 3. Verify the repository is enabled
 
-   ```text
-   yum info els-mysql-release
-   ```
+   <CodeTabs :tabs="[
+     { title: 'RPM', content: `yum info els-mysql-release` },
+     { title: 'DEB', content: `apt-cache show els-mysql-release` }
+   ]" />
 
 </ELSSteps>
 
@@ -50,8 +55,8 @@ This product ships MySQL Community Server only. Percona Server is patched separa
 
 <WhatsNext hide-title>
 
-* ![](/images/eye.webp) [CVE Tracker](https://tuxcare.com/cve-tracker/?product=EL+7&product=EL+8&component=mysql) — Track vulnerability fixes and updates
-* ![](/images/shield.webp) [Available fixes](https://tuxcare.com/cve-tracker/fixes?product=EL+7&product=EL+8&q=mysql) — Patched versions and changelogs
+* ![](/images/eye.webp) [CVE Tracker](https://tuxcare.com/cve-tracker/?product=EL+7&product=EL+8&product=Ubuntu+22.04&product=Ubuntu+24.04&component=mysql) — Track vulnerability fixes and updates
+* ![](/images/shield.webp) [Available fixes](https://tuxcare.com/cve-tracker/fixes?product=EL+7&product=EL+8&product=Ubuntu+22.04&product=Ubuntu+24.04&q=mysql) — Patched versions and changelogs
 * ![](/images/clipboard-notes.webp) [Supported components](https://tuxcare.com/cve-tracker/technologies/) — Full list of product parts covered by ELS
 
 </WhatsNext>
