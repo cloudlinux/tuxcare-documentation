@@ -4,7 +4,7 @@ Endless Lifecycle Support (ELS) for Angular from TuxCare provides security fixes
 
 ## Supported Versions
 
-Angular versions from 4 to 20 are supported.
+Angular versions from 4 to 19 are supported.
 
 For the packages covered, see the [CVE Tracker](https://tuxcare.com/cve-tracker/technologies/?q=angular&license=els).
 
