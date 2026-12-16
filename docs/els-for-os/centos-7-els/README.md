@@ -67,30 +67,30 @@ On aarch64 and i686, ELS covers userspace packages. Kernel live patching is avai
 The `centos7-els-backports` repository provides newer versions of some packages, such as ClamAV 1.4.x, curl 7.61 and git 2.27. ClamAV 1.4.x is available only from this repository.
 
 :::warning
-TuxCare provides backports packages as is. They are not part of the supported ELS update stream.
+TuxCare provides backports packages as is: TuxCare does not apply security patches to them. They are not part of the supported ELS update stream.
 :::
 
-`els-os-release` 1.0.0-4 and later define the repository, disabled by default, in `/etc/yum.repos.d/centos7-els-backports.repo`. Update the package first:
+To set up and use the repository:
 
-```
-yum update els-os-release
-```
+* Update `els-os-release`. Version 1.0.0-4 and later define the repository, disabled by default, in `/etc/yum.repos.d/centos7-els-backports.repo`.
 
-To install or update ClamAV from backports for a single command:
+  ```
+  yum update els-os-release
+  ```
 
-```
-yum --enablerepo=centos7-els-backports install clamav clamd
-yum --enablerepo=centos7-els-backports update 'clamav*' clamd
-```
+* To install or update ClamAV from backports for a single command, enable the repository:
 
-To keep the repository enabled, limit it to the packages you need. Otherwise `yum upgrade` also replaces the system curl and git with their backports versions.
+  ```
+  yum --enablerepo=centos7-els-backports install clamav clamd
+  yum --enablerepo=centos7-els-backports update 'clamav*' clamd
+  ```
 
-```
-yum-config-manager --enable centos7-els-backports
-yum-config-manager --save --setopt=centos7-els-backports.includepkgs='clamav* clamd'
-```
+* To keep the repository enabled, limit it to the packages you need. Otherwise `yum upgrade` also replaces the system curl and git with their backports versions. `yum-config-manager` comes with the `yum-utils` package.
 
-`yum-config-manager` comes with the `yum-utils` package.
+  ```
+  yum-config-manager --enable centos7-els-backports
+  yum-config-manager --save --setopt=centos7-els-backports.includepkgs='clamav* clamd'
+  ```
 
 ## What's Next?
 
