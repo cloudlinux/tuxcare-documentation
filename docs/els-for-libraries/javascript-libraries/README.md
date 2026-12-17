@@ -20,7 +20,7 @@ Endless Lifecycle Support (ELS) for JavaScript Libraries from TuxCare provides s
 * **async** 2.1.2, 2.4.1, 2.5.0, 2.6.1, 2.6.3, 3.2.0
 * **auth-core** 0.37.2
 * **aws-sdk** 2.0.5, 2.1693.0
-* **axios** 0.15.3, 0.17.0, 0.17.1, 0.18.0, 0.18.1, 0.19.0, 0.19.2, 0.20.0, 0.21.1, 0.21.2, 0.21.4, 0.24.0, 0.25.0, 0.26.0, 0.26.1, 0.27.2, 0.33.0, 1.3.4, 1.6.1, 1.6.2, 1.6.8, 1.7.5, 1.7.7, 1.7.9, 1.8.2, 1.8.4, 1.11.0, 1.12.2, 1.13.2, 1.13.5, 1.13.6, 1.15.0, 1.15.1, 1.15.2, 1.16.0, 1.16.1, 1.17.0, 1.18.0, 1.18.1, 1.19.0, 1.20.0
+* **axios** 0.15.3, 0.17.0, 0.17.1, 0.18.0, 0.18.1, 0.19.0, 0.19.2, 0.20.0, 0.21.1, 0.21.2, 0.21.4, 0.24.0, 0.25.0, 0.26.0, 0.26.1, 0.27.2, 0.31.1, 0.33.0, 1.3.4, 1.4.0, 1.6.1, 1.6.2, 1.6.8, 1.7.5, 1.7.7, 1.7.9, 1.8.2, 1.8.4, 1.11.0, 1.12.2, 1.13.2, 1.13.5, 1.13.6, 1.15.0, 1.15.1, 1.15.2, 1.16.0, 1.16.1, 1.17.0, 1.18.0, 1.18.1, 1.19.0, 1.20.0
 * **azure-identity** 4.0.1
 * **base-x** 2.0.6
 * **base64-url** 1.2.1
@@ -76,7 +76,7 @@ Endless Lifecycle Support (ELS) for JavaScript Libraries from TuxCare provides s
 * **domutils** 2.1.0, 2.8.0, 3.2.2, 4.0.2
 * **dset** 3.1.2, 3.1.3
 * **effect** 3.17.7, 3.19.19
-* **ejs** 1.0.0, 2.7.4, 3.1.9
+* **ejs** 0.8.4, 1.0.0, 2.7.4, 3.1.9
 * **elliptic** 3.0.3, 6.3.3, 6.4.1, 6.5.1, 6.5.3, 6.5.4, 6.5.5, 6.6.0, 6.6.1
 * **engine.io** 1.8.3, 1.8.5, 3.1.5, 3.2.1, 3.4.2, 4.1.2, 6.4.2, 6.5.5
 * **eonasdan-bootstrap-datetimepicker** 4.17.49
@@ -192,7 +192,11 @@ Endless Lifecycle Support (ELS) for JavaScript Libraries from TuxCare provides s
 * **kysely** 0.27.6
 * **LangChain**
   * **langchain** 0.1.37
+  * **langchain-community** 0.0.57
   * **langchain-core** 0.1.63
+  * **langchain-openai** 0.0.34
+  * **langsmith** 0.1.68
+* **libxmljs2** 0.35.0
 * **lightbox2** 2.6.0
 * **linkifyjs** 4.1.3
 * **locutus** 2.0.39
@@ -227,7 +231,7 @@ Endless Lifecycle Support (ELS) for JavaScript Libraries from TuxCare provides s
 * **moment-timezone** 0.4.1
 * **MongoDB**
   * **bson** 0.5.7, 1.0.9
-  * **mongodb** 7.2.0, 7.3.0, 7.4.0
+  * **mongodb** 3.7.4, 4.17.1, 4.17.2, 5.9.2, 6.9.0, 6.15.0, 6.20.0, 6.22.0, 7.0.0, 7.1.0, 7.1.1, 7.2.0, 7.3.0, 7.4.0, 7.5.0, 7.6.0, 7.7.0
 * **morgan** 1.5.3, 1.6.1, 1.10.1, 1.11.0
 * **mousetrap** 1.5.3
 * **mout** 0.9.1, 0.11.0, 0.11.1, 1.0.0
@@ -250,6 +254,7 @@ Endless Lifecycle Support (ELS) for JavaScript Libraries from TuxCare provides s
 * **nestjs-websockets** 10.4.22, 11.0.1, 11.2.2, 11.2.3, 11.2.4
 * **netmask** 1.0.6
 * **ng2-img-fallback** 0.2.3
+* **ng-packagr** 3.0.6, 5.7.0
 * **nguniversal-express-engine** 10.1.0
 * **node-forge** 0.7.1, 0.7.6, 0.9.0, 0.9.1, 0.10.0, 1.3.1, 1.3.3
 * **node-notifier** 5.4.5, 7.0.2
@@ -304,6 +309,7 @@ Endless Lifecycle Support (ELS) for JavaScript Libraries from TuxCare provides s
 * **prismjs** 1.17.1, 1.27.0, 1.29.0
 * **private-ip** 2.3.4
 * **probe-image-size** 6.0.0, 7.3.0
+* **property-expr** 1.5.1
 * **protobufjs** 0.12.13, 1.5.1, 2.2.1, 3.8.2, 4.1.3, 5.0.0, 5.0.3, 6.8.8, 6.10.2, 6.10.3, 6.11.3, 6.11.6, 7.2.4, 7.3.2, 7.4.0, 7.5.4, 7.5.9, 8.0.0, 8.0.1
 * **protobufjs-utf8** 1.1.0
 * **prototypejs** 1.6.1
@@ -335,7 +341,7 @@ Endless Lifecycle Support (ELS) for JavaScript Libraries from TuxCare provides s
 * **seroval** 1.5.6
 * **serve-static** 1.10.3, 1.13.2, 1.14.1, 1.15.0
 * **ses** 1.0.0
-* **set-value** 0.4.3, 2.0.0
+* **set-value** 0.2.0, 0.3.3, 0.4.3, 2.0.0
 * **sha.js** 2.4.11
 * **sharp** 0.27.2, 0.32.6
 * **shell-quote** 1.4.3, 1.6.1, 1.7.2, 1.7.3, 1.8.1, 1.8.2, 1.8.3, 1.8.4, 1.9.0, 1.10.0
@@ -360,7 +366,12 @@ Endless Lifecycle Support (ELS) for JavaScript Libraries from TuxCare provides s
 * **ssri** 5.3.0, 7.1.0
 * **standard-version** 4.4.0
 * **store2** 2.14.3
-* **Storybook** 7.0.7, 8.5.3, 8.5.8, 8.6.14, 9.1.16, 10.1.9
+* **Storybook** 7.0.7, 7.6.17, 8.5.3, 8.5.8, 8.6.14, 8.6.15, 9.1.16, 10.1.9
+  * **storybook-core** 8.6.15
+  * **storybook-core-common** 7.6.17
+  * **storybook-core-server** 8.6.15
+  * **storybook-csf-tools** 8.6.15
+  * **storybook-experimental-addon-test** 8.6.15
 * **stream-json** 1.9.1
 * **stringstream** 0.0.4, 0.0.5
 * **sveltejs-kit** 2.7.5, 2.61.1, 2.70.4, 3.0.0, 3.0.1
@@ -382,7 +393,7 @@ Endless Lifecycle Support (ELS) for JavaScript Libraries from TuxCare provides s
 * **ts-deepmerge** 2.0.7, 6.2.1, 7.0.3
 * **tunnel-agent** 0.3.0, 0.4.0, 0.4.3
 * **UAParser.js** 0.7.21, 0.7.22, 0.7.31
-* **uglify-js** 1.1.1, 1.3.5, 2.3.6, 2.8.29, 3.4.10
+* **uglify-js** 1.1.1, 1.2.6, 1.3.5, 2.3.6, 2.8.29, 3.4.10
 * **underscore** 1.4.4, 1.6.0, 1.7.0, 1.9.1, 1.12.1, 1.13.3, 1.13.4, 1.13.6, 1.13.7
 * **underscore.string** 2.2.1, 2.3.3
 * **unhead** 1.11.20
@@ -401,7 +412,7 @@ Endless Lifecycle Support (ELS) for JavaScript Libraries from TuxCare provides s
   * **ai-sdk-provider-utils** 2.2.8, 3.0.27, 4.0.27
 * **virtual-keyboard** 1.30.1
 * **visualcaptcha.jquery** 0.0.8
-* **vitest** 2.0.5, 2.1.9, 3.2.4, 3.2.7, 4.0.18
+* **vitest** 1.3.1, 2.0.5, 2.1.9, 3.2.4, 3.2.7, 4.0.18
 * **vitest-mocker** 2.1.9, 3.2.4, 3.2.7, 4.0.18
 * **vm2** 3.10.0, 3.11.5, 3.11.7
 * **web3**

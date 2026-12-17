@@ -8,8 +8,8 @@ TuxCare's Endless Lifecycle Support (ELS) for Apache Lucene® and Apache Solr pr
 
 ## Supported Versions
 
-* Apache Lucene® 5.5.5, 7.7.2, 7.7.3, 8.6.2, 8.11.1
-* Apache Solr 5.5.5, 7.7.3, 8.5.2, 8.11.3
+* Apache Lucene® 5.5.5, 7.7.2, 7.7.3, 8.6.2, 8.11.1, 8.11.4
+* Apache Solr 5.5.5, 6.6.1, 7.5.0, 7.7.3, 8.5.2, 8.11.3
 
 ## Installation
 
