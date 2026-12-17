@@ -290,6 +290,40 @@ gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-TuxCare
 priority=1
 ```
 
+### TuxCare 9.8 ESU
+
+To create a local mirror of the [tuxcare-base and tuxcare-esu](https://repo.tuxcare.com/tuxcare/9.8/) repositories with security updates via `rsync`, use the following:
+
+```
+rsync://rsync.tuxcare.com/TUXCARE98ESU/
+```
+
+To create a local mirror of the AlmaLinux 9.8 repository, use the following:
+
+```
+rsync://rsync.tuxcare.com/ALMALINUX/9.8/
+```
+
+For example:
+
+```
+rsync -avSHP --delete rsync://rsync.tuxcare.com/TUXCARE98ESU/ .
+rsync -avSHP --delete rsync://rsync.tuxcare.com/ALMALINUX/9.8/ .
+```
+
+When configuring machines to use a local mirror for the TuxCare 9.8 ESU repository, set `priority=1` in the `tuxcare-esu` repo so ESU packages override the standard repos. Below is an example `/etc/yum.repos.d/tuxcare-esu.repo` file for TuxCare 9.8 ESU:
+
+```
+[tuxcare-esu98]
+name=TuxCare Enterprise Support for AlmaLinux 9.8 - ESU (local mirror)
+baseurl=https://mirror.corp.lan/tuxcare/9.8/esu/x86_64/
+enabled=1
+gpgcheck=1
+skip_if_unavailable=1
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-TuxCare
+priority=1
+```
+
 :::tip Note
 
 Vulnerability scanners will often look for the information stored in /etc/tuxcare-release, however if you're using a local mirror you may not have installed the tuxcare-release package, so you should create the file with the correct OS name and version info like so:
@@ -304,5 +338,6 @@ Or simply hardcode it as one of these (if using Ansible to roll out config for e
 * `TuxCare Enterprise Support for AlmaLinux release 9.2`
 * `TuxCare Enterprise Support for AlmaLinux release 9.6`
 * `TuxCare Enterprise Support for Rocky Linux release 9.6`
+* `TuxCare Enterprise Support for AlmaLinux release 9.8`
 
 :::
