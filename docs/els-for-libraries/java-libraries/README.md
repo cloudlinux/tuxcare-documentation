@@ -13,6 +13,7 @@ Endless Lifecycle Support (ELS) for Java Libraries from TuxCare provides securit
 * **aliyun-openapi-java-sdk** 2.11.0, 3.1.0, 4.5.10
 * **aliyun-sdk-oss** 2.8.3, 3.4.1, 3.7.0, 3.13.0
 * **allocation-instrumenter** 3.3.0
+* **alluxio** 0.5.0
 * **Amazon Kinesis Client Library for Java** 1.7.3, 2.2.8, 3.1.2
 * **amazon-kinesis-producer** 0.14.0, 1.0.4
 * **AMQP 1.0 JMS Spring Boot** 2.0.1, 2.5.8
@@ -275,6 +276,7 @@ Endless Lifecycle Support (ELS) for Java Libraries from TuxCare provides securit
 * **jersey** 2.27, 2.28, 2.30.1, 2.32, 2.33, 2.34, 2.35, 3.1.10, 3.1.11
 * **jersey-1.x** 1.20, 1.22.0
 * **jetcd** 0.7.5
+* **JExcelApi** 2.6.10
 * **jFairy** 0.5.9
 * **JGroups**
   * **jgroups-aws** 0.9.5.Final
@@ -306,11 +308,12 @@ Endless Lifecycle Support (ELS) for Java Libraries from TuxCare provides securit
 * **jsonschema2pojo** 1.1.0
 * **jsoup** 1.7.2, 1.7.3, 1.13.1, 1.14.2, 1.17.2
 * **jung** 1.7.2
-* **JUnit** 1.4.2, 1.6.0, 1.7.1, 1.7.2, 1.9.0, 1.9.2, 1.9.3, 1.10.3, 1.10.5, 1.11.3, 1.11.4, 4.12, 4.13, 5.0.0, 5.0.2, 5.4.2, 5.6.0, 5.6.3, 5.7.1, 5.7.2
+* **JUnit**
+  * **junit** 4.12, 4.13, 5.0.0, 5.0.2, 5.4.2, 5.6.0, 5.6.3, 5.7.1, 5.7.2
+  * **junit-platform** 1.4.2, 1.6.0, 1.7.1, 1.7.2, 1.9.0, 1.9.2, 1.9.3, 1.10.3, 1.10.5, 1.11.3, 1.11.4
 * **junrar** 0.7
 * **jwebunit** 1.4.1
 * **jwks-rsa-java** 0.22.0
-* **jxl** 2.6.10
 * **jxls** 1.0.1, 1.0.6, 2.8.1
 * **Kotlin** 1.2.71, 1.6.0, 1.9.24, 1.9.25
 * **kubernetes-client** 5.12.4
@@ -381,6 +384,7 @@ Endless Lifecycle Support (ELS) for Java Libraries from TuxCare provides securit
 * **org.ops4j.pax.exam** 4.12.0, 4.13.5
 * **org.ops4j.pax.logging** 2.0.16, 2.1.3, 2.2.8
 * **org.ops4j.pax.url** 2.6.10, 2.6.14
+* **parquet-java** 1.11.0
 * **Plexus**
   * **Plexus Archiver Component** 1.2, 2.8.1, 3.3, 3.4, 3.5, 3.6.0, 4.2.0, 4.2.1, 4.2.7, 4.4.0, 4.8.0, 4.9.1, 4.9.2, 4.10.0
   * **Plexus Build API** 0.0.7
@@ -390,7 +394,6 @@ Endless Lifecycle Support (ELS) for Java Libraries from TuxCare provides securit
   * **Plexus IO Components** 1.0-alpha-3, 1.0.1, 2.3.2, 2.7.1, 3.0.0, 3.0.1, 3.2.0, 3.4.0, 3.4.1, 3.4.2, 3.5.0, 3.5.1
   * **Plexus Sec Dispatcher** 1.3, 1.4, 2.0
   * **Plexus Utils** 1.1, 1.2, 1.4.5, 1.5.5, 1.5.6, 1.5.8, 1.5.15, 2.0.4, 2.0.5, 2.0.6, 2.0.7, 2.1, 3.0.1, 3.0.8, 3.0.15, 3.0.17, 3.0.18, 3.0.20, 3.0.22, 3.0.24, 3.1.0, 3.1.1, 3.2.0, 3.2.1, 3.3.0, 3.3.1, 3.4.1, 3.4.2, 3.5.1, 3.6.0, 4.0.0, 4.0.1, 4.0.2
-* **parquet-java** 1.11.0
 * **Prometheus Java Metrics Library** 0.16.0
 * **protostream** 4.3.4.Final, 5.0.10.Final, 5.0.13.Final
 * **Quartz Scheduler** 1.8.5, 2.3.2
@@ -449,12 +452,13 @@ Endless Lifecycle Support (ELS) for Java Libraries from TuxCare provides securit
 * **Swagger Core** 1.5.21, 1.5.24, 1.6.2, 1.6.14, 2.0.10, 2.2.22
 * **swagger-parser** 1.0.37
 * **swiftpoet** 1.0.0
-* **tachyon** 0.5.0, 0.7.1, 0.8.2
+* **tachyon** 0.7.1, 0.8.2
 * **tephra** 0.6.0
 * **tesla-aether** 0.0.5
 * **Testcontainers** 1.15.2, 1.16.1, 1.17.6, 1.18.3, 1.19.8, 1.20.1, 1.20.4, 1.20.6, 1.21.4
 * **TestNG** 6.9.9
-* **Thymeleaf** 2.1.0.RELEASE, 3.0.11.RELEASE, 3.0.12.RELEASE, 3.0.15.RELEASE, 3.1.2.RELEASE, 3.1.3.RELEASE
+* **Thymeleaf** 3.0.11.RELEASE, 3.0.12.RELEASE, 3.0.15.RELEASE, 3.1.2.RELEASE, 3.1.3.RELEASE
+* **thymeleaf-extras-tiles2** 2.1.0.RELEASE
 * **Thymeleaf Spring** 3.0.9.RELEASE, 3.0.11.RELEASE, 3.0.12.RELEASE, 3.0.15.RELEASE, 3.1.2.RELEASE, 3.1.3.RELEASE
 * **tiles** 2.2.2
 * **tinkerpop** 3.4.5
@@ -470,7 +474,7 @@ Endless Lifecycle Support (ELS) for Java Libraries from TuxCare provides securit
 * **vertx-auth** 3.9.6, 4.2.3, 4.5.8
 * **vertx-eventbus-bridges** 4.2.3, 4.5.8
 * **vertx-kafka-client** 4.3.4
-* **vertx-web** 3.9.6, 4.2.3, 4.2.4, 4.3.8, 4.5.8
+* **vertx-web** 3.9.6, 4.2.3, 4.2.4, 4.3.8, 4.5.7, 4.5.8, 4.5.10, 4.5.11
 * **wavefront-internal-reporter-java** 1.7.16
 * **wavefront-sdk-java** 1.13, 2.6.2, 2.6.6, 3.0.4, 3.1.0, 3.4.3
 * **Weaviate Java Client** 5.2.0

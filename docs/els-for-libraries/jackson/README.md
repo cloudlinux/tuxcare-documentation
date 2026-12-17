@@ -19,7 +19,7 @@ TuxCare's Endless Lifecycle Support (ELS) for Jackson provides security patches 
 
 | Module | Version |
 |---|---|
-| jackson-databind | 2.1.2, 2.2.1, 2.2.2, 2.3.0, 2.3.2, 2.3.3, 2.4.2, 2.4.4, 2.4.6, 2.5.1, 2.5.3, 2.6.1, 2.7.7, 2.7.9.3, 2.8.4, 2.8.11.2, 2.9.6, 2.10.0.pr1, 2.10.1, 2.12.2, 2.12.6, 2.12.6.1, 2.14.0-rc2, 2.21.3, 3.1.2 |
+| jackson-databind | 3.1.2 |
 </template>
 
 <template #Core>

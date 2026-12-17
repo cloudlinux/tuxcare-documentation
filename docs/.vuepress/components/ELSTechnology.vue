@@ -166,6 +166,11 @@ const techData = [
         link: "./java-libraries/",
       },
       {
+        name: "alluxio",
+        versions: "0.5.0",
+        link: "./java-libraries/",
+      },
+      {
         name: "Amazon Kinesis Client Library for Java",
         versions: "1.7.3 | 2.2.8 | 3.1.2",
         link: "./java-libraries/",
@@ -1167,7 +1172,7 @@ const techData = [
       },
       {
         name: "Hibernate",
-        versions: "3.2.2.ga | 4.2.5.Final | 4.3.6.Final | 4.3.11.Final | 5.3.6.Final | 5.3.12.Final | 5.3.28.Final | 5.4.3.Final | 5.4.30.Final | 5.4.31.Final | 5.4.32.Final | 5.4.33.Final | 5.5.6.Final | 5.5.9.Final | 5.6.15.Final | 6.0.2.Final | 6.1.7.Final | 6.2.20.Final | 6.4.10.Final | 6.5.3.Final | 6.6.35.Final | 6.6.38.Final | 6.6.39.Final",
+        versions: "3.2.2.ga | 4.2.5.Final | 4.3.6.Final | 4.3.11.Final | 5.0.12.Final | 5.1.10.Final | 5.3.6.Final | 5.3.12.Final | 5.3.28.Final | 5.4.3.Final | 5.4.30.Final | 5.4.31.Final | 5.4.32.Final | 5.4.33.Final | 5.5.6.Final | 5.5.9.Final | 5.6.15.Final | 6.0.2.Final | 6.1.7.Final | 6.2.20.Final | 6.4.10.Final | 6.5.3.Final | 6.6.35.Final | 6.6.38.Final | 6.6.39.Final",
         link: "./hibernate/",
       },
       {
@@ -1257,12 +1262,12 @@ const techData = [
       },
       {
         name: "Jackson 2 Core",
-        versions: "2.1 | 2.2 | 2.4 | 2.5 | 2.6 | 2.7 | 2.8 | 2.9 | 2.10 | 2.11 | 2.12 | 2.13 | 2.14 | 2.15 | 2.16 | 2.17 | 2.18 | 2.19 | 2.20 | 2.21",
+        versions: "2.1 | 2.2 | 2.3 | 2.4 | 2.5 | 2.6 | 2.7 | 2.8 | 2.9 | 2.10 | 2.11 | 2.12 | 2.13 | 2.14 | 2.15 | 2.16 | 2.17 | 2.18 | 2.19 | 2.20 | 2.21",
         link: "./jackson/",
       },
       {
         name: "Jackson Data Formats",
-        versions: "2.8 | 2.9 | 2.10 | 2.11 | 2.12 | 2.13 | 2.14 | 2.15 | 2.16 | 2.17 | 2.18 | 2.21",
+        versions: "2.7 | 2.8 | 2.9 | 2.10 | 2.11 | 2.12 | 2.13 | 2.14 | 2.15 | 2.16 | 2.17 | 2.18 | 2.21",
         link: "./jackson/",
       },
       {
@@ -1277,7 +1282,7 @@ const techData = [
       },
       {
         name: "Jackson Modules",
-        versions: "2.9 | 2.11 | 2.14 | 2.15 | 2.17 | 2.18 | 2.19",
+        versions: "2.9 | 2.10 | 2.11 | 2.14 | 2.15 | 2.17 | 2.18 | 2.19",
         link: "./jackson/",
       },
       {
@@ -1471,6 +1476,11 @@ const techData = [
         link: "./java-libraries/",
       },
       {
+        name: "JExcelApi",
+        versions: "2.6.10",
+        link: "./java-libraries/",
+      },
+      {
         name: "jFairy",
         versions: "0.5.9",
         link: "./java-libraries/",
@@ -1622,7 +1632,12 @@ const techData = [
       },
       {
         name: "JUnit",
-        versions: "1.4.2 | 1.6.0 | 1.7.1 | 1.7.2 | 1.9.0 | 1.9.2 | 1.9.3 | 1.10.3 | 1.10.5 | 1.11.3 | 1.11.4 | 4.12 | 4.13 | 5.0.0 | 5.0.2 | 5.4.2 | 5.6.0 | 5.6.3 | 5.7.1 | 5.7.2",
+        versions: "4.12 | 4.13 | 5.0.0 | 5.0.2 | 5.4.2 | 5.6.0 | 5.6.3 | 5.7.1 | 5.7.2",
+        link: "./java-libraries/",
+      },
+      {
+        name: "junit-platform",
+        versions: "1.4.2 | 1.6.0 | 1.7.1 | 1.7.2 | 1.9.0 | 1.9.2 | 1.9.3 | 1.10.3 | 1.10.5 | 1.11.3 | 1.11.4",
         link: "./java-libraries/",
       },
       {
@@ -1638,11 +1653,6 @@ const techData = [
       {
         name: "jwks-rsa-java",
         versions: "0.22.0",
-        link: "./java-libraries/",
-      },
-      {
-        name: "jxl",
-        versions: "2.6.10",
         link: "./java-libraries/",
       },
       {
@@ -2417,7 +2427,7 @@ const techData = [
       },
       {
         name: "Spring® Batch",
-        versions: "2.0.3.RELEASE | 3.0.7.RELEASE | 3.0.10.RELEASE | 4.0.1.RELEASE | 4.1.0.RELEASE | 4.1.1.RELEASE | 4.1.2.RELEASE | 4.1.4.RELEASE | 4.2.4.RELEASE | 4.2.7.RELEASE | 4.3.2 | 4.3.3 | 4.3.4 | 4.3.5 | 4.3.6 | 4.3.7 | 4.3.8 | 4.3.9 | 4.3.10 | 5.0.4 | 5.1.2 | 5.1.3 | 5.2.4 | 5.2.6",
+        versions: "2.0.3.RELEASE | 2.0.4.RELEASE | 3.0.7.RELEASE | 3.0.10.RELEASE | 4.0.1.RELEASE | 4.1.0.RELEASE | 4.1.1.RELEASE | 4.1.2.RELEASE | 4.1.4.RELEASE | 4.2.4.RELEASE | 4.2.7.RELEASE | 4.3.2 | 4.3.3 | 4.3.4 | 4.3.5 | 4.3.6 | 4.3.7 | 4.3.8 | 4.3.9 | 4.3.10 | 5.0.4 | 5.1.2 | 5.1.3 | 5.2.4 | 5.2.6",
         link: "./spring/",
       },
       {
@@ -2447,12 +2457,12 @@ const techData = [
       },
       {
         name: "Spring® Web Services",
-        versions: "2.4.5.RELEASE | 3.0.1.RELEASE | 3.0.6.RELEASE | 3.0.7.RELEASE | 3.0.10.RELEASE | 3.1.4 | 3.1.5 | 3.1.6 | 3.1.7 | 3.1.8 | 4.0.8 | 4.0.10 | 4.0.11 | 4.0.14 | 4.0.15 | 4.0.16 | 4.0.17 | 4.1.4",
+        versions: "2.4.5.RELEASE | 3.0.1.RELEASE | 3.0.6.RELEASE | 3.0.7.RELEASE | 3.0.9.RELEASE | 3.0.10.RELEASE | 3.1.4 | 3.1.5 | 3.1.6 | 3.1.7 | 3.1.8 | 4.0.8 | 4.0.10 | 4.0.11 | 4.0.14 | 4.0.15 | 4.0.16 | 4.0.17 | 4.1.4",
         link: "./spring/",
       },
       {
         name: "Spring® Integration",
-        versions: "4.3.21.RELEASE | 5.1.1.RELEASE | 5.1.2.RELEASE | 5.1.3.RELEASE | 5.1.4.RELEASE | 5.1.7.RELEASE | 5.1.9.RELEASE | 5.1.13.RELEASE | 5.2.7.RELEASE | 5.2.11.RELEASE | 5.3.2.RELEASE | 5.3.4.RELEASE | 5.4.5 | 5.4.6 | 5.4.7 | 5.5.4 | 5.5.12 | 5.5.14 | 5.5.16 | 5.5.19 | 5.5.20 | 6.0.9 | 6.1.5 | 6.2.5 | 6.2.11 | 6.3.10 | 6.3.11 | 6.4.9 | 6.4.10 | 6.5.9 | 6.5.10",
+        versions: "4.3.12.RELEASE | 4.3.21.RELEASE | 5.1.1.RELEASE | 5.1.2.RELEASE | 5.1.3.RELEASE | 5.1.4.RELEASE | 5.1.7.RELEASE | 5.1.9.RELEASE | 5.1.13.RELEASE | 5.2.7.RELEASE | 5.2.11.RELEASE | 5.3.2.RELEASE | 5.3.4.RELEASE | 5.4.5 | 5.4.6 | 5.4.7 | 5.5.4 | 5.5.11 | 5.5.12 | 5.5.14 | 5.5.15 | 5.5.16 | 5.5.19 | 5.5.20 | 6.0.9 | 6.1.5 | 6.2.5 | 6.2.11 | 6.3.10 | 6.3.11 | 6.4.9 | 6.4.10 | 6.5.9 | 6.5.10",
         link: "./spring/",
       },
       {
@@ -2462,7 +2472,7 @@ const techData = [
       },
       {
         name: "Spring® LDAP",
-        versions: "2.3.1.RELEASE | 2.3.2.RELEASE | 2.3.3.RELEASE | 2.3.4.RELEASE | 2.3.6.RELEASE | 2.3.7.RELEASE | 2.4.1 | 2.4.2 | 2.4.4 | 3.0.6 | 3.1.3 | 3.2.2 | 3.2.7 | 3.2.8 | 3.2.12 | 3.2.15 | 3.2.16 | 3.3.8",
+        versions: "2.0.4.RELEASE | 2.3.1.RELEASE | 2.3.2.RELEASE | 2.3.3.RELEASE | 2.3.4.RELEASE | 2.3.6.RELEASE | 2.3.7.RELEASE | 2.4.1 | 2.4.2 | 2.4.4 | 3.0.5 | 3.0.6 | 3.1.3 | 3.2.2 | 3.2.7 | 3.2.8 | 3.2.12 | 3.2.15 | 3.2.16 | 3.3.8",
         link: "./spring/",
       },
       {
@@ -2562,7 +2572,7 @@ const techData = [
       },
       {
         name: "tachyon",
-        versions: "0.5.0 | 0.7.1 | 0.8.2",
+        versions: "0.7.1 | 0.8.2",
         link: "./java-libraries/",
       },
       {
@@ -2587,12 +2597,17 @@ const techData = [
       },
       {
         name: "Thymeleaf",
-        versions: "2.1.0.RELEASE | 3.0.11.RELEASE | 3.0.12.RELEASE | 3.0.15.RELEASE | 3.1.2.RELEASE | 3.1.3.RELEASE",
+        versions: "3.0.11.RELEASE | 3.0.12.RELEASE | 3.0.15.RELEASE | 3.1.2.RELEASE | 3.1.3.RELEASE",
         link: "./java-libraries/",
       },
       {
         name: "Thymeleaf Spring",
         versions: "3.0.9.RELEASE | 3.0.11.RELEASE | 3.0.12.RELEASE | 3.0.15.RELEASE | 3.1.2.RELEASE | 3.1.3.RELEASE",
+        link: "./java-libraries/",
+      },
+      {
+        name: "thymeleaf-extras-tiles2",
+        versions: "2.1.0.RELEASE",
         link: "./java-libraries/",
       },
       {
@@ -2667,7 +2682,7 @@ const techData = [
       },
       {
         name: "vertx-web",
-        versions: "3.9.6 | 4.2.3 | 4.2.4 | 4.3.8 | 4.5.8",
+        versions: "3.9.6 | 4.2.3 | 4.2.4 | 4.3.8 | 4.5.7 | 4.5.8 | 4.5.10 | 4.5.11",
         link: "./java-libraries/",
       },
       {
