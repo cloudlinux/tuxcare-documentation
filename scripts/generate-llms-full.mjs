@@ -14,6 +14,8 @@
  *   - strip <script>/<style> blocks
  *   - strip CamelCase VuePress component tags (keep inner prose; salvage
  *     literal code snippets from CodeTabs/TableTabs `content:` attributes)
+ *   - keep TableTabs slot names as a label line, so flattened tabs stay
+ *     attributable ("Angular 16:", "Spring® Boot:")
  *   - strip VuePress container markers (:::tip / :::warning / :::), keep body
  *   - preserve ALL-CAPS placeholder tags (<YOUR_TOKEN>, <EOF>, ...)
  *   - collapse runs of blank lines
@@ -51,6 +53,19 @@ const selfCloseRe = new RegExp(`<${COMP}\\b[^>]*?/>`, "g");
 const openRe = new RegExp(`<${COMP}\\b[^>]*?>`, "g");
 const closeRe = new RegExp(`</${COMP}\\s*>`, "g");
 const templateRe = /<\/?template\b[^>]*>/g;
+// A TableTabs slot name is the tab's label ("Angular 16", "Spring® Boot"), and
+// the flattened text has to keep it: without it a page of version tabs reads as
+// a run of unlabelled tables and code blocks. Where the block spells the labels
+// out in :labels="{ Key: 'Pretty name' }", that wording wins over the slot key.
+const slotOpenRe = /^([ \t]*)<template\s+#([A-Za-z0-9_.-]+)\s*>/gm;
+const labelsRe = /:labels="\{([\s\S]*?)\}"/g;
+const labelPairRe = /([A-Za-z0-9_.-]+)\s*:\s*'([^']*)'/g;
+function slotLabels(text) {
+  const map = new Map();
+  for (const [, body] of text.matchAll(labelsRe))
+    for (const [, key, label] of body.matchAll(labelPairRe)) map.set(key, label);
+  return map;
+}
 // A CodeTabs/TableTabs `content:` is either an inline `code` literal or a
 // variable defined in the page's <script setup>; resolve both.
 const scriptVarRe = /(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*`([^`]*)`/g;
@@ -74,6 +89,7 @@ function salvage(tagText, vars) {
 function clean(text) {
   // Capture <script> variable bodies before the script block is stripped.
   const vars = new Map([...text.matchAll(scriptVarRe)].map((m) => [m[1], m[2]]));
+  const labels = slotLabels(text);
   text = text.replace(frontmatterRe, "");
   text = text.replace(commentRe, "");
   text = text.replace(scriptRe, "");
@@ -81,6 +97,10 @@ function clean(text) {
   text = text.replace(selfCloseRe, (m) => salvage(m, vars));
   text = text.replace(openRe, "");
   text = text.replace(closeRe, "");
+  text = text.replace(
+    slotOpenRe,
+    (m, indent, key) => `\n${indent}${labels.get(key) || key.replace(/_/g, " ")}:\n`,
+  );
   text = text.replace(templateRe, "");
   text = text.replace(containerRe, "");
   text = text.replace(/\n{3,}/g, "\n\n");
