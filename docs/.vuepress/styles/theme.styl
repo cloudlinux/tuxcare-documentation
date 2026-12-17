@@ -412,6 +412,43 @@ div[class*="language-"]
   > pre::-webkit-scrollbar-thumb:hover
     background-color #ccc
 
+// Light code surface, opened by the `light-code` container. For blocks that
+// are data to read rather than commands to run: same monospace alignment and
+// copy button, on a surface that does not read as a terminal. Token colours
+// are dropped to inherit — the One Dark palette is tuned for #2d2d2d and the
+// container is meant for plain `text` blocks anyway.
+.light-code
+  --code-bg-color #f4f6f8
+
+  div[class*="language-"]
+    border 1px solid #dfe3e8
+
+  div[class*="language-"] > pre
+    color #24292f                          // 12.9:1 on #f4f6f8 (WCAG 1.4.3)
+
+  div[class*="language-"] .token
+    color inherit
+    font-style normal
+
+  // The copy icon is a white PNG sprite tuned for the dark surface, so on the
+  // light one it has to be inverted to stay visible; the check mark that
+  // replaces it after a copy is an SVG and only needs a darker fill.
+  .global-copy-btn img
+    filter invert(1)
+    opacity 0.45
+
+  .global-copy-btn:hover img
+    opacity 0.85
+
+  .global-copy-btn svg
+    fill #57606a
+
+  .global-copy-btn:hover svg
+    fill #1994f9
+
+  .code-fade-mask
+    background linear-gradient(to right, rgba(244, 246, 248, 0) 0%, #f4f6f8 55%)
+
 .code-fade-mask
   position absolute
   top 0

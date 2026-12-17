@@ -4,9 +4,575 @@ Endless Lifecycle Support (ELS) for Angular from TuxCare provides security fixes
 
 ## Supported Versions
 
-Angular versions from 4 to 20 are supported.
+ELS for Angular covers Angular 4 through 20. Select a version to see the releases TuxCare patches for it and the packages each release covers.
 
-For the packages covered, see the [CVE Tracker](https://tuxcare.com/cve-tracker/technologies/?q=angular&license=els).
+<!-- els:angular-packages:start -->
+
+<TableTabs label="Choose Angular version: ">
+
+<template #Angular_20>
+
+::: light-code
+
+```text
+Angular 20
+
+Releases 20.0.0, 20.0.7, 20.3.12, 20.3.30, 20.3.35
+  @angular/animations
+  @angular/common
+  @angular/compiler
+  @angular/compiler-cli
+  @angular/core
+  @angular/elements
+  @angular/forms
+  @angular/language-service
+  @angular/platform-browser
+  @angular/platform-browser-dynamic
+  @angular/platform-server
+  @angular/router
+  @angular/service-worker
+  @angular/upgrade
+
+Releases 20.0.0, 20.0.7, 20.3.30, 20.3.35
+  @angular/localize
+```
+
+:::
+
+</template>
+
+<template #Angular_19>
+
+::: light-code
+
+```text
+Angular 19
+
+Releases 19.2.14, 19.2.18, 19.2.21, 19.2.23, 19.2.25
+  @angular/animations
+  @angular/common
+  @angular/compiler
+  @angular/compiler-cli
+  @angular/core
+  @angular/elements
+  @angular/forms
+  @angular/language-service
+  @angular/localize
+  @angular/platform-browser
+  @angular/platform-browser-dynamic
+  @angular/platform-server
+  @angular/router
+  @angular/service-worker
+  @angular/upgrade
+
+Releases 19.2.25, 19.2.27
+  @angular-devkit/core
+  @angular/build
+  @angular/cli
+  @angular/create
+  @angular/pwa
+  @angular/ssr
+
+Releases 19.2.18, 19.2.21, 19.2.23
+  @angular/bazel
+
+Releases 19.2.27
+  @angular-devkit/build-angular
+```
+
+:::
+
+</template>
+
+<template #Angular_18>
+
+::: light-code
+
+```text
+Angular 18
+
+Releases 18.1.2, 18.2.12, 18.2.13, 18.2.14
+  @angular/animations
+  @angular/common
+  @angular/compiler
+  @angular/compiler-cli
+  @angular/core
+  @angular/elements
+  @angular/forms
+  @angular/language-service
+  @angular/localize
+  @angular/platform-browser
+  @angular/platform-browser-dynamic
+  @angular/platform-server
+  @angular/router
+  @angular/service-worker
+  @angular/upgrade
+
+Releases 18.2.21
+  @angular/build
+  @angular/cli
+  @angular/create
+  @angular/pwa
+  @angular/ssr
+
+Releases 18.1.2, 18.2.12, 18.2.14
+  @angular/bazel
+```
+
+:::
+
+</template>
+
+<template #Angular_17>
+
+::: light-code
+
+```text
+Angular 17
+
+Releases 17.1.0, 17.3.12
+  @angular/animations
+  @angular/bazel
+  @angular/common
+  @angular/compiler
+  @angular/compiler-cli
+  @angular/core
+  @angular/elements
+  @angular/forms
+  @angular/language-service
+  @angular/localize
+  @angular/platform-browser
+  @angular/platform-browser-dynamic
+  @angular/platform-server
+  @angular/router
+  @angular/service-worker
+  @angular/upgrade
+
+Releases 17.3.17
+  @angular/cli
+  @angular/create
+  @angular/pwa
+  @angular/ssr
+```
+
+:::
+
+</template>
+
+<template #Angular_16>
+
+::: light-code
+
+```text
+Angular 16
+
+Releases 16.0.1, 16.2.7, 16.2.11, 16.2.12
+  @angular/animations
+  @angular/common
+  @angular/compiler
+  @angular/compiler-cli
+  @angular/core
+  @angular/elements
+  @angular/forms
+  @angular/language-service
+  @angular/localize
+  @angular/platform-browser
+  @angular/platform-browser-dynamic
+  @angular/platform-server
+  @angular/router
+  @angular/service-worker
+  @angular/upgrade
+
+Releases 16.2.7, 16.2.11, 16.2.12
+  @angular/bazel
+```
+
+:::
+
+</template>
+
+<template #Angular_15>
+
+::: light-code
+
+```text
+Angular 15
+
+Releases 15.0.3, 15.2.1, 15.2.2, 15.2.6, 15.2.9, 15.2.10
+  @angular/animations
+  @angular/bazel
+  @angular/common
+  @angular/compiler
+  @angular/compiler-cli
+  @angular/core
+  @angular/elements
+  @angular/forms
+  @angular/language-service
+  @angular/localize
+  @angular/platform-browser
+  @angular/platform-browser-dynamic
+  @angular/platform-server
+  @angular/router
+  @angular/service-worker
+  @angular/upgrade
+```
+
+:::
+
+</template>
+
+<template #Angular_14>
+
+::: light-code
+
+```text
+Angular 14
+
+Releases 14.2.8, 14.2.12, 14.3.0
+  @angular/animations
+  @angular/bazel
+  @angular/common
+  @angular/compiler
+  @angular/compiler-cli
+  @angular/core
+  @angular/elements
+  @angular/forms
+  @angular/language-service
+  @angular/localize
+  @angular/platform-browser
+  @angular/platform-browser-dynamic
+  @angular/platform-server
+  @angular/router
+  @angular/service-worker
+  @angular/upgrade
+```
+
+:::
+
+</template>
+
+<template #Angular_13>
+
+::: light-code
+
+```text
+Angular 13
+
+Releases 13.3.0, 13.3.11, 13.3.12, 13.4.0
+  @angular/animations
+  @angular/bazel
+  @angular/common
+  @angular/compiler
+  @angular/compiler-cli
+  @angular/core
+  @angular/elements
+  @angular/forms
+  @angular/language-service
+  @angular/localize
+  @angular/platform-browser
+  @angular/platform-browser-dynamic
+  @angular/platform-server
+  @angular/router
+  @angular/service-worker
+  @angular/upgrade
+```
+
+:::
+
+</template>
+
+<template #Angular_12>
+
+::: light-code
+
+```text
+Angular 12
+
+Releases 12.0.0, 12.2.0, 12.2.16, 12.2.17
+  @angular/animations
+  @angular/bazel
+  @angular/common
+  @angular/compiler
+  @angular/compiler-cli
+  @angular/core
+  @angular/elements
+  @angular/forms
+  @angular/language-service
+  @angular/localize
+  @angular/platform-browser
+  @angular/platform-browser-dynamic
+  @angular/platform-server
+  @angular/router
+  @angular/service-worker
+  @angular/upgrade
+```
+
+:::
+
+</template>
+
+<template #Angular_11>
+
+::: light-code
+
+```text
+Angular 11
+
+Releases 11.2.0, 11.2.11, 11.2.14
+  @angular/animations
+  @angular/bazel
+  @angular/common
+  @angular/compiler
+  @angular/compiler-cli
+  @angular/core
+  @angular/elements
+  @angular/forms
+  @angular/language-service
+  @angular/localize
+  @angular/platform-browser
+  @angular/platform-browser-dynamic
+  @angular/platform-server
+  @angular/router
+  @angular/service-worker
+  @angular/upgrade
+```
+
+:::
+
+</template>
+
+<template #Angular_10>
+
+::: light-code
+
+```text
+Angular 10
+
+Releases 10.1.0, 10.2.5
+  @angular/animations
+  @angular/bazel
+  @angular/common
+  @angular/compiler
+  @angular/compiler-cli
+  @angular/core
+  @angular/elements
+  @angular/forms
+  @angular/language-service
+  @angular/localize
+  @angular/platform-browser
+  @angular/platform-browser-dynamic
+  @angular/platform-server
+  @angular/platform-webworker
+  @angular/platform-webworker-dynamic
+  @angular/router
+  @angular/service-worker
+  @angular/upgrade
+```
+
+:::
+
+</template>
+
+<template #Angular_9>
+
+::: light-code
+
+```text
+Angular 9
+
+Releases 9.0.0, 9.1.13
+  @angular/animations
+  @angular/bazel
+  @angular/common
+  @angular/compiler
+  @angular/compiler-cli
+  @angular/core
+  @angular/elements
+  @angular/forms
+  @angular/language-service
+  @angular/localize
+  @angular/platform-browser
+  @angular/platform-browser-dynamic
+  @angular/platform-server
+  @angular/platform-webworker
+  @angular/platform-webworker-dynamic
+  @angular/router
+  @angular/service-worker
+  @angular/upgrade
+```
+
+:::
+
+</template>
+
+<template #Angular_8>
+
+::: light-code
+
+```text
+Angular 8
+
+Releases 8.0.0, 8.0.3, 8.2.14
+  @angular/animations
+  @angular/bazel
+  @angular/common
+  @angular/compiler
+  @angular/compiler-cli
+  @angular/core
+  @angular/elements
+  @angular/forms
+  @angular/language-service
+  @angular/platform-browser
+  @angular/platform-browser-dynamic
+  @angular/platform-server
+  @angular/platform-webworker
+  @angular/platform-webworker-dynamic
+  @angular/router
+  @angular/service-worker
+  @angular/upgrade
+```
+
+:::
+
+</template>
+
+<template #Angular_7>
+
+::: light-code
+
+```text
+Angular 7
+
+Releases 7.2.0, 7.2.1, 7.2.11, 7.2.16
+  @angular/animations
+  @angular/bazel
+  @angular/common
+  @angular/compiler
+  @angular/compiler-cli
+  @angular/core
+  @angular/elements
+  @angular/forms
+  @angular/http
+  @angular/language-service
+  @angular/platform-browser
+  @angular/platform-browser-dynamic
+  @angular/platform-server
+  @angular/platform-webworker
+  @angular/platform-webworker-dynamic
+  @angular/router
+  @angular/service-worker
+  @angular/upgrade
+```
+
+:::
+
+</template>
+
+<template #Angular_6>
+
+::: light-code
+
+```text
+Angular 6
+
+Releases 6.0.1, 6.0.5, 6.1.10
+  @angular/animations
+  @angular/bazel
+  @angular/common
+  @angular/compiler
+  @angular/compiler-cli
+  @angular/core
+  @angular/elements
+  @angular/forms
+  @angular/http
+  @angular/language-service
+  @angular/platform-browser
+  @angular/platform-browser-dynamic
+  @angular/platform-server
+  @angular/platform-webworker
+  @angular/platform-webworker-dynamic
+  @angular/router
+  @angular/service-worker
+  @angular/upgrade
+
+Releases 6.2.1
+  @angular/cdk
+  @angular/material
+```
+
+:::
+
+</template>
+
+<template #Angular_5>
+
+::: light-code
+
+```text
+Angular 5
+
+Releases 5.1.0, 5.1.2, 5.2.7, 5.2.11
+  @angular/animations
+  @angular/bazel
+  @angular/common
+  @angular/compiler
+  @angular/compiler-cli
+  @angular/core
+  @angular/forms
+  @angular/http
+  @angular/language-service
+  @angular/platform-browser
+  @angular/platform-browser-dynamic
+  @angular/platform-server
+  @angular/platform-webworker
+  @angular/platform-webworker-dynamic
+  @angular/router
+  @angular/service-worker
+  @angular/upgrade
+```
+
+:::
+
+</template>
+
+<template #Angular_4>
+
+::: light-code
+
+```text
+Angular 4
+
+Releases 4.1.3, 4.3.5, 4.4.7
+  @angular/animations
+  @angular/common
+  @angular/compiler
+  @angular/compiler-cli
+  @angular/core
+  @angular/forms
+  @angular/http
+  @angular/language-service
+  @angular/platform-browser
+  @angular/platform-browser-dynamic
+  @angular/platform-server
+  @angular/platform-webworker
+  @angular/platform-webworker-dynamic
+  @angular/router
+  @angular/upgrade
+
+Releases 4.3.5
+  @angular/benchpress
+
+Releases 4.4.7
+  @angular/tsc-wrapped
+```
+
+:::
+
+</template>
+
+</TableTabs>
+
+<!-- els:angular-packages:end -->
 
 ## Installation
 

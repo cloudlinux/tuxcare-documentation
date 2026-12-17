@@ -29,6 +29,14 @@ export default [
         before: info => `<div class="danger custom-block"><p class="custom-block-title">${info}</p>`,
         after: () => '</div>',
     } as ContainerPluginOptions),
+    // Reference data, not a command to run: the dark surface tells readers to
+    // copy and paste, and a page of version tables in it reads as a terminal.
+    // Same block, light surface — alignment and the copy button come along.
+    containerPlugin({
+        type: 'light-code',
+        before: () => '<div class="light-code">',
+        after: () => '</div>',
+    } as ContainerPluginOptions),
     registerComponentsPlugin({
         componentsDir: path.resolve(__dirname, './components'),
     })
