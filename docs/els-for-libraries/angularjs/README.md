@@ -88,8 +88,6 @@ Releases 1.5.11
   angular-messages
   angular-resource
   angular-route
-
-Releases 1.5.5, 1.5.11
   angular-sanitize
 
 Releases 1.5.10, 1.5.11
@@ -107,7 +105,7 @@ Releases 1.5.10, 1.5.11
 ```text
 AngularJS 1.4
 
-Releases 1.4.4, 1.4.7
+Releases 1.4.4
   angular
 ```
 
@@ -179,6 +177,19 @@ Follow the [TuxCare registry guide](https://sc.tuxcare.cloud/guide/registry) ins
       },
       "overrides": {
           "angular@1.4.4": "npm:@els-js/angular@>=1.4.4-tuxcare.1"
+      }
+      ```
+
+      </template>
+
+      <template #AngularJS_1.5.10>
+
+      ```text
+      "dependencies": {
+          "angular": "npm:@els-js/angular@>=1.5.10-tuxcare.1"
+      },
+      "overrides": {
+          "angular@1.5.10": "npm:@els-js/angular@>=1.5.10-tuxcare.1"
       }
       ```
 
