@@ -12,6 +12,8 @@ ELS for Angular covers Angular 4 through 20. Select a version to see the release
 
 <template #Angular_20>
 
+::: light-code
+
 ```text
 Angular 20
 
@@ -35,9 +37,13 @@ Releases 20.0.0, 20.0.7, 20.3.30, 20.3.35
   @angular/localize
 ```
 
+:::
+
 </template>
 
 <template #Angular_19>
+
+::: light-code
 
 ```text
 Angular 19
@@ -74,9 +80,13 @@ Releases 19.2.27
   @angular-devkit/build-angular
 ```
 
+:::
+
 </template>
 
 <template #Angular_18>
+
+::: light-code
 
 ```text
 Angular 18
@@ -109,9 +119,13 @@ Releases 18.1.2, 18.2.12, 18.2.14
   @angular/bazel
 ```
 
+:::
+
 </template>
 
 <template #Angular_17>
+
+::: light-code
 
 ```text
 Angular 17
@@ -141,9 +155,13 @@ Releases 17.3.17
   @angular/ssr
 ```
 
+:::
+
 </template>
 
 <template #Angular_16>
+
+::: light-code
 
 ```text
 Angular 16
@@ -169,9 +187,13 @@ Releases 16.2.7, 16.2.11, 16.2.12
   @angular/bazel
 ```
 
+:::
+
 </template>
 
 <template #Angular_15>
+
+::: light-code
 
 ```text
 Angular 15
@@ -195,9 +217,13 @@ Releases 15.0.3, 15.2.1, 15.2.2, 15.2.6, 15.2.9, 15.2.10
   @angular/upgrade
 ```
 
+:::
+
 </template>
 
 <template #Angular_14>
+
+::: light-code
 
 ```text
 Angular 14
@@ -221,9 +247,13 @@ Releases 14.2.8, 14.2.12, 14.3.0
   @angular/upgrade
 ```
 
+:::
+
 </template>
 
 <template #Angular_13>
+
+::: light-code
 
 ```text
 Angular 13
@@ -247,9 +277,13 @@ Releases 13.3.0, 13.3.11, 13.3.12, 13.4.0
   @angular/upgrade
 ```
 
+:::
+
 </template>
 
 <template #Angular_12>
+
+::: light-code
 
 ```text
 Angular 12
@@ -273,9 +307,13 @@ Releases 12.0.0, 12.2.0, 12.2.16, 12.2.17
   @angular/upgrade
 ```
 
+:::
+
 </template>
 
 <template #Angular_11>
+
+::: light-code
 
 ```text
 Angular 11
@@ -299,9 +337,13 @@ Releases 11.2.0, 11.2.11, 11.2.14
   @angular/upgrade
 ```
 
+:::
+
 </template>
 
 <template #Angular_10>
+
+::: light-code
 
 ```text
 Angular 10
@@ -327,9 +369,13 @@ Releases 10.1.0, 10.2.5
   @angular/upgrade
 ```
 
+:::
+
 </template>
 
 <template #Angular_9>
+
+::: light-code
 
 ```text
 Angular 9
@@ -355,9 +401,13 @@ Releases 9.0.0, 9.1.13
   @angular/upgrade
 ```
 
+:::
+
 </template>
 
 <template #Angular_8>
+
+::: light-code
 
 ```text
 Angular 8
@@ -382,9 +432,13 @@ Releases 8.0.0, 8.0.3, 8.2.14
   @angular/upgrade
 ```
 
+:::
+
 </template>
 
 <template #Angular_7>
+
+::: light-code
 
 ```text
 Angular 7
@@ -410,9 +464,13 @@ Releases 7.2.0, 7.2.1, 7.2.11, 7.2.16
   @angular/upgrade
 ```
 
+:::
+
 </template>
 
 <template #Angular_6>
+
+::: light-code
 
 ```text
 Angular 6
@@ -442,9 +500,13 @@ Releases 6.2.1
   @angular/material
 ```
 
+:::
+
 </template>
 
 <template #Angular_5>
+
+::: light-code
 
 ```text
 Angular 5
@@ -469,9 +531,13 @@ Releases 5.1.0, 5.1.2, 5.2.7, 5.2.11
   @angular/upgrade
 ```
 
+:::
+
 </template>
 
 <template #Angular_4>
+
+::: light-code
 
 ```text
 Angular 4
@@ -499,6 +565,8 @@ Releases 4.3.5
 Releases 4.4.7
   @angular/tsc-wrapped
 ```
+
+:::
 
 </template>
 
