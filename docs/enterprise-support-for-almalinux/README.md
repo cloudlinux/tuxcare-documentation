@@ -65,6 +65,7 @@ Leveraging Open Vulnerability and Assessment Language (OVAL) patch definitions w
 
 * ESU 9.2 OVAL: [https://security.tuxcare.com/oval/els_os/almalinux9.2esu/oval.xml](https://security.tuxcare.com/oval/els_os/almalinux9.2esu/oval.xml)
 * ESU 9.6 OVAL: [https://security.tuxcare.com/oval/els_os/tuxcare9.6esu/oval.xml](https://security.tuxcare.com/oval/els_os/tuxcare9.6esu/oval.xml)
+* ESU 9.8 OVAL: [https://security.tuxcare.com/oval/els_os/tuxcare9.8esu/oval.xml](https://security.tuxcare.com/oval/els_os/tuxcare9.8esu/oval.xml)
 
 ### CSAF data
 
@@ -74,17 +75,21 @@ Vulnerability scanner vendors may prefer the Common Security Advisory Framework 
 * ESU 9.2 CSAF VEX documents: [https://security.tuxcare.com/csaf/v2/els_os/almalinux9.2esu/vex/](https://security.tuxcare.com/csaf/v2/els_os/almalinux9.2esu/vex/)
 * ESU 9.6 CSAF advisories: [https://security.tuxcare.com/csaf/v2/els_os/tuxcare9.6esu/advisories/](https://security.tuxcare.com/csaf/v2/els_os/tuxcare9.6esu/advisories/)
 * ESU 9.6 CSAF VEX documents: [https://security.tuxcare.com/csaf/v2/els_os/tuxcare9.6esu/vex/](https://security.tuxcare.com/csaf/v2/els_os/tuxcare9.6esu/vex/)
+* ESU 9.8 CSAF advisories: [https://security.tuxcare.com/csaf/v2/els_os/tuxcare9.8esu/advisories/](https://security.tuxcare.com/csaf/v2/els_os/tuxcare9.8esu/advisories/)
+* ESU 9.8 CSAF VEX documents: [https://security.tuxcare.com/csaf/v2/els_os/tuxcare9.8esu/vex/](https://security.tuxcare.com/csaf/v2/els_os/tuxcare9.8esu/vex/)
 * Provider metadata: [https://csaf.data.security.tuxcare.com/](https://csaf.data.security.tuxcare.com/)
 
 ### Secure Bill Of Materials
 
 * ESU 9.2 SBOM: [https://security.tuxcare.com/spdx/els_os/almalinux9.2esu/tuxcare92-esu-x86_64-esu.zip](https://security.tuxcare.com/spdx/els_os/almalinux9.2esu/tuxcare92-esu-x86_64-esu.zip)
 * ESU 9.6 SBOM: [https://security.tuxcare.com/spdx/els_os/almalinux9.6esu/tuxcare96-esu-x86_64-esu.zip](https://security.tuxcare.com/spdx/els_os/almalinux9.6esu/tuxcare96-esu-x86_64-esu.zip)
+* ESU 9.8 SBOM: [https://security.tuxcare.com/spdx/els_os/tuxcare9.8esu/tuxcare98-esu-x86_64-esu.zip](https://security.tuxcare.com/spdx/els_os/tuxcare9.8esu/tuxcare98-esu-x86_64-esu.zip)
 
 ### RSS releases feeds
 
 * [ESU 9.2 RSS](https://tuxcare.com/cve-tracker/api/cves/export/rss?product=AlmaLinux+9.2+ESU)
 * [ESU 9.6 RSS](https://tuxcare.com/cve-tracker/api/cves/export/rss?product=TuxCare+9.6+ESU)
+* [ESU 9.8 RSS](https://tuxcare.com/cve-tracker/api/cves/export/rss?product=TuxCare+9.8+ESU)
 
 ### Technical support
 
@@ -111,7 +116,7 @@ The TuxCare ESU/FIPS packages and repositories are cryptographically signed with
 
 **Requirements**
 
-* AlmaLinux 9.2 or AlmaLinux/Rocky Linux 9.6 operating system ([download AlmaLinux ESU images](https://tuxcare.com/almalinux-enterprise-support/get-almalinux/))
+* AlmaLinux 9.2, AlmaLinux/Rocky Linux 9.6 or AlmaLinux 9.8 operating system ([download AlmaLinux ESU images](https://tuxcare.com/almalinux-enterprise-support/get-almalinux/))
 * x86_64 or aarch64 architecture
 * Extended Security Updates license key (should be obtained from [portal.tuxcare.com](https://portal.tuxcare.com))
 * Internet access
@@ -128,6 +133,12 @@ For 9.6:
 
 ```text
 # dnf -y install https://repo.tuxcare.com/tuxcare/tuxcare-release-latest-9.6.noarch.rpm
+```
+
+For 9.8:
+
+```text
+# dnf -y install https://repo.tuxcare.com/tuxcare/tuxcare-release-latest-9.8.noarch.rpm
 ```
 
 The second step is to activate your license on the system. You should run the `tuxctl` tool as root with your ESU license key provided as a command line argument like so:
