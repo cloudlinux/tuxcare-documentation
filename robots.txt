@@ -1,0 +1,10 @@
+# TuxCare Documentation — https://docs.tuxcare.com
+# AI/LLM index: https://docs.tuxcare.com/llms.txt
+
+# Rules for all bots
+User-agent: *
+Allow: /
+Content-Signal: ai-train=yes, search=yes, ai-input=yes
+
+# Sitemap
+Sitemap: https://docs.tuxcare.com/sitemap.xml
