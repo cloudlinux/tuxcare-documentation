@@ -4,7 +4,118 @@ Endless Lifecycle Support (ELS) for AngularJS from TuxCare provides security fix
 
 ## Supported Versions
 
-* AngularJS 1.4.4, 1.4.7, 1.5.10, 1.5.11, 1.6.10, 1.7.9, 1.8.2, 1.8.3
+ELS for AngularJS covers the 1.4 through 1.8 release lines. Select a line to see the releases TuxCare patches for it and the packages each release covers.
+
+<!-- els:angularjs-packages:start -->
+
+<TableTabs label="Choose AngularJS version: ">
+
+<template #AngularJS_1.8>
+
+::: light-code
+
+```text
+AngularJS 1.8
+
+Releases 1.8.3
+  angular-aria
+  angular-cookies
+  angular-i18n
+  angular-loader
+  angular-message-format
+  angular-messages
+  angular-parse-ext
+  angular-resource
+
+Releases 1.8.2, 1.8.3
+  angular
+  angular-animate
+  angular-mocks
+  angular-route
+  angular-sanitize
+  angular-touch
+```
+
+:::
+
+</template>
+
+<template #AngularJS_1.7>
+
+::: light-code
+
+```text
+AngularJS 1.7
+
+Releases 1.7.9
+  angular
+  angular-resource
+```
+
+:::
+
+</template>
+
+<template #AngularJS_1.6>
+
+::: light-code
+
+```text
+AngularJS 1.6
+
+Releases 1.6.10
+  angular
+  angular-resource
+  angular-sanitize
+```
+
+:::
+
+</template>
+
+<template #AngularJS_1.5>
+
+::: light-code
+
+```text
+AngularJS 1.5
+
+Releases 1.5.11
+  angular-animate
+  angular-cookies
+  angular-i18n
+  angular-message-format
+  angular-messages
+  angular-resource
+  angular-route
+  angular-sanitize
+
+Releases 1.5.10, 1.5.11
+  angular
+```
+
+:::
+
+</template>
+
+<template #AngularJS_1.4>
+
+::: light-code
+
+```text
+AngularJS 1.4
+
+Releases 1.4.4
+  angular
+```
+
+:::
+
+</template>
+
+</TableTabs>
+
+<!-- els:angularjs-packages:end -->
 
 ## Installation
 
@@ -18,7 +129,7 @@ Follow the [TuxCare registry guide](https://sc.tuxcare.cloud/guide/registry) ins
 
 * **npm** package manager installed
 * TuxCare registry token — contact [sales@tuxcare.com](mailto:sales@tuxcare.com)
-* To browse available artifacts, visit TuxCare [Nexus](https://nexus.repo.tuxcare.com/#browse/browse:els_angularjs) and click Sign in in the top right corner. You may need to refresh the page after logging in.
+* To browse available artifacts, visit TuxCare [Nexus](https://nexus.repo.tuxcare.com/#browse/browse:els_js) and click Sign in in the top right corner. You may need to refresh the page after logging in.
 
 </ELSPrerequisites>
 
@@ -44,8 +155,8 @@ Follow the [TuxCare registry guide](https://sc.tuxcare.cloud/guide/registry) ins
 
    ```text
    registry=https://registry.npmjs.org/
-   @els-angularjs:registry=https://nexus.repo.tuxcare.com/repository/els_angularjs/
-   //nexus.repo.tuxcare.com/repository/els_angularjs/:_auth=${TOKEN}
+   @els-js:registry=https://nexus.repo.tuxcare.com/repository/els_js/
+   //nexus.repo.tuxcare.com/repository/els_js/:_auth=${TOKEN}
    ```
 
    :::warning
@@ -62,10 +173,23 @@ Follow the [TuxCare registry guide](https://sc.tuxcare.cloud/guide/registry) ins
 
       ```text
       "dependencies": {
-          "angular": "npm:@els-angularjs/angular@>=1.4.4-tuxcare.1"
+          "angular": "npm:@els-js/angular@>=1.4.4-tuxcare.1"
       },
       "overrides": {
-          "angular@1.4.4": "npm:@els-angularjs/angular@>=1.4.4-tuxcare.1"
+          "angular@1.4.4": "npm:@els-js/angular@>=1.4.4-tuxcare.1"
+      }
+      ```
+
+      </template>
+
+      <template #AngularJS_1.5.10>
+
+      ```text
+      "dependencies": {
+          "angular": "npm:@els-js/angular@>=1.5.10-tuxcare.1"
+      },
+      "overrides": {
+          "angular@1.5.10": "npm:@els-js/angular@>=1.5.10-tuxcare.1"
       }
       ```
 
@@ -75,10 +199,10 @@ Follow the [TuxCare registry guide](https://sc.tuxcare.cloud/guide/registry) ins
 
       ```text
       "dependencies": {
-          "angular": "npm:@els-angularjs/angular@>=1.5.11-tuxcare.1"
+          "angular": "npm:@els-js/angular@>=1.5.11-tuxcare.1"
       },
       "overrides": {
-          "angular@1.5.11": "npm:@els-angularjs/angular@>=1.5.11-tuxcare.1"
+          "angular@1.5.11": "npm:@els-js/angular@>=1.5.11-tuxcare.1"
       }
       ```
 
@@ -88,10 +212,10 @@ Follow the [TuxCare registry guide](https://sc.tuxcare.cloud/guide/registry) ins
 
       ```text
       "dependencies": {
-          "angular": "npm:@els-angularjs/angular@>=1.6.10-tuxcare.1"
+          "angular": "npm:@els-js/angular@>=1.6.10-tuxcare.1"
       },
       "overrides": {
-          "angular@1.6.10": "npm:@els-angularjs/angular@>=1.6.10-tuxcare.1"
+          "angular@1.6.10": "npm:@els-js/angular@>=1.6.10-tuxcare.1"
       }
       ```
 
@@ -101,10 +225,10 @@ Follow the [TuxCare registry guide](https://sc.tuxcare.cloud/guide/registry) ins
 
       ```text
       "dependencies": {
-          "angular": "npm:@els-angularjs/angular@>=1.7.9-tuxcare.1"
+          "angular": "npm:@els-js/angular@>=1.7.9-tuxcare.1"
       },
       "overrides": {
-          "angular@1.7.9": "npm:@els-angularjs/angular@>=1.7.9-tuxcare.1"
+          "angular@1.7.9": "npm:@els-js/angular@>=1.7.9-tuxcare.1"
       }
       ```
 
@@ -114,10 +238,10 @@ Follow the [TuxCare registry guide](https://sc.tuxcare.cloud/guide/registry) ins
 
       ```text
       "dependencies": {
-          "angular": "npm:@els-angularjs/angular@>=1.8.2-tuxcare.1"
+          "angular": "npm:@els-js/angular@>=1.8.2-tuxcare.1"
       },
       "overrides": {
-          "angular@1.8.2": "npm:@els-angularjs/angular@>=1.8.2-tuxcare.1"
+          "angular@1.8.2": "npm:@els-js/angular@>=1.8.2-tuxcare.1"
       }
       ```
 
@@ -127,10 +251,10 @@ Follow the [TuxCare registry guide](https://sc.tuxcare.cloud/guide/registry) ins
 
       ```text
       "dependencies": {
-          "angular": "npm:@els-angularjs/angular@>=1.8.3-tuxcare.1"
+          "angular": "npm:@els-js/angular@>=1.8.3-tuxcare.1"
       },
       "overrides": {
-          "angular@1.8.3": "npm:@els-angularjs/angular@>=1.8.3-tuxcare.1"
+          "angular@1.8.3": "npm:@els-js/angular@>=1.8.3-tuxcare.1"
       }
       ```
 

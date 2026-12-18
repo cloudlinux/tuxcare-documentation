@@ -22,7 +22,7 @@ Follow the [TuxCare registry guide](https://sc.tuxcare.cloud/guide/registry) ins
 
 * **npm** package manager installed
 * TuxCare registry token — contact [sales@tuxcare.com](mailto:sales@tuxcare.com)
-* To browse available artifacts, visit TuxCare [Nexus](https://nexus.repo.tuxcare.com/#browse/browse:els_vue) and click Sign in in the top right corner. You may need to refresh the page after logging in.
+* To browse available artifacts, visit TuxCare [Nexus](https://nexus.repo.tuxcare.com/#browse/browse:els_js) and click Sign in in the top right corner. You may need to refresh the page after logging in.
 
 </ELSPrerequisites>
 
@@ -48,8 +48,8 @@ Follow the [TuxCare registry guide](https://sc.tuxcare.cloud/guide/registry) ins
 
    ```text
    registry=https://registry.npmjs.org/
-   @els-vue:registry=https://nexus.repo.tuxcare.com/repository/els_vue/
-   //nexus.repo.tuxcare.com/repository/els_vue/:_auth=${TOKEN}
+   @els-js:registry=https://nexus.repo.tuxcare.com/repository/els_js/
+   //nexus.repo.tuxcare.com/repository/els_js/:_auth=${TOKEN}
    ```
 
    :::warning
@@ -70,14 +70,14 @@ Follow the [TuxCare registry guide](https://sc.tuxcare.cloud/guide/registry) ins
 
       ```text
       "dependencies": {
-        "vue": "npm:@els-vue/vue@>=2.7.16-tuxcare.1",
-        "@vue/server-renderer": "npm:@els-vue/vue-server-renderer@>=2.7.16-tuxcare.1",
-        "vue-template-compiler": "npm:@els-vue/vue-template-compiler@>=2.7.16-tuxcare.1"
+        "vue": "npm:@els-js/vue@>=2.7.16-tuxcare.1",
+        "@vue/server-renderer": "npm:@els-js/vue-server-renderer@>=2.7.16-tuxcare.1",
+        "vue-template-compiler": "npm:@els-js/vue-template-compiler@>=2.7.16-tuxcare.1"
       },
       "overrides": {
-        "vue@2.7.16": "npm:@els-vue/vue@>=2.7.16-tuxcare.1",
-        "@vue/server-renderer@2.7.16": "npm:@els-vue/vue-server-renderer@>=2.7.16-tuxcare.1",
-        "vue-template-compiler@2.7.16": "npm:@els-vue/vue-template-compiler@>=2.7.16-tuxcare.1"
+        "vue@2.7.16": "npm:@els-js/vue@>=2.7.16-tuxcare.1",
+        "@vue/server-renderer@2.7.16": "npm:@els-js/vue-server-renderer@>=2.7.16-tuxcare.1",
+        "vue-template-compiler@2.7.16": "npm:@els-js/vue-template-compiler@>=2.7.16-tuxcare.1"
       }
       ```
 
@@ -87,14 +87,14 @@ Follow the [TuxCare registry guide](https://sc.tuxcare.cloud/guide/registry) ins
 
       ```text
       "dependencies": {
-        "vue": "npm:@els-vue/vue@>=2.6.14-tuxcare.1",
-        "@vue/server-renderer": "npm:@els-vue/vue-server-renderer@>=2.6.14-tuxcare.1",
-        "vue-template-compiler": "npm:@els-vue/vue-template-compiler@>=2.6.14-tuxcare.1"
+        "vue": "npm:@els-js/vue@>=2.6.14-tuxcare.1",
+        "@vue/server-renderer": "npm:@els-js/vue-server-renderer@>=2.6.14-tuxcare.1",
+        "vue-template-compiler": "npm:@els-js/vue-template-compiler@>=2.6.14-tuxcare.1"
       },
       "overrides": {
-        "vue@2.6.14": "npm:@els-vue/vue@>=2.6.14-tuxcare.1",
-        "@vue/server-renderer@2.6.14": "npm:@els-vue/vue-server-renderer@>=2.6.14-tuxcare.1",
-        "vue-template-compiler@2.6.14": "npm:@els-vue/vue-template-compiler@>=2.6.14-tuxcare.1"
+        "vue@2.6.14": "npm:@els-js/vue@>=2.6.14-tuxcare.1",
+        "@vue/server-renderer@2.6.14": "npm:@els-js/vue-server-renderer@>=2.6.14-tuxcare.1",
+        "vue-template-compiler@2.6.14": "npm:@els-js/vue-template-compiler@>=2.6.14-tuxcare.1"
       }
       ```
 
@@ -104,14 +104,14 @@ Follow the [TuxCare registry guide](https://sc.tuxcare.cloud/guide/registry) ins
 
       ```text
       "dependencies": {
-        "vue": "npm:@els-vue/vue@>=2.6.11-tuxcare.1",
-        "@vue/server-renderer": "npm:@els-vue/vue-server-renderer@>=2.6.11-tuxcare.1",
-        "vue-template-compiler": "npm:@els-vue/vue-template-compiler@>=2.6.11-tuxcare.1"
+        "vue": "npm:@els-js/vue@>=2.6.11-tuxcare.1",
+        "@vue/server-renderer": "npm:@els-js/vue-server-renderer@>=2.6.11-tuxcare.1",
+        "vue-template-compiler": "npm:@els-js/vue-template-compiler@>=2.6.11-tuxcare.1"
       },
       "overrides": {
-        "vue@2.6.11": "npm:@els-vue/vue@>=2.6.11-tuxcare.1",
-        "@vue/server-renderer@2.6.11": "npm:@els-vue/vue-server-renderer@>=2.6.11-tuxcare.1",
-        "vue-template-compiler@2.6.11": "npm:@els-vue/vue-template-compiler@>=2.6.11-tuxcare.1"
+        "vue@2.6.11": "npm:@els-js/vue@>=2.6.11-tuxcare.1",
+        "@vue/server-renderer@2.6.11": "npm:@els-js/vue-server-renderer@>=2.6.11-tuxcare.1",
+        "vue-template-compiler@2.6.11": "npm:@els-js/vue-template-compiler@>=2.6.11-tuxcare.1"
       }
       ```
 
