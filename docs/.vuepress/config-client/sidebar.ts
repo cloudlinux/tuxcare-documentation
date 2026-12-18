@@ -675,10 +675,8 @@ export default {
             collapsable: false,
             children: [
                 "/securechain/",
-                {
-                    path: '/securechain/cli/',
-                    icon: '/images/TuxCare_color_icon.webp',
-                },
+                "/securechain/cli/",
+                "/securechain/switch-from-another-provider/",
             ]
         },
     ],

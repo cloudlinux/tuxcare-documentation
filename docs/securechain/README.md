@@ -82,6 +82,7 @@ It delivers 24/7/365 access to TuxCare's support team through the [TuxCare Suppo
 
 <WhatsNext hide-title>
 
+* ![](/images/box.webp) [Switch from Another Provider](/securechain/switch-from-another-provider/) — Move a JavaScript project to SecureChain from another security patch provider
 * ![](/images/eye.webp) [CVE Tracker](https://tuxcare.com/cve-tracker/) — Track vulnerability fixes and updates
 
 </WhatsNext>
