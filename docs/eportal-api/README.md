@@ -4,28 +4,251 @@ sidebarDepth: 1
 
 # ePortal API
 
-You may need to create a separate ePortal account for API usage with:
+The ePortal API lets scripts and configuration management tools manage servers, keys, feeds,
+patchsets and tags. Every endpoint is under `/admin/api/` and answers in JSON.
+
+The API is idempotent, so you don't need an extra request to check the current state. For
+example, deleting an entity that doesn't exist is not an error. Creating or modifying an entity
+is one request that brings it to the state you ask for.
+
+The first four sections hold for every endpoint:
+
+* [Signing in](#signing-in)
+* [Errors](#errors)
+* [Limits](#limits)
+* [Business units](#business-units)
+
+## Signing in
+
+**A script signs in with an API key or with a user's name and password, and then acts as that
+user, with that user's permissions.**
+
+* **API key.** Send the key in the `X-Api-Key` header:
+
+  ```
+  curl -H 'X-Api-Key: <api-key>' https://eportal.example.com/admin/api/keys/
+  ```
+
+  The User Log names a key's requests `<owner>/<key name>`, for example
+  `api-user/ansible`. To create a key, go to
+  **Configure › Access › API Keys** (see [API keys Management](/eportal/#api-keys-management)).
+* **Name and password** (HTTP Basic). Each request signs in again and opens a session:
+
+  ```
+  curl -u api-user:<password> https://eportal.example.com/admin/api/keys/
+  ```
+
+  HTTP Basic checks the password stored in ePortal, never the LDAP, SSO or WebSEAL one. A user
+  who signs in through those has no ePortal password, so give that user's scripts an API key. To
+  set an ePortal password for a global user instead, run:
+
+  ```
+  kc.eportal user -c <name> -p -
+  ```
+
+A request with no valid credentials gets `401`:
 
 ```
-kc.eportal user -a api-user -p <password>
+curl https://eportal.example.com/admin/api/keys/
+{"error":"unauthorized"}
 ```
 
-It can be useful for SSO/LDAP setups to be able to pass HTTP API credentials via
-basic auth.
+To give a script an account of its own, create a user for it. The command reads the password
+from stdin, so it stays out of the shell history. A new user is an admin unless you add
+`-r readonly`:
 
-Starting with version 2.14-1, an API key can be used for authentication
-as an alternative to basic authentication.
-First, you need to generate an API token using ePortal admin UI.
-Then you can put it in the *X-Api-Key* http header. In this case
-the Authorization header is no longer needed.
-If for some reason the "X-Api-Key" header doesn't work for you,
-you can define your own header name in the API_AUTH_HEADER setting in eportal.conf.
+```
+kc.eportal user -a api-user -p -
+```
 
-In general ePortal API is configuration management friendly and idempotent. You
-don't need to make additional request to check existing state. For example
-entity deletion doesn't raise an error in case there is no such entity.
-Or entity creation/modification is a single request that just works and
-simply brings desired final state.
+To use another header for API keys, set `API_AUTH_HEADER` on the
+**Configure › System › Configuration** page. An empty value turns API-key sign-in off.
+
+With business units, a unit's URL signs in only that unit's users and their API keys. A global
+user's credentials get `401` there. See [Business units](#business-units).
+
+### HTTP Basic sign-in turned off
+
+**An administrator can turn HTTP Basic sign-in off for the whole ePortal, and then a script
+needs an API key.** The API answers a name and password with `401` `{"error":"unauthorized"}`
+and sets no session cookie. For the setting and what else it affects, see
+[Turn off HTTP Basic sign-in](/eportal/#turn-off-http-basic-sign-in).
+
+`POST /admin/api/register` takes a registration key and no sign-in, so it works either way.
+
+Two paths under `/admin/api/` belong to the admin UI and take no API key. ePortal redirects a
+request that carries only an API key to the login page with a `302`:
+
+* `/admin/api/kcare/unregister_by_key.plain`, which needs a user who may manage servers.
+* `/admin/api/feed-names`, while `AUTH_RESTRICTED_INDEX` is on.
+
+With HTTP Basic sign-in off, a script can't call either of them.
+
+## Errors
+
+**An endpoint answers each error it expects in JSON, with an `error` code for a script to
+branch on.** Some answers add `details` for a person. The codes below hold for every
+endpoint. Each endpoint's own codes are in its section.
+
+| Status | `error` | When |
+|---|---|---|
+| `400` | `Invalid parameters` | A parameter is missing, of the wrong type or out of range. `details` has one item per parameter, and its `loc` names the parameter. |
+| `400` | `unknown-params` | `GET /admin/api/servers` got a parameter it doesn't know. `details` lists the names, sorted. |
+| `400` | `non-existent-unit` | `unit_id` names no unit. See [Business units](#business-units). |
+| `401` | `unauthorized` | The request carries no valid credentials. |
+| `403` | `forbidden` | The user lacks the permission the endpoint needs. |
+| `503` | `database-unavailable` | ePortal runs on PostgreSQL, and the database can't take the request now. |
+
+Some answers are not JSON:
+
+* **An unexpected server error** answers `500` with an HTML page.
+* **A path or a method that no endpoint here serves** gets an HTML page or a redirect. For
+  example, a `GET` to an unknown path under `/admin/api/` redirects to the admin UI.
+
+An invalid value names the parameter, what was sent and what is allowed:
+
+```
+curl -u api-user:<password> 'https://eportal.example.com/admin/api/servers?limit=abc'
+{"details":[{"input":"abc","loc":["limit"],"msg":"Input should be a valid integer, unable to parse string as an integer","type":"int_parsing","url":"https://errors.pydantic.dev/2.14/v/int_parsing"}],"error":"Invalid parameters"}
+```
+
+**`GET /admin/api/servers` refuses a parameter it doesn't know.** A misspelled filter would
+otherwise filter nothing and return the whole fleet. Before 4.0, the endpoint ignored such a
+parameter. If a request has an invalid value too, the answer reports the invalid value.
+
+```
+curl -u api-user:<password> 'https://eportal.example.com/admin/api/servers?hostnme=web01'
+{"error": "unknown-params", "details": ["hostnme"]}
+```
+
+**On PostgreSQL, a request that the database can't take gets `503` and saves nothing.** The
+`details` say why:
+
+* The database is unreachable:
+
+  ```
+  {"error": "database-unavailable", "details": "ePortal cannot reach its database, so nothing was saved. Try again later."}
+  ```
+
+* The cluster is held read-only for an upgrade (`kc.eportal cluster read-only on`). Reads still
+  answer, and every write gets:
+
+  ```
+  {"error": "database-unavailable", "details": "The database is read-only while the cluster is upgraded, so nothing was saved. Try again once the upgrade finishes."}
+  ```
+
+  A request signed in with a name and password writes a sign-in record, so it gets `503` even
+  for a read. A request signed in with an API key reads as before.
+
+## Limits
+
+**A number outside its range gets `400` `Invalid parameters`, naming the parameter and the
+bound.** ePortal checks the range before the database sees the value.
+
+| Parameter | Endpoints | Range |
+|---|---|---|
+| `unit_id`, `tag_id_include`, `tag_id_exclude` | every endpoint that takes them, except `unit_id` on `POST /admin/api/tags` | −2147483648 to 2147483647 |
+| `registered_age`, `checkin_age`, `updated_age` | `GET /admin/api/servers` | −365000 to 365000 days, or −8760000 to 8760000 hours with `h` |
+| `checkin_age` | `DELETE /admin/api/servers` | 1 to 365000 days |
+| `limit`, `offset` | `GET /admin/api/servers`, `GET /admin/api/tags` | 0 to 9223372036854775807 |
+
+`GET /admin/api/servers` checks the three ages in seconds, so its error shows the bound and the
+value sent in seconds. For example, 365000 days is 31536000000 seconds:
+
+```
+curl -u api-user:<password> 'https://eportal.example.com/admin/api/servers?checkin_age=400000'
+{"details":[{"ctx":{"le":31536000000},"input":34560000000,"loc":["checkin_age"],"msg":"Input should be less than or equal to 31536000000","type":"less_than_equal","url":"https://errors.pydantic.dev/2.14/v/less_than_equal"}],"error":"Invalid parameters"}
+```
+
+**A negative `limit` or `offset` gets `400`.** Before 4.0, a negative value meant no limit or no
+offset. To list every server, send a `limit` at least the size of your fleet. A `limit` of `0`
+returns no servers on `GET /admin/api/servers`, and every tag on `GET /admin/api/tags`.
+
+## Business units
+
+**Inside a business unit, a request acts on that unit. At the global URL, the `unit_id`
+parameter picks the unit.**
+
+* **A unit's URL** has the unit's name before `/admin/api/`, as in
+  `https://eportal.example.com/<unit>/admin/api/servers`. ePortal ignores `unit_id` at a unit's
+  URL, so a request never reaches another unit. The **Units** page
+  (**Configure › Access › Units**) lists each unit's API URL.
+* **The global URL** is `https://eportal.example.com/admin/api/`. There, `unit_id=<id>` acts on
+  that unit, and `unit_id=0` on the default unit. Without `unit_id`, the endpoint follows its
+  own rule, in the table below.
+
+To find a unit's id, open **Operate › Kernel patchsets** at the global URL and pick the unit in
+**Business unit**: the page reloads with `unit_id=<id>` in its address.
+
+A request at the global URL that names a unit:
+
+```
+curl -u admin:<password> 'https://eportal.example.com/admin/api/servers?unit_id=2&only_count=true'
+{"count": 2191, "result": [], "limit": 10, "offset": 0}
+```
+
+**At the global URL, a `unit_id` that names no unit gets `400` and the endpoint does
+nothing.** It holds for every endpoint in the table below, reads included. ePortal never refuses
+`0` or a request without `unit_id`. At a unit's URL, ePortal doesn't look up the `unit_id` sent.
+
+```
+curl -u admin:<password> 'https://eportal.example.com/admin/api/keys/?unit_id=99999'
+{"error": "non-existent-unit"}
+```
+
+**Without `unit_id`, at the global URL, each endpoint follows one of two rules.** An endpoint
+that lists, or finds its target by a value unique across units, acts on every unit. An endpoint
+that writes a row, or finds its target by a value unique only within a unit, acts on the
+default unit.
+
+| Endpoint | Without `unit_id` at the global URL |
+|---|---|
+| `GET /admin/api/servers` | every unit |
+| `DELETE /admin/api/servers` | every unit |
+| `POST /admin/api/delete_server` | the default unit: an IP or a hostname can repeat across units |
+| `GET /admin/api/feeds/` | every unit, and each feed carries its `unit_id` |
+| `POST /admin/api/feeds/` | the default unit |
+| `DELETE /admin/api/feeds/<name>` | the default unit: a feed name is unique only within a unit |
+| `GET /admin/api/keys/` | every unit |
+| `POST /admin/api/keys/` | the default unit |
+| `DELETE /admin/api/keys/<key>` | every unit: a key is unique across units |
+| `GET /admin/api/patchsets/`, `POST /admin/api/patchsets/manage` | the default unit |
+| `GET /admin/api/users` | the global users, as `unit_id=0` does |
+| `GET /admin/api/tags` | every unit |
+| `POST /admin/api/tags` | the default unit to create a tag, and every unit to rename one by `tag_id` |
+| `DELETE /admin/api/tags/<id>`, `POST` and `DELETE /admin/api/tags/<id>/servers` | every unit |
+
+`POST /admin/api/set_tags` takes no `unit_id`. At the global URL it uses the tags of the
+server's own unit.
+
+**The answer depends on the units in the database, not on the `BUNITS` setting.** With `BUNITS`
+off, every request is global. An install that once had units still has their rows, and a request
+at the global URL still reaches them.
+
+### Answers changed from 3.8
+
+On an install that never had a unit besides the default one, a request without `unit_id` changes
+only in the `unit_id` that each listed feed now carries. With units, these requests answer
+differently from 3.8:
+
+* `GET /admin/api/feeds/` without `unit_id`, at the global URL, lists every unit's feeds, not
+  only the default unit's.
+* `GET /admin/api/feeds/` answers each feed with its `unit_id`, for every caller.
+* `DELETE /admin/api/keys/<key>` without `unit_id`, at the global URL, deletes a key of any
+  unit. 3.8 answered `{"result": 0}` for another unit's key.
+* `GET /admin/api/tags?unit_id=0` lists the default unit's tags, not every unit's.
+* `POST /admin/api/tags` with a `tag_id` and `unit_id=0` renames only a default-unit tag, and
+  answers `404` for another unit's.
+* `GET /admin/api/servers?unit_id=<id>` lists that unit's servers. 3.8 ignored the parameter and
+  listed every unit's servers.
+* A `unit_id` now picks the unit at the global URL on these endpoints, which 3.8 ignored it on:
+  `POST /admin/api/delete_server`, the feeds and keys endpoints, the patchsets endpoints,
+  `DELETE /admin/api/tags/<id>`, and `POST` and `DELETE /admin/api/tags/<id>/servers`. 3.8
+  already took it on `DELETE /admin/api/servers`, `GET /admin/api/users`, and `GET` and
+  `POST /admin/api/tags`.
+* A `unit_id` that names no unit, at the global URL, gets `400` `non-existent-unit`. In 3.8,
+  `POST /admin/api/tags` wrote the tag into that unit, and the other endpoints ignored it or
+  matched no rows.
 
 ## List servers
 
