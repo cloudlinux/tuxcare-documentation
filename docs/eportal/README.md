@@ -686,6 +686,8 @@ ePortal has a built-in mechanism to download the latest patchsets. To start usin
 
 You can choose only a limited set of distros to fetch to reduce disk space and network bandwidth requirements. Once you set up patch source access info, you will get to a list of available patchsets.
 
+Agents load only patches that TuxCare signed, whatever Patch Source ePortal uses. See [How KernelCare verifies patches](/live-patching-services/#how-kernelcare-verifies-patches).
+
 ![Available KernelCare PatchSets list showing each patchset status (Enabled, Disabled, Not downloaded) per feed, with a Manage button](/images/eportal-dashboard.png)
 
 * **Usage**: amount of servers using particular patchset on any feed. You can click on the number to see a list of servers using the patchset. You can filter the patchset list to show only patchsets that are in use by using the Usage column filter.

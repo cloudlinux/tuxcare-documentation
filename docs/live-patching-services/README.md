@@ -664,6 +664,93 @@ $ wget https://patches.kernelcare.com/oval/com.kernelcare.${ID}.${VERSION_ID}.xm
 $ oscap oval eval --report report.htm com.kernelcare.${ID}.${VERSION_ID}.xml
 ```
 
+#### How KernelCare verifies patches
+
+`kcarectl` loads a patch only after it checks that TuxCare signed it. The keys it checks against come with the `kernelcare` package, not from the server that sends the patch. So a patch server, an ePortal, or anything between them and the host can't get the host to load a patch that TuxCare didn't sign.
+
+##### Signing keys
+
+TuxCare signs patches with two levels of keys, and `kcarectl` checks a `.json-sig` signature against both:
+
+* **Root keys.** The `kernelcare` package installs the public parts of three RSA-4096 root keys in `/var/lib/kcare/gpg/root-keys.json`.
+* **Release keys.** TuxCare signs each patchset with an RSA-4096 release key. At least two of the three root keys must sign the release key.
+
+A `.json-sig` signature file carries the release key, the root keys' signatures of it, and the release key's signature of the file. So TuxCare can change its release key without a new `kernelcare` package.
+
+`root-keys.json` also sets a minimum serial number for release keys (`min_serial`). `kcarectl` refuses a release key with a lower serial number, so a newer `kernelcare` package can revoke an older release key.
+
+A file can also have an older-style `.sig` signature. `kcarectl` checks a `.sig` file against a single TuxCare key, `/var/lib/kcare/gpg/kcare_pub.key`, which the `kernelcare` package also installs.
+
+##### What kcarectl checks
+
+A patchset comes with a signed list of its files, `release.content.json`, which holds the size and SHA-256 hash of each file. When `kcarectl --update` downloads a patch, it checks two things in order:
+
+1. **The list's signature.** `kcarectl` downloads `release.content.json` and its signature file. A `.json-sig` signature is valid if all of these hold:
+   * the release key in it is an RSA-4096 key with a serial number of at least `min_serial`;
+   * at least two root keys from `root-keys.json` signed the release key;
+   * the release key signed `release.content.json`.
+
+   An older-style `.sig` signature is checked as [Signing keys](#signing-keys) describes.
+2. **Each file's hash.** For every file it downloads, `kcarectl` compares the file's SHA-256 hash with the hash the list gives for that file's path. This covers the patch, its description, fixup files, and the `kcare` kernel module. A file that isn't on the list fails too.
+
+If a patchset has no `release.content.json`, `kcarectl` checks each file's own signature instead.
+
+LibCare userspace patches go through the same checks.
+
+##### When a check fails
+
+`kcarectl` doesn't use a file that fails a check. It tries the download up to four times in all, because a cut-off download fails the same way. If the file still fails, the update stops with an error such as `Bad Signature: ...` or `Invalid checksum: ...`. The patches already loaded stay loaded.
+
+##### What the patch server can change
+
+The patch server can choose which of the checks above `kcarectl` uses, but it can't turn them off:
+
+* **Settings it can push.** The patch server can push `USE_CONTENT_FILE_V3` and `FORCE_JSON_SIG_V3`, which change how `kcarectl` checks files. ePortal has no option to set them: it only passes on what its Patch Source sends. Every check is still against a TuxCare key that the `kernelcare` package installed.
+* **What only the host can do.** The `kcarectl` option `--nosignature` skips the signature checks for the files that command downloads. No server setting and no `kcare.conf` option does that.
+
+##### What a signature doesn't prove
+
+A signature proves that TuxCare built the file and that nobody changed it. It doesn't prove that the patchset is the newest one.
+
+To update, `kcarectl` asks its update server which patch level to load. The update server is your ePortal, or the TuxCare patch server if the host doesn't use ePortal. That answer isn't signed, so `kcarectl` can't tell whether a newer level exists. The update server can name an older level, or answer that there is no patch.
+
+If the update server names an older kernel patch level, the result depends on what the host has loaded:
+
+* **A newer level is loaded.** The host keeps it. `kcarectl` never replaces a loaded kernel patch with an older one.
+* **No kernel patch is loaded**, for example after a reboot or `kcarectl --unload`. The host loads the older level. TuxCare signed that level too, but it lacks the fixes from the newer ones.
+
+##### ePortal and patch signatures
+
+ePortal passes TuxCare's signed files to agents unchanged. It doesn't sign patches and holds no patch-signing key. It doesn't check patch signatures either: the agents do.
+
+* **Downloaded and offline patchsets.** ePortal unpacks a patchset archive whole, with `release.content.json` and its signature files. This applies to archives it downloads from its Patch Source and to archives deployed with `kc.eportal kcare deploy`.
+* **Cache mode.** ePortal passes on the files it gets from its Patch Source, and caches them as they are.
+* **Updated signatures.** When TuxCare changes its release key, it signs the file lists of existing patchsets again with the new key. See [How ePortal gets updated signatures](#how-eportal-gets-updated-signatures).
+
+So an ePortal administrator who changes the Patch Source URL, or deploys an archive from a file, can't get agents to load a patch that TuxCare didn't sign. They can choose which TuxCare-signed patchsets hosts get, as [What a signature doesn't prove](#what-a-signature-doesnt-prove) describes.
+
+ePortal also has a signing key of its own, for sign-in sessions and agent registration tokens. That key has nothing to do with patches.
+
+###### How ePortal gets updated signatures
+
+By policy, a TuxCare release key expires after two years, and TuxCare replaces it with a new one. Patchsets released before the change still carry signatures made with the old key. A newer `kernelcare` package can refuse that key by raising `min_serial` (see [Signing keys](#signing-keys)), and its `kcarectl` would then refuse those patchsets too.
+
+To keep them usable, TuxCare signs their `release.content.json` files again with the new key and publishes the new signature files as one archive. The patches themselves don't change, so ePortal doesn't download the patchsets again. It gets only the archive:
+
+1. Every 10 minutes, ePortal asks its Patch Source for the name and SHA-256 hash of the latest signature archive. The `AUTO_UPDATE_PERIOD` setting changes the interval, and `0` turns the automatic check off.
+2. If ePortal doesn't have that archive yet, it downloads it, checks its hash, and unpacks it into a directory of its own. The patchset files stay as they were.
+3. When an agent asks for a signature file, ePortal looks in that directory first. If the file isn't there, ePortal sends the one that came with the patchset.
+
+With several ePortal nodes, each node does this for itself.
+
+To check for a new archive right away, run:
+
+```
+kc.eportal signatures update
+```
+
+In cache mode, agents get kernel and LibCare signature files from the Patch Source through ePortal, so they get the updated ones without these steps.
+
 #### UEFI Secure Boot Support 
 
 KernelCare supports systems with Secure Boot enabled in UEFI firmware. KernelCare signs its kernel modules, so the Secure Boot trust chain must include the KernelCare certificates. You can use the automated setup method (recommended), which uses certificates embedded in a Microsoft-signed helper binary, or manually add the public certificates to the MOK database.
