@@ -14,6 +14,7 @@ export default {
             children: [
                 "/eportal/",
                 "/eportal/general",
+                "/eportal/private-ca/",
             ]
         },
     ],
