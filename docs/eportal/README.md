@@ -2362,6 +2362,10 @@ Example logrotate config:
 }
 ```
 
+## Metrics
+
+ePortal can send its metrics to your StatsD collector: see [ePortal metrics](/eportal/metrics/).
+
 ## Nagios & Zabbix support
 
 ePortal reports the patch status of every server registered with a key, in a format Nagios and Zabbix can read. Point the `check_kcare` plugin at your ePortal, or query the endpoint yourself.

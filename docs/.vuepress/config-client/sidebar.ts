@@ -16,6 +16,7 @@ export default {
                 "/eportal/general",
                 "/eportal/private-ca/",
                 "/eportal/postgresql/",
+                "/eportal/metrics/",
             ]
         },
     ],
