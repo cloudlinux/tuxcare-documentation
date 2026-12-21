@@ -1,6 +1,6 @@
 # Managing the ELS Repository
 
-This page provides instructions for upgrading to newer TuxCare package versions, accessing source code for libraries patched under Endless Lifecycle Support (ELS), managing the TuxCare NuGet source for .NET projects, and consuming the Java repository through your own repository manager.
+This page provides instructions for upgrading to newer TuxCare package versions, accessing source code for libraries patched under Endless Lifecycle Support (ELS), managing the TuxCare NuGet source for .NET projects, and consuming ELS repositories through your own repository manager.
 
 ## How to Upgrade to a Newer Version
 
@@ -165,9 +165,15 @@ You configure the TuxCare NuGet source per project in `nuget.config`. Use the `d
 
 ## Consuming ELS Through Your Own Repository Manager
 
-Instead of pointing Maven or Gradle directly at `https://nexus.repo.tuxcare.com/repository/els_java/`, you can proxy the TuxCare Java repository through your own repository manager. This is optional and intended for organizations that already run one — otherwise ELS connects directly, as described in the setup steps on each library's page.
+You can proxy TuxCare repositories through your own repository manager. This is optional and intended for organizations that already run one — otherwise ELS connects directly, as described in the setup steps on each library's page.
 
-The steps below use the Java repository (`els_java`) as an example, but the same approach applies to any ELS ecosystem — only the repository format, remote URL, and authentication differ.
+The steps below cover Java and JavaScript. The same approach applies to any ELS ecosystem — only the repository format, remote URL, and authentication differ.
+
+<TableTabs label="Choose the Ecosystem: " group="els-repository-proxy" :labels="{ javaProxy: 'Java', javascriptProxy: 'JavaScript' }">
+
+<template #javaProxy>
+
+Instead of pointing Maven or Gradle directly at `https://nexus.repo.tuxcare.com/repository/els_java/`, you can proxy the TuxCare Java repository through your own repository manager.
 
 <ELSSteps>
 
@@ -190,6 +196,63 @@ A proxy only caches and serves the artifacts that builds have actually requested
 
 To see the full list of available artifacts and versions, sign in to the TuxCare [Nexus](https://nexus.repo.tuxcare.com/#browse/browse:els_java) with your ELS credentials and browse the `els_java` repository directly. For automation or scripted checks, you can query the Nexus REST API `components` or `search` endpoints instead (for example, `/service/rest/v1/components?repository=els_java`), which return the full catalog regardless of what your proxy has cached, paginated via a `continuationToken`.
 :::
+
+</template>
+
+<template #javascriptProxy>
+
+Instead of pointing npm directly at `https://nexus.repo.tuxcare.com/repository/els_js/`, you can proxy the TuxCare JavaScript repository through your own repository manager, such as JFrog Artifactory or Sonatype Nexus Repository.
+
+<ELSSteps>
+
+1. **Create the proxy repository**
+
+   In your repository manager, create an **npm**-format repository that proxies an external URL. Depending on the product, repository managers call this type a *proxy* or *remote* repository.
+
+2. **Point it at the TuxCare repository**
+
+   Set the remote URL to `https://nexus.repo.tuxcare.com/repository/els_js/` and supply your ELS credentials via HTTP Basic authentication (your TuxCare Nexus username and password).
+
+   If you only have the registry token used in the `.npmrc` file, it is the Base64-encoded `username:password` pair. Decode it to get both values.
+
+3. **Route the `@els-js` scope to your proxy**
+
+   In the `.npmrc` file of your project, replace the TuxCare registry lines with the URL of your proxy repository. Keep your usual registry for all other packages:
+
+   ```text
+   registry=<your default npm registry>
+   @els-js:registry=<URL of your proxy repository>
+   ```
+
+   The URL depends on the product:
+
+   * JFrog Artifactory: `https://<host>/artifactory/api/npm/<repository>/`
+   * Sonatype Nexus Repository: `https://<host>/repository/<repository>/`
+
+   Authenticate to your repository manager the way you already do for npm. The TuxCare token is no longer needed in the project.
+
+4. **Update the dependencies and reinstall**
+
+   Update `package.json` as described on the page of the library you use. Then remove `node_modules` and `package-lock.json`, so that the new lockfile points to your proxy instead of `nexus.repo.tuxcare.com`:
+
+   ```text
+   rm -rf node_modules package-lock.json && npm cache clean --force
+   npm install
+   ```
+
+</ELSSteps>
+
+:::warning
+Keep the TuxCare proxy separate from your npmjs proxy. The `els_js` repository also contains TuxCare builds under their original names, such as `lodash`. If you combine both proxies into one group or virtual repository, a project can receive a TuxCare build it did not ask for. If you have to combine them, limit the TuxCare proxy to the `@els-js` scope.
+:::
+
+:::tip
+A proxy only caches and serves the packages that builds have actually requested through it, so browsing your proxy will not show the full TuxCare catalog. To see all available packages and versions, sign in to the TuxCare [Nexus](https://nexus.repo.tuxcare.com/#browse/browse:els_js) with your ELS credentials.
+:::
+
+</template>
+
+</TableTabs>
 
 ## Related Pages
 
