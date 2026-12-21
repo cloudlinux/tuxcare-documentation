@@ -125,7 +125,7 @@ For installation and workability of ePortal the Nginx web server is required. We
 # cat > /etc/yum.repos.d/nginx.repo <<EOL
 [nginx]
 name=nginx stable repo
-baseurl=http://nginx.org/packages/centos/\$releasever/\$basearch/
+baseurl=https://nginx.org/packages/centos/\$releasever/\$basearch/
 gpgcheck=1
 enabled=1
 gpgkey=https://nginx.org/keys/nginx_signing.key
@@ -484,7 +484,7 @@ If ePortal is deployed behind a proxy or a restrictive firewall, allow outbound 
 
 The `downloads.kernelcare.com` and `radar.tuxcare.com` addresses are defaults. If you point ePortal at a different patch source (`PATCH_SOURCE_URL`) or RADAR endpoint (`RADAR_PROXY_BASEURL`), allow your configured URL instead.
 
-Installing ePortal's OS dependencies (for example, the Nginx web server) may additionally require access to your distribution's package repositories and the [official Nginx repository](https://nginx.org/).
+Installing ePortal's OS dependencies (for example, the Nginx web server) may additionally require access to your distribution's package repositories and the [official Nginx repository](https://nginx.org/) (HTTPS, TCP 443).
 
 ## Auth configuration
 
