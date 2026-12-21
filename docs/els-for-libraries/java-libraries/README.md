@@ -99,7 +99,7 @@ Endless Lifecycle Support (ELS) for Java Libraries from TuxCare provides securit
   * **Apache FOP** 0.95, 0.95-1, 1.0
   * **Apache XML Graphics Batik** 1.7, 1.8
   * **Apache XML Graphics Commons** 1.4, 2.1, 2.3
-  * **Apache XML Graphics FOP** 0.93, 0.94
+  * **xmlgraphics-fop** 0.93, 0.94
 * **Apache XMLBeans** 2.3.0, 2.6.0, 5.0.3, 5.1.1, 5.2.0, 5.2.1
 * **Apache ZooKeeper** 3.3.3, 3.3.4, 3.3.6, 3.4.0, 3.4.3, 3.4.6, 3.4.8, 3.4.9, 3.4.10, 3.4.13, 3.5.3-beta, 3.5.5, 3.5.6, 3.5.7, 3.5.9, 3.6.0, 3.6.2, 3.6.3, 3.6.4, 3.7.1, 3.7.2, 3.8.3, 3.8.4, 3.8.5, 3.8.6, 3.9.1, 3.9.3
 * **Apereo Java CAS Client** 3.4.1, 3.5.0, 3.5.1, 3.6.1, 3.6.2, 3.6.4, 4.0.3, 4.0.4
@@ -374,7 +374,7 @@ Endless Lifecycle Support (ELS) for Java Libraries from TuxCare provides securit
   * **Micrometer Tracing** 1.0.12, 1.1.13, 1.2.6, 1.2.12, 1.3.13, 1.4.11, 1.4.13, 1.5.12
 * **Micronaut**
   * **Micronaut** 3.3.1, 3.3.4, 3.4.3, 3.5.1, 3.5.4, 3.6.0, 3.8.4, 3.8.5, 3.10.3, 3.10.4, 4.5.4
-  * **Micronaut Cache** 3.1.1, 3.3.0, 3.5.0
+  * **micronaut-cache** 3.1.1, 3.3.0, 3.5.0
   * **Micronaut Spring** 4.1.0, 4.5.0
 * **microprofile-config-api** 2.0
 * **microprofile-fault-tolerance-api** 3.0
@@ -429,7 +429,7 @@ Endless Lifecycle Support (ELS) for Java Libraries from TuxCare provides securit
 * **Plexus**
   * **Plexus Archiver Component** 1.2, 2.8.1, 3.3, 3.4, 3.5, 3.6.0, 4.2.0, 4.2.1, 4.2.7, 4.4.0, 4.8.0, 4.9.1, 4.9.2, 4.10.0
   * **Plexus Build API** 0.0.7
-  * **Plexus Component Factories** 1.0-alpha-2, 1.0-alpha-2.1
+  * **plexus-component-factories** 1.0-alpha-2, 1.0-alpha-2.1
   * **Plexus Containers** 1.0-alpha-10, 1.0-alpha-30, 1.0-alpha-34, 1.0-beta-3.0.5, 1.5.5, 1.7.1, 2.1.0
   * **plexus-compiler** 2.2, 2.7, 2.8.4, 2.9.0, 2.11.1, 2.12.1
   * **plexus-i18n** 1.0-beta-10
@@ -441,7 +441,7 @@ Endless Lifecycle Support (ELS) for Java Libraries from TuxCare provides securit
 * **Quartz Scheduler** 1.8.5, 2.3.2
 * **Querydsl** 5.1.0
 * **R2DBC Pool** 0.9.2.RELEASE, 1.0.1.RELEASE, 1.0.2.RELEASE
-* **R2DBC SPI** 0.8.5.RELEASE, 0.9.1.RELEASE
+* **r2dbc-spi** 0.8.5.RELEASE, 0.9.1.RELEASE
 * **RabbitMQ Java Client** 3.1.4, 4.0.3, 5.4.3, 5.5.0, 5.5.3, 5.7.3, 5.9.0, 5.13.1, 5.14.3, 5.16.1, 5.18.0, 5.19.0, 5.20.0, 5.21.0, 5.22.0, 5.26.0, 5.29.0, 5.30.0
 * **rabbitmq-stream-java-client** 0.14.0
 * **randomizedtesting** 2.1.6, 2.3.2, 2.5.2, 2.6.0, 2.7.2, 2.8.1
@@ -535,9 +535,7 @@ Endless Lifecycle Support (ELS) for Java Libraries from TuxCare provides securit
 * **web3j-quorum** 0.8.0
 * **weld-core** 3.1.9.Final
 * **Wildfly**
-  * **Wildfly** 26.1.3.Final
   * **wildfly-arquillian** 2.1.0.Final
-  * **wildfly-core** 3.0.0.Final, 4.0.0.Final, 10.0.0.Final, 18.1.1.Final, 18.1.2.Final, 19.0.1.Final, 27.0.1.Final
   * **wildfly-elytron** 1.1.0.Final, 1.17.0.Final, 1.19.1.Final, 1.20.2.Final, 1.20.3.Final, 2.0.0.Final, 2.6.0.Final
   * **wildfly-http-client** 1.0.11.Final, 1.0.16.Final, 1.1.14.Final, 1.1.15.Final, 2.0.0.Final
   * **wildfly-naming-client** 1.0.4.Final, 1.0.6.Final, 1.0.7.Final, 1.0.11.Final, 1.0.14.Final, 1.0.15.Final, 1.0.16.Final, 1.0.17.Final, 1.1.0.Final, 2.0.0.Final

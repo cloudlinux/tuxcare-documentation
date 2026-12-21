@@ -521,11 +521,6 @@ const techData = [
         link: "./java-libraries/",
       },
       {
-        name: "Apache XML Graphics FOP",
-        versions: "0.93 | 0.94",
-        link: "./java-libraries/",
-      },
-      {
         name: "Apache XMLBeans",
         versions: "2.3.0 | 2.6.0 | 5.0.3 | 5.1.1 | 5.2.0 | 5.2.1",
         link: "./java-libraries/",
@@ -2051,7 +2046,7 @@ const techData = [
         link: "./java-libraries/",
       },
       {
-        name: "Micronaut Cache",
+        name: "micronaut-cache",
         versions: "3.1.1 | 3.3.0 | 3.5.0",
         link: "./java-libraries/",
       },
@@ -2311,7 +2306,7 @@ const techData = [
         link: "./java-libraries/",
       },
       {
-        name: "Plexus Component Factories",
+        name: "plexus-component-factories",
         versions: "1.0-alpha-2 | 1.0-alpha-2.1",
         link: "./java-libraries/",
       },
@@ -2381,7 +2376,7 @@ const techData = [
         link: "./java-libraries/",
       },
       {
-        name: "R2DBC SPI",
+        name: "r2dbc-spi",
         versions: "0.8.5.RELEASE | 0.9.1.RELEASE",
         link: "./java-libraries/",
       },
@@ -2981,18 +2976,8 @@ const techData = [
         link: "./java-libraries/",
       },
       {
-        name: "Wildfly",
-        versions: "26.1.3.Final",
-        link: "./java-libraries/",
-      },
-      {
         name: "wildfly-arquillian",
         versions: "2.1.0.Final",
-        link: "./java-libraries/",
-      },
-      {
-        name: "wildfly-core",
-        versions: "3.0.0.Final | 4.0.0.Final | 10.0.0.Final | 18.1.1.Final | 18.1.2.Final | 19.0.1.Final | 27.0.1.Final",
         link: "./java-libraries/",
       },
       {
@@ -3038,6 +3023,11 @@ const techData = [
       {
         name: "XChange",
         versions: "4.3.13",
+        link: "./java-libraries/",
+      },
+      {
+        name: "xmlgraphics-fop",
+        versions: "0.93 | 0.94",
         link: "./java-libraries/",
       },
       {
