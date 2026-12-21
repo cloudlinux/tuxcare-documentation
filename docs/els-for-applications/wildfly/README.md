@@ -12,7 +12,7 @@ This guide outlines the steps needed for WildFly server setup and configuration.
 ## Supported Versions
 
 * WildFly 27.0.1.Final
-* WildFly Core 19.0.1.Final
+* WildFly Core 4.0.0.Final, 19.0.1.Final
 
 ## Installation
 

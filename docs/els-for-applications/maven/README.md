@@ -4,9 +4,9 @@ TuxCare's Endless Lifecycle Support (ELS) for Apache Maven provides security pat
 
 ## Supported Versions
 
-* Apache Maven 3.0, 3.0.3, 3.0.5, 3.1.1, 3.2.1, 3.2.3, 3.2.5, 3.3.1, 3.3.3, 3.3.9, 3.5.0, 3.5.2, 3.5.4, 3.6.0, 3.6.1, 3.6.2, 3.8.1, 3.8.2, 3.8.4, 3.8.6, 3.8.8, 3.9.4, 3.9.6, 3.9.9, 3.9.11, 3.9.12
-* Apache Maven Archiver 2.6, 3.1.1, 3.2.0
-* Apache Maven Common Artifact Filters 3.0.1, 3.1.0, 3.1.1, 3.2.0
+* Apache Maven 2.0.2, 2.0.8, 2.0.11, 3.0-alpha-2, 3.0, 3.0.1, 3.0.3, 3.0.5, 3.1.0, 3.1.1, 3.2.1, 3.2.2, 3.2.3, 3.2.5, 3.3.1, 3.3.3, 3.3.9, 3.5.0, 3.5.2, 3.5.4, 3.6.0, 3.6.1, 3.6.2, 3.6.3, 3.8.1, 3.8.2, 3.8.4, 3.8.6, 3.8.8, 3.8.9, 3.9.4, 3.9.6, 3.9.9, 3.9.11, 3.9.12
+* Apache Maven Archiver 2.6, 3.1.1, 3.2.0, 3.5.0, 3.6.1, 3.6.2
+* Apache Maven Common Artifact Filters 3.0.0, 3.0.1, 3.1.0, 3.1.1, 3.2.0
 * Apache Maven Shared Utils 0.7, 3.2.1, 3.4.2
 
 ## Installation
