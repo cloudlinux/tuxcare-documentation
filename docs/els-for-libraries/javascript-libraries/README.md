@@ -59,7 +59,7 @@ Endless Lifecycle Support (ELS) for JavaScript Libraries from TuxCare provides s
 * **create-react-router** 7.6.0, 8.0.1, 8.1.0, 8.2.0, 8.4.0
 * **cross-spawn** 0.2.9, 3.0.1, 4.0.2, 5.1.0, 6.0.5, 7.0.3, 7.0.6
 * **CryptoJS** 3.3.0, 4.1.1
-* **css-what** 3.3.0, 4.0.0
+* **css-what** 3.3.0
 * **csvtojson** 1.1.12, 2.0.8
 * **cypress-request** 2.88.12
 * **datatables.net** 1.10.10, 1.10.13, 1.10.19
@@ -112,7 +112,7 @@ Endless Lifecycle Support (ELS) for JavaScript Libraries from TuxCare provides s
 * **geotool** 1.0.0
 * **gh-pages** 0.12.0
 * **git-js** 1.1.0
-* **glob** 3.2.11, 6.0.4, 7.1.6, 7.2.3, 9.3.5, 10.2.6, 10.3.3, 10.3.10, 10.3.16, 10.4.1, 10.4.2, 10.4.5, 10.5.0, 11.0.3, 11.1.0, 13.0.7
+* **glob** 3.2.11, 6.0.4, 7.1.6, 7.2.3, 9.3.5, 10.2.6, 10.3.3, 10.3.10, 10.3.16, 10.4.2, 10.4.5, 10.5.0, 11.0.3, 11.1.0, 13.0.7
 * **glob-parent** 5.1.1, 5.1.2
 * **googleapis** 37.2.0
 * **got** 2.9.2, 6.7.1, 7.1.0, 8.3.2, 9.6.0, 10.7.0
@@ -174,7 +174,7 @@ Endless Lifecycle Support (ELS) for JavaScript Libraries from TuxCare provides s
 * **jquery-mobile** 1.2.1, 1.4.5, 1.5.0-rc1
 * **jQuery-QueryBuilder** 2.5.2
 * **jquery-textresizer** 1.1.0
-* **jquery-validation** 1.19.0, 1.19.1
+* **jquery-validation** 1.19.0
 * **jquery.autokana** 1.0.0
 * **jquery.hotkeys** 0.1.0
 * **js-cookie** 2.2.1, 3.0.1, 3.0.5

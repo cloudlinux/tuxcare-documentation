@@ -105,7 +105,7 @@ Releases 1.5.10, 1.5.11
 ```text
 AngularJS 1.4
 
-Releases 1.4.4
+Releases 1.4.4, 1.4.7
   angular
 ```
 

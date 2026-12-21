@@ -26,7 +26,7 @@ Endless Lifecycle Support (ELS) for Java Libraries from TuxCare provides securit
 * **Apache Avro** 1.5.3, 1.7.3, 1.7.4, 1.7.5, 1.7.6, 1.7.7, 1.8.1, 1.8.2, 1.9.1, 1.9.2, 1.10.0, 1.10.2, 1.11.0, 1.11.1, 1.11.3, 1.11.4, 1.11.5
 * **Apache Axis** 1.4
 * **Apache BookKeeper** 4.2.3, 4.16.6
-* **Apache Cassandra Java Driver** 3.1.4, 3.6.0, 3.11.5, 4.15.0, 4.17.0, 4.18.1, 4.19.3
+* **Apache Cassandra Java Driver** 3.1.4, 3.3.2, 3.6.0, 3.10.0, 3.11.2, 3.11.3, 3.11.5, 4.15.0, 4.17.0, 4.18.1, 4.19.3
 * **Apache Commons**
   * **Apache Commons BCEL** 5.2, 6.0, 6.3, 6.4.1, 6.7.0
   * **Apache Commons BeanUtils** 1.6, 1.7.0, 1.8.0, 1.8.2, 1.8.3, 1.9.0, 1.9.2, 1.9.3, 1.9.4, 1.10.0, 1.10.1
