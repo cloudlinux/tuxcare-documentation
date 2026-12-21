@@ -1,6 +1,6 @@
 # Managing the ELS Repository
 
-This page provides instructions for upgrading to newer TuxCare package versions, accessing source code for libraries patched under Endless Lifecycle Support (ELS), managing the TuxCare NuGet source for .NET projects, and consuming ELS repositories through your own repository manager.
+This page provides instructions for upgrading to newer TuxCare package versions, accessing source code for libraries patched under Endless Lifecycle Support (ELS), managing the TuxCare NuGet source for .NET projects, consuming ELS repositories through your own repository manager, and switching to ELS from another security-patch provider.
 
 ## How to Upgrade to a Newer Version
 
@@ -253,6 +253,69 @@ A proxy only caches and serves the packages that builds have actually requested 
 </template>
 
 </TableTabs>
+
+## Switching from Another Provider
+
+If your project installs patched packages from another security-patch provider, such as HeroDevs, Chainguard or Seal Security, remove that provider's entries before you install the TuxCare packages. The tables below list what to remove in each ecosystem, and what replaces it. Then follow the installation steps on the page of the library you use.
+
+:::warning
+Remove every entry. A single alias or pin left behind keeps installing the other provider's build, and nothing reports it: the package resolves under its usual name, so neither the install nor a dependency scan shows that the project is still on the other provider.
+:::
+
+<TableTabs label="Choose the Ecosystem: " group="els-repository-switch" :labels="{ javascriptSwitch: 'JavaScript', javaSwitch: 'Java', pythonSwitch: 'Python' }">
+
+<template #javascriptSwitch>
+
+| Where the other provider appears | What replaces it |
+| :-- | :-- |
+| A scoped registry line and a token in `.npmrc`, such as `@provider:registry=…` and `//registry.provider.example/:_authToken=…` | The `@els-js` registry and `_auth` lines from the library's page |
+| An alias in `dependencies` or `devDependencies`: `"package": "npm:@provider/package@version"` | The `"npm:@els-js/package@>=version-tuxcare.1"` alias from the library's page |
+| Matching entries in `overrides`. Some providers write them as an object, `{ ".": "npm:…" }` | The ELS override, which is a plain string |
+| An extra package and a `postinstall` script that the provider's builds need | Nothing — ELS packages need no extra package and no install hook |
+| `package-lock.json`, which records the registry URL and the integrity hash of every package | A lockfile rebuilt against the TuxCare registry |
+
+Rebuild the lockfile and install:
+
+```text
+rm -rf node_modules package-lock.json && npm cache clean --force
+npm install
+```
+
+Commit the new `package-lock.json` together with `package.json` and `.npmrc`.
+
+</template>
+
+<template #javaSwitch>
+
+| Where the other provider appears | What replaces it |
+| :-- | :-- |
+| A `repository` or `pluginRepository` entry for the provider in `pom.xml`, `settings.xml` or `build.gradle` | The TuxCare `els_java` repository from the library's page |
+| The provider's credentials in a `server` block of `settings.xml`, or in `gradle.properties` | The TuxCare credentials, in the same place |
+| The provider's versions on dependencies or on the parent POM | The TuxCare version of the same upstream release, `version-tuxcare.N` |
+| A changed group ID, where the provider publishes under its own | The upstream group ID |
+| A build plugin that the provider requires | Nothing — ELS artifacts are ordinary Maven artifacts |
+
+Then resolve again with the cached copies refreshed — `mvn -U clean install` for Maven, `gradle --refresh-dependencies` for Gradle — and delete the provider's artifacts from your local repository or build cache.
+
+</template>
+
+<template #pythonSwitch>
+
+| Where the other provider appears | What replaces it |
+| :-- | :-- |
+| An `index-url` or `extra-index-url` for the provider in `pip.conf`, `pip.ini`, `requirements.txt` or `pyproject.toml`, often with the token inside the URL | The TuxCare `els_python` index from the library's page |
+| Pins to versions only that provider publishes, in `requirements.txt`, a constraints file or `pyproject.toml` | The TuxCare version of the same upstream release, `version.postN+tuxcare` |
+| A lockfile that records the provider's index and its hashes, such as `poetry.lock`, `uv.lock` or a compiled `requirements.txt` | The same file, regenerated against the TuxCare index |
+
+Then reinstall into a clean virtual environment, so that no package from the other provider's index survives the switch.
+
+</template>
+
+</TableTabs>
+
+:::tip
+If the other provider also patches packages in ecosystems that ELS does not cover, contact [sales@tuxcare.com](mailto:sales@tuxcare.com). With a SecureChain subscription the move runs through the `tuxcarectl` CLI instead — see [TuxCare Pulse and the tuxcarectl CLI](/securechain/cli/).
+:::
 
 ## Related Pages
 
