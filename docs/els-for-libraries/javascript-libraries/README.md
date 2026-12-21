@@ -111,6 +111,7 @@ Endless Lifecycle Support (ELS) for JavaScript Libraries from TuxCare provides s
 * **Gatsby** 2.32.13
 * **geotool** 1.0.0
 * **gh-pages** 0.12.0
+* **git-js** 1.1.0
 * **glob** 3.2.11, 6.0.4, 7.1.6, 7.2.3, 9.3.5, 10.2.6, 10.3.3, 10.3.10, 10.3.16, 10.4.1, 10.4.2, 10.4.5, 10.5.0, 11.0.3, 11.1.0, 13.0.7
 * **glob-parent** 5.1.1, 5.1.2
 * **googleapis** 37.2.0

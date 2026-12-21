@@ -796,6 +796,11 @@ const techData = [
         link: "./java-libraries/",
       },
       {
+        name: "console",
+        versions: "3.5.12.Final | 3.6.5.Final",
+        link: "./java-libraries/",
+      },
+      {
         name: "consul-client",
         versions: "1.3.1 | 1.3.3",
         link: "./java-libraries/",
@@ -1451,6 +1456,11 @@ const techData = [
         link: "./java-libraries/",
       },
       {
+        name: "java-client",
+        versions: "5.2.0",
+        link: "./java-libraries/",
+      },
+      {
         name: "java-couchbase-encryption",
         versions: "1.0.0",
         link: "./java-libraries/",
@@ -1478,6 +1488,11 @@ const techData = [
       {
         name: "java-jwt",
         versions: "3.2.0 | 3.4.0",
+        link: "./java-libraries/",
+      },
+      {
+        name: "java-lang",
+        versions: "6.8.2",
         link: "./java-libraries/",
       },
       {
@@ -3734,6 +3749,11 @@ const techData = [
       {
         name: "gh-pages",
         versions: "0.12.0",
+        link: "./javascript-libraries/",
+      },
+      {
+        name: "git-js",
+        versions: "1.1.0",
         link: "./javascript-libraries/",
       },
       {

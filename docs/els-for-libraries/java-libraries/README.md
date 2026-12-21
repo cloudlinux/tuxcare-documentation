@@ -153,6 +153,7 @@ Endless Lifecycle Support (ELS) for Java Libraries from TuxCare provides securit
 * **ClassGraph** 4.6.32, 4.8.21, 4.8.52, 4.8.65, 4.8.86
 * **CometD** 4.0.4
 * **compile-testing** 0.21.0
+* **console** 3.5.12.Final, 3.6.5.Final
 * **consul-client** 1.3.1, 1.3.3
 * **corda-api** 4.6
 * **cos-java-sdk-v5** 5.6.19, 5.6.28, 5.6.69
@@ -271,12 +272,14 @@ Endless Lifecycle Support (ELS) for Java Libraries from TuxCare provides securit
 * **Jansi** 1.11
 * **JasperReports** 3.7.4, 6.2.2, 6.21.5
 * **java-apns** 1.0.0.Beta6
+* **java-client** 5.2.0
 * **java-couchbase-encryption** 1.0.0
 * **Java Docker API Client** 3.0.14, 3.2.11, 3.2.13, 3.3.0, 3.3.6, 3.4.2
 * **Java Expression Language (EL) API** 3.0.0
 * **java-datastore** 0.100.1, 1.3.0, 1.6.3, 2.1.2, 2.7.0, 2.11.4, 2.24.2, 2.24.3
 * **java-genai** 1.37.0
 * **java-jwt** 3.2.0, 3.4.0
+* **java-lang** 6.8.2
 * **java-opensaml** 2.6.1, 3.1.1, 3.3.0, 3.3.1, 3.4.5
 * **java-pubsub** 1.116.0
 * **Java SDK for SQL API of Azure Cosmos DB** 2.4.5
