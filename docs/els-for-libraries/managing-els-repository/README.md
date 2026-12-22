@@ -1,6 +1,6 @@
 # Managing the ELS Repository
 
-This page provides instructions for upgrading to newer TuxCare package versions, accessing source code for libraries patched under Endless Lifecycle Support (ELS), managing the TuxCare NuGet source for .NET projects, and consuming ELS repositories through your own repository manager.
+This page provides instructions for upgrading to newer TuxCare package versions, accessing source code for libraries patched under Endless Lifecycle Support (ELS), managing the TuxCare NuGet source for .NET projects, consuming ELS repositories through your own repository manager, and switching to ELS from another security-patch provider.
 
 ## How to Upgrade to a Newer Version
 
@@ -253,6 +253,68 @@ A proxy only caches and serves the packages that builds have actually requested 
 </template>
 
 </TableTabs>
+
+## Switching from Another Provider
+
+If your project installs patched packages from another security-patch provider, such as HeroDevs, Chainguard or Seal Security, remove that provider's entries before you install the TuxCare packages. The tables below list what to remove in each ecosystem, and what replaces it. Then follow the installation steps on the page of the library you use.
+
+:::warning
+Remove every entry. An override, a registry line or a lockfile left behind can keep installing the other provider's build under the package's usual name, so check the result after you install.
+:::
+
+<TableTabs label="Choose the Ecosystem: " group="els-repository-switch" :labels="{ javascriptSwitch: 'JavaScript', javaSwitch: 'Java' }">
+
+<template #javascriptSwitch>
+
+| Where the other provider appears | What replaces it |
+| :-- | :-- |
+| A scoped registry line and a token in `.npmrc`, such as `@provider:registry=…` and `//registry.provider.example/:_authToken=…` | The `@els-js` registry and `_auth` lines from the library's page |
+| The provider's registry set as the default one in `.npmrc`, such as `registry=https://registry.provider.example/`, and its credentials | `registry=https://registry.npmjs.org/`, together with the `@els-js` registry and `_auth` lines from the library's page |
+| A version that only the provider publishes, such as `"package": "1.2.3-sp1"` | The `"npm:@els-js/package@>=version-tuxcare.1"` alias from the library's page |
+| An alias in `dependencies` or `devDependencies`: `"package": "npm:@provider/package@version"` | The `"npm:@els-js/package@>=version-tuxcare.1"` alias from the library's page |
+| Matching entries in `overrides`. Some providers write them as an object, `{ ".": "npm:…" }` | The ELS override, which is a plain string |
+| An extra package and a `postinstall` script that the provider's builds need | Nothing — ELS packages need no extra package and no install hook |
+| `package-lock.json`, which records the registry URL and the integrity hash of every package | A lockfile rebuilt against the TuxCare registry |
+
+Rebuild the lockfile and install:
+
+```text
+rm -rf node_modules package-lock.json && npm cache clean --force
+npm install
+```
+
+Then check that nothing still comes from the other provider. Replace `registry.provider.example` with the host of its registry:
+
+```text
+npm ls <package>
+grep "registry.provider.example" package-lock.json
+```
+
+`npm ls` must show the `@els-js` package, and `grep` must print nothing.
+
+Commit the new `package-lock.json` together with `package.json` and `.npmrc`.
+
+</template>
+
+<template #javaSwitch>
+
+| Where the other provider appears | What replaces it |
+| :-- | :-- |
+| A `repository` or `pluginRepository` entry for the provider in `pom.xml`, `settings.xml` or `build.gradle` | The TuxCare `els_java` repository from the library's page |
+| The provider's credentials in a `server` block of `settings.xml`, or in `gradle.properties` | The TuxCare credentials, in the same place |
+| The provider's versions on dependencies or on the parent POM | The TuxCare version of the same upstream release, exactly as the library's page shows it: `version-tuxcare.N` or `version.tuxcare.N` |
+| A changed group ID, where the provider publishes under its own | The upstream group ID |
+| A build plugin that the provider requires | Nothing — ELS artifacts are ordinary Maven artifacts |
+
+Then resolve again with the cached copies refreshed — `mvn -U clean install` for Maven, `gradle --refresh-dependencies` for Gradle — and delete the provider's artifacts from your local repository or build cache.
+
+</template>
+
+</TableTabs>
+
+:::tip
+If the other provider also patches packages in ecosystems that ELS does not cover, contact [sales@tuxcare.com](mailto:sales@tuxcare.com). With a SecureChain subscription, first remove the other provider's entries and put back the upstream package names and versions, then run `tuxcarectl harden` — see [TuxCare Pulse and the tuxcarectl CLI](/securechain/cli/).
+:::
 
 ## Related Pages
 

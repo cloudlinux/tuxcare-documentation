@@ -589,6 +589,7 @@ Follow the [TuxCare registry guide](https://sc.tuxcare.cloud/guide/registry) ins
   *Update npm:* `npm install -g npm@latest`
 * TuxCare registry token — contact [sales@tuxcare.com](mailto:sales@tuxcare.com)
 * To browse available artifacts, visit TuxCare [Nexus](https://nexus.repo.tuxcare.com/#browse/browse:els_js) and click Sign in in the top right corner. You may need to refresh the page after logging in.
+* Coming from another security-patch provider? Remove its entries from `.npmrc` and `package.json` first — see [Switching from Another Provider](/els-for-libraries/managing-els-repository/#switching-from-another-provider)
 
 </ELSPrerequisites>
 

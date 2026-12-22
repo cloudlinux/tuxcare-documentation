@@ -598,6 +598,7 @@ ELS for Spring® also patches transitive dependencies at no extra cost, includin
 * **Maven** or **Gradle** build tool installed
 * Nexus repository access credentials (username and password) — contact [sales@tuxcare.com](mailto:sales@tuxcare.com) 
 * To browse available artifacts, visit TuxCare [Nexus](https://nexus.repo.tuxcare.com/#browse/browse:els_java) and click Sign in in the top right corner. You may need to refresh the page after logging in.
+* Coming from another security-patch provider? Remove its entries from `pom.xml`, `settings.xml` or `build.gradle` first — see [Switching from Another Provider](/els-for-libraries/managing-els-repository/#switching-from-another-provider)
 
 </ELSPrerequisites>
 
