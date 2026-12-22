@@ -259,7 +259,7 @@ A proxy only caches and serves the packages that builds have actually requested 
 If your project installs patched packages from another security-patch provider, such as HeroDevs, Chainguard or Seal Security, remove that provider's entries before you install the TuxCare packages. The tables below list what to remove in each ecosystem, and what replaces it. Then follow the installation steps on the page of the library you use.
 
 :::warning
-Remove every entry. A single alias or pin left behind keeps installing the other provider's build, and nothing reports it: the package resolves under its usual name, so neither the install nor a dependency scan shows that the project is still on the other provider.
+Remove every entry. An override, a registry line or a lockfile left behind can keep installing the other provider's build under the package's usual name, so check the result after you install.
 :::
 
 <TableTabs label="Choose the Ecosystem: " group="els-repository-switch" :labels="{ javascriptSwitch: 'JavaScript', javaSwitch: 'Java', pythonSwitch: 'Python' }">
