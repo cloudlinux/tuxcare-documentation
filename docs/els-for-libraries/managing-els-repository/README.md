@@ -283,6 +283,15 @@ rm -rf node_modules package-lock.json && npm cache clean --force
 npm install
 ```
 
+Then check that nothing still comes from the other provider. Replace `registry.provider.example` with the host of its registry:
+
+```text
+npm ls <package>
+grep "registry.provider.example" package-lock.json
+```
+
+`npm ls` must show the `@els-js` package, and `grep` must print nothing.
+
 Commit the new `package-lock.json` together with `package.json` and `.npmrc`.
 
 </template>
