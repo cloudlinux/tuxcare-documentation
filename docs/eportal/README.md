@@ -699,6 +699,21 @@ Installing ePortal's OS dependencies (for example, the Nginx web server) may add
 
 You can set configuration in [ePortal config file](#config-files).
 
+### Turn off HTTP Basic sign-in
+
+**With `AUTH_BASIC_AUTH_ALLOWED` off, ePortal refuses a user's name and password sent as HTTP Basic credentials, in the admin UI and in the API.** The admin UI redirects such a request to the login page, and the API answers `401`. Use it on a site whose policy forbids HTTP Basic authentication. The setting is on by default. To change it, open the **Configure › System › Configuration** page and find it under **Sign-in**.
+
+These callers still sign in with HTTP Basic sign-in off:
+
+| Caller | Credential | Where |
+|---|---|---|
+| A user in a browser | the login form, LDAP, SSO (OIDC) or WebSEAL | the admin UI and the API |
+| A script | an [API key](#api-keys-management) | the API |
+| A KernelCare agent | its server ID | the patch downloads |
+| Another ePortal node | the replication shared key | replication |
+
+Before you turn it off, move scripts that send a name and password to API keys, as described in [Signing in](/eportal-api/#signing-in) on the API page. A session that a Basic sign-in opened earlier lasts until it expires.
+
 ## Managing Users
 
 You can manage portal using `kc.eportal user` utility:
