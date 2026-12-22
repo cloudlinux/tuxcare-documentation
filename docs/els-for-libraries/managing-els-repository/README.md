@@ -269,6 +269,8 @@ Remove every entry. An override, a registry line or a lockfile left behind can k
 | Where the other provider appears | What replaces it |
 | :-- | :-- |
 | A scoped registry line and a token in `.npmrc`, such as `@provider:registry=…` and `//registry.provider.example/:_authToken=…` | The `@els-js` registry and `_auth` lines from the library's page |
+| The provider's registry set as the default one in `.npmrc`, such as `registry=https://registry.provider.example/`, and its credentials | `registry=https://registry.npmjs.org/`, together with the `@els-js` registry and `_auth` lines from the library's page |
+| A version that only the provider publishes, such as `"package": "1.2.3-sp1"` | The `"npm:@els-js/package@>=version-tuxcare.1"` alias from the library's page |
 | An alias in `dependencies` or `devDependencies`: `"package": "npm:@provider/package@version"` | The `"npm:@els-js/package@>=version-tuxcare.1"` alias from the library's page |
 | Matching entries in `overrides`. Some providers write them as an object, `{ ".": "npm:…" }` | The ELS override, which is a plain string |
 | An extra package and a `postinstall` script that the provider's builds need | Nothing — ELS packages need no extra package and no install hook |
