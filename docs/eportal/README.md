@@ -1886,21 +1886,110 @@ Example logrotate config:
 
 ## Nagios & Zabbix support
 
-KernelCare.ePortal since version 1.2 supports server monitoring similar to
-[Nagios](/kc-agent-monitoring/#nagios-plugin)
-& [Zabbix](/kc-agent-monitoring/#zabbix-template) monitoring.
+ePortal reports the patch status of every server registered with a key, in a format Nagios and Zabbix can read. Point the `check_kcare` plugin at your ePortal, or query the endpoint yourself.
 
-You can curl the API directly to receive the information:
+### Monitoring endpoint
+
+The endpoint takes a registration key and needs no login: the key is the credential.
 
 ```text
-https://yourserver/admin/api/kcare/nagios/KCAREKEY
+GET https://eportal.example.com/admin/api/kcare/nagios/<key>
 ```
 
-or you can use [https://patches.kernelcare.com/downloads/nagios/check_kcare](https://patches.kernelcare.com/downloads/nagios/check_kcare) script by modifying KEY_KCARE_NAGIOS_ENDPOINT in it to point to your server (change [https://cln.cloudlinux.com/clweb](https://cln.cloudlinux.com/clweb) (link to old UI) or [https://cln.cloudlinux.com/console/auth/login](https://cln.cloudlinux.com/console/auth/login) (link to new UI) with [https://yourserver/admin](https://yourserver/admin) ).
+The answer is plain text. Its first line holds one count per status:
+
+```text
+uptodate=282;outofdate=0;unsupported=0;inactive=0
+```
+
+If any server is not up to date, the first line opens with a summary of the most urgent status, and one line per such server follows. Out of date comes first, then inactive, then unsupported. For example:
+
+```text
+2 machines are INACTIVE!|uptodate=282;outofdate=0;unsupported=1;inactive=2
+web-01.example.com (192.0.2.15) is INACTIVE
+web-02.example.com (192.0.2.16) is INACTIVE
+db-01.example.com (192.0.2.21) is UNSUPPORTED
+```
+
+| Count | Servers it counts |
+|---|---|
+| `uptodate` | On the newest patch level the key's feed has for their kernel. A server one level behind also counts if it checked in during the last 12 hours. |
+| `outofdate` | On an older patch level, with a check-in during the last 2 days. |
+| `inactive` | On an older patch level, with no check-in for more than 2 days. |
+| `unsupported` | On a kernel the key's feed has no enabled patches for. |
+
+For an unknown key, the answer is `Registration token not found`.
+
+### check_kcare plugin
+
+`check_kcare` is a Nagios plugin that reads the monitoring endpoint and turns the counts into a Nagios status. To install it:
+
+1. Download [check_kcare](https://patches.kernelcare.com/downloads/nagios/check_kcare) into your Nagios plugins directory, for example `/usr/lib/nagios/plugins/`.
+2. Run it with `python3`. The plugin is a Python script, and its first line calls a `python` command that many current distributions don't have.
+3. Set `KEY_KCARE_NAGIOS_ENDPOINT` to your ePortal's endpoint, with the trailing slash. The plugin appends the key to it. Without the variable, the plugin queries `cln.cloudlinux.com`, not your ePortal.
+
+For example, a Nagios command that checks the servers of the key passed as its first argument:
+
+```text
+define command {
+    command_name    check_kcare
+    command_line    /usr/bin/env KEY_KCARE_NAGIOS_ENDPOINT=https://eportal.example.com/admin/api/kcare/nagios/ python3 /usr/lib/nagios/plugins/check_kcare -k $ARG1$
+}
+```
+
+The plugin takes these options:
+
+* `-k`, `--key <key>`: the registration key whose servers to check.
+* `-c`, `--critical <list>`: the statuses that make the check CRITICAL, comma-separated. `o` is out of date, `i` inactive, `u` unsupported kernel. Default: `o`.
+* `-w`, `--warn <list>`: the statuses that make the check WARNING, with the same letters. Default: `i,u`. The plugin reads them only when it finds no CRITICAL status.
+* `-z`, `--zabbix`: Zabbix output, described below.
+
+The plugin exits with the Nagios status code: `0` OK, `1` WARNING, `2` CRITICAL, `3` UNKNOWN. UNKNOWN means the plugin could not read a status: an HTTP or network error, an empty or unexpected answer, or an unknown key (`Invalid credentials`). A `-k` with no value exits with `2`, CRITICAL.
+
+The plugin's output is a summary, such as `All 282 servers are up to date`, then `|` and the counts as performance data. To see which servers the counts cover, query the [monitoring endpoint](#monitoring-endpoint).
+
+To use the plugin with Zabbix, run it with `-z`. The first line of the output is then the status: `OK`, `Warning`, `Error` or `Unknown`. The summary follows on the next line.
 
 :::tip Note
-Access using `PARTNER_LOGIN/TOKEN` is not supported by KernelCare.ePortal
+`check_kcare -l <login> -p <token>` checks a partner account on CLN. ePortal does not support it: use `-k` with a registration key.
 :::
+
+### Zabbix
+
+Zabbix runs `check_kcare` as an external check. These steps work on Zabbix 7.0 and 8.0:
+
+1. On the Zabbix server, download `check_kcare` to `/usr/lib/nagios/plugins/`, as [above](#checkkcare-plugin).
+2. Create the script `/usr/lib/zabbix/externalscripts/check_kcare`, with your ePortal's address in it. If `ExternalScripts` in `zabbix_server.conf` names another directory, put the script there.
+
+   ```sh
+   #!/bin/sh
+   export KEY_KCARE_NAGIOS_ENDPOINT=https://eportal.example.com/admin/api/kcare/nagios/
+   exec python3 /usr/lib/nagios/plugins/check_kcare "$@"
+   ```
+
+3. Make the script executable:
+
+   ```sh
+   chmod 755 /usr/lib/zabbix/externalscripts/check_kcare
+   ```
+
+4. Add an item to a host in Zabbix:
+   * **Type**: External check
+   * **Key**: `check_kcare["-z","-k","<key>"]`, with your registration key
+   * **Type of information**: Text
+5. Add a trigger for each status you want to hear about. `<host>` is the host that has the item:
+
+   ```text
+   find(/<host>/check_kcare["-z","-k","<key>"],,"regexp","^Error")=1
+   find(/<host>/check_kcare["-z","-k","<key>"],,"regexp","^Warning")=1
+   find(/<host>/check_kcare["-z","-k","<key>"],,"regexp","^Unknown")=1
+   ```
+
+:::warning Warning
+Don't put the downloaded plugin itself in the external scripts directory. On a server without a `python` command it can't start: the item stores an error message, and none of these triggers fires.
+:::
+
+The `kcare_zabbix_template.xml` file published next to the plugin is a Zabbix 2.0 export. Zabbix 7.0 and 8.0 refuse to import it.
 
 ## Usage reports
 

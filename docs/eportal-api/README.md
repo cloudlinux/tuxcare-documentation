@@ -174,7 +174,7 @@ CM products. Take note, you need a host IP, a hostname or a server_id to delete 
 It can be more convenient to use on of:
 
 * if you have an access to a host (it is alive) it's a way more simpler to call `kcarectl --unregister` to delete the host.
-* if host is already destroyed you can consider using bulk [inactive server cleanup](#clean-inactive-servers).
+* if host is already destroyed you can consider removing inactive servers in bulk: [by check-in age through the API](#bulk-unregister-hosts), or [on the ePortal host](/eportal/#clean-inactive-servers).
 
 ## Bulk unregister hosts
 
