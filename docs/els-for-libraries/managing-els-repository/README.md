@@ -262,7 +262,7 @@ If your project installs patched packages from another security-patch provider, 
 Remove every entry. An override, a registry line or a lockfile left behind can keep installing the other provider's build under the package's usual name, so check the result after you install.
 :::
 
-<TableTabs label="Choose the Ecosystem: " group="els-repository-switch" :labels="{ javascriptSwitch: 'JavaScript', javaSwitch: 'Java', pythonSwitch: 'Python' }">
+<TableTabs label="Choose the Ecosystem: " group="els-repository-switch" :labels="{ javascriptSwitch: 'JavaScript', javaSwitch: 'Java' }">
 
 <template #javascriptSwitch>
 
@@ -307,18 +307,6 @@ Commit the new `package-lock.json` together with `package.json` and `.npmrc`.
 | A build plugin that the provider requires | Nothing — ELS artifacts are ordinary Maven artifacts |
 
 Then resolve again with the cached copies refreshed — `mvn -U clean install` for Maven, `gradle --refresh-dependencies` for Gradle — and delete the provider's artifacts from your local repository or build cache.
-
-</template>
-
-<template #pythonSwitch>
-
-| Where the other provider appears | What replaces it |
-| :-- | :-- |
-| An `index-url` or `extra-index-url` for the provider in `pip.conf`, `pip.ini`, `requirements.txt` or `pyproject.toml`, often with the token inside the URL | The TuxCare `els_python` index from the library's page |
-| Pins to versions only that provider publishes, in `requirements.txt`, a constraints file or `pyproject.toml` | The TuxCare version of the same upstream release, `version.postN+tuxcare` |
-| A lockfile that records the provider's index and its hashes, such as `poetry.lock`, `uv.lock` or a compiled `requirements.txt` | The same file, regenerated against the TuxCare index |
-
-Then reinstall into a clean virtual environment, so that no package from the other provider's index survives the switch.
 
 </template>
 
