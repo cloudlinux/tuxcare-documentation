@@ -325,7 +325,7 @@ Then reinstall into a clean virtual environment, so that no package from the oth
 </TableTabs>
 
 :::tip
-If the other provider also patches packages in ecosystems that ELS does not cover, contact [sales@tuxcare.com](mailto:sales@tuxcare.com). With a SecureChain subscription the move runs through the `tuxcarectl` CLI instead — see [TuxCare Pulse and the tuxcarectl CLI](/securechain/cli/).
+If the other provider also patches packages in ecosystems that ELS does not cover, contact [sales@tuxcare.com](mailto:sales@tuxcare.com). With a SecureChain subscription, first remove the other provider's entries and put back the upstream package names and versions, then run `tuxcarectl harden` — see [TuxCare Pulse and the tuxcarectl CLI](/securechain/cli/).
 :::
 
 ## Related Pages
