@@ -10,6 +10,7 @@ This product ships MySQL Community Server only. Percona Server is patched separa
 | :-----------------------------------------------------: | :----------: | :--------: | :-----------: |
 | EL 7 (CentOS, CloudLinux, Oracle Linux, etc.)          | RPM          | 7.x        | 8.0           |
 | EL 8 (AlmaLinux, CloudLinux, RHEL, etc.)               | RPM          | 8.x        | 8.0           |
+| EL 9                                                    | RPM          | 9.x        | 8.0           |
 | Ubuntu                                                  | DEB          | 22.04      | 8.0           |
 | Ubuntu                                                  | DEB          | 24.04      | 8.0           |
 
@@ -55,8 +56,8 @@ This product ships MySQL Community Server only. Percona Server is patched separa
 
 <WhatsNext hide-title>
 
-* ![](/images/eye.webp) [CVE Tracker](https://tuxcare.com/cve-tracker/?product=EL+7&product=EL+8&product=Ubuntu+22.04&product=Ubuntu+24.04&component=mysql) — Track vulnerability fixes and updates
-* ![](/images/shield.webp) [Available fixes](https://tuxcare.com/cve-tracker/fixes?product=EL+7&product=EL+8&product=Ubuntu+22.04&product=Ubuntu+24.04&q=mysql) — Patched versions and changelogs
+* ![](/images/eye.webp) [CVE Tracker](https://tuxcare.com/cve-tracker/?product=EL+7&product=EL+8&product=EL+9&product=Ubuntu+22.04&product=Ubuntu+24.04&component=mysql) — Track vulnerability fixes and updates
+* ![](/images/shield.webp) [Available fixes](https://tuxcare.com/cve-tracker/fixes?product=EL+7&product=EL+8&product=EL+9&product=Ubuntu+22.04&product=Ubuntu+24.04&q=mysql) — Patched versions and changelogs
 * ![](/images/clipboard-notes.webp) [Supported components](https://tuxcare.com/cve-tracker/technologies/) — Full list of product parts covered by ELS
 
 </WhatsNext>
