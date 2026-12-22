@@ -40,6 +40,60 @@
 
 </ELSSteps>
 
+### Switching from the Red Hat ELS Add-On
+
+To move a RHEL 7.9 server from the Red Hat Extended Life Cycle Support (ELS) Add-On to TuxCare ELS, disable the Red Hat ELS repository, then install TuxCare ELS as usual.
+
+<ELSSteps>
+
+1. Disable the Red Hat ELS repository
+
+   ```
+   subscription-manager repos --disable=rhel-7-server-els-rpms
+   ```
+
+   If the repository stays enabled, `yum` takes each package from whichever repository has the higher version, and some packages keep coming from Red Hat.
+
+2. Download the install script
+
+   ```
+   wget https://repo.tuxcare.com/rhel7-els/install-rhel7-els-repo.sh
+   ```
+
+3. Run with your license key
+
+   ```
+   sh install-rhel7-els-repo.sh --license-key XXXXXXXX
+   ```
+
+4. Verify that the TuxCare repository is available
+
+   ```
+   yum info els-define
+   ```
+
+   The command returns information about the `els-define` package.
+
+5. Install updates from the TuxCare repository
+
+   ```
+   yum upgrade
+   ```
+
+</ELSSteps>
+
+::: warning
+Red Hat ELS packages that are already installed and are newer than the TuxCare builds stay on the server until TuxCare releases a higher version.
+:::
+
+#### Rolling back
+
+```
+sh install-rhel7-els-repo.sh --delete
+```
+
+The command releases the server registration and removes the TuxCare repository. Packages that are already installed stay on the server.
+
 ## What's Next?
 
 <WhatsNext hide-title>
