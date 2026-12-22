@@ -57,7 +57,7 @@ As far as other requirements concerned, we have tested the following configurati
 If you are installing for the first time, please confirm with our sales engineering team at [sales@tuxcare.com](mailto:sales@tuxcare.com) **BEFORE** trying the installation via the documentation below. Please note that support tickets resulting from not following this recommendation will not be accepted.
 :::
 
-ePortal is compatible with 64-bit versions of EL7/8/9 based distros like CentOS 7/8, AlmaLinux 8/9/10, Ubuntu 20.04/22.04/24.04 and Debian 11/12/13
+ePortal is compatible with 64-bit versions of EL7/8/9 based distros like CentOS 7/8, AlmaLinux 8/9/10, Ubuntu 20.04/22.04/24.04/26.04 and Debian 11/12/13
 
 ## Automated Installation Script
 
@@ -74,7 +74,7 @@ The installer script supports the following distributions:
 
 **Debian-based:**
 * Debian 11, 12, 13
-* Ubuntu 20.04, 22.04, 24.04
+* Ubuntu 20.04, 22.04, 24.04, 26.04
 
 ### Main Features
 
@@ -237,6 +237,26 @@ Install ePortal:
 # apt update && apt install -y --no-install-recommends kcare-eportal
 ```
 
+### Ubuntu 26.04
+
+Setup ePortal repo:
+
+```text
+# apt update && apt install -y --no-install-recommends curl ca-certificates
+
+# curl https://repo.cloudlinux.com/kernelcare/kernelcare.gpg -o /usr/share/keyrings/kcare-eportal.gpg
+
+# cat > /etc/apt/sources.list.d/kcare-eportal.list <<EOL
+deb [signed-by=/usr/share/keyrings/kcare-eportal.gpg] https://repo.cloudlinux.com/kcare-eportal/26.04 resolute main
+EOL
+```
+
+Install ePortal:
+
+```text
+# apt update && apt install -y --no-install-recommends kcare-eportal
+```
+
 ### Debian 11
 
 ```text
@@ -293,6 +313,8 @@ Install ePortal:
 
 ### Docker image
 
+ePortal runs from the `kernelcare/eportal` image, configured by environment variables and a data volume.
+
 :::tip Note
 For production deployments, use the `-d` flag (detached mode) to run the container in the background. For interactive testing or debugging, you can use `-it` flags instead.
 :::
@@ -317,49 +339,59 @@ or mount:
 docker run -d --rm --network=host \
     -v /var/lib/eportal/data:/var/lib/eportal/data/ \
     kernelcare/eportal:latest
-````
-
-run with unprevileged user:
-
-**WARNING**: Volume or mount should be provided, and the owner of the host folder
-should be equal to the UID that is used with ```--user``` option.
-```--network=host``` option can't be used in this mode.
-
-```text
-docker run -d --rm \
-    -v /var/lib/eportal/data:/var/lib/eportal/data/ \
-    --user <uid of user> kernelcare/eportal:latest
 ```
 
-The ePortal image uses several environment variables which are useful for the advanced configuration
+To create the first admin user, run `kc.eportal` in the running container. `-p -` reads the password from stdin, so it stays out of `ps` and the shell history. At a terminal, type the password at the prompt, which doesn't echo it:
 
-| Environment variable                     | Description                                                                          | Default value |
-| ---------------------------------------- | ------------------------------------------------------------------------------------ | ------------- |
-| EPORTAL_SERVER_STATS_PERIOD              | timeout in seconds when eportal send usage statistics                                | 1 day         |
-| EPORTAL_AUTO_UPDATE_PERIOD               | timeout in seconds when eportal tries to pull updates                                | 10 min        |
-| EPORTAL_LIMIT_PATCHSETS                  | process at most N latest patchsets from patchserver                                  | None (all)    |
-| EPORTAL_PROXY                            | proxy connection string                                                              | unset         |
-| EPORTAL_REDUCED_REPORT                   | do not send detailed stats to patchserver                                            | False         |
-| EPORTAL_NODE_URL                         | this node URL (replication setup)                                                    | unset         |
-| EPORTAL_LEADER_URL                       | leader node URL (replication setup)                                                  | unset         |
-| EPORTAL_REPLICATION_SHARED_KEY           | shared secret for replicas (replication setup)                                       | unset         |
-| EPORTAL_REPLICATION_CHECK_CERT           | whether to check node certificate                                                    | True          |
-| EPORTAL_REPLICATION_CLEAN_AGE            | replication log retention period in seconds                                          | 7 days        |
-| EPORTAL_REPLICATION_CLEAN_AGGRESSIVE_AGE | retention period for aggressive policy                                               | 1 hour        |
-| EPORTAL_REPLICATION_STANDBY              | passive mode for node (only receiving changes)                                       | False         |
-| EPORTAL_CACHE_MODE                       | pass patch request directly to patchserver without preliminary downloading patchsets | False         |
-| EPORTAL_PATCH_SOURCE_URL                 | patch source                                                                         | https://downloads.kernelcare.com/patch-download/ |
-| EPORTAL_PATCH_SOURCE_USER                | patch source user, if set, will overwrite patch source configuration in UI           | unset         |
-| EPORTAL_PATCH_SOURCE_PASSWORD            | patch source password                                                                | unset         |
-| EPORTAL_BUNITS                           | enable business units feature (multi tenancy)                                        | False         |
-| EPORTAL_BUNITS_LOGIN_SELECTOR            | allows to select business unit when logging in                                       | False         |
-| EPORTAL_RADAR_PROXY_ENABLE               | enable TuxCare RADAR proxying                                                        | False         |
-| EPORTAL_RADAR_PROXY_BASEURL              | TuxCare RADAR URL                                                                    | https://radar.tuxcare.com |
-| EPORTAL_SEND_CHECKIN_PERIOD              | servers check-ins report period in seconds                                           | 1 day         |
-| EPORTAL_ENABLE_ERROR_REPORTING           | send application errors to the patchserver                                           | False         |
+```text
+docker exec -it <container-id> kc.eportal -a admin -p -
+```
 
+In a script, pipe the password in as one line:
 
-For example, if you need to send reduced stats:
+```text
+printf '%s\n' "$ADMIN_PASSWORD" | docker exec -i <container-id> kc.eportal -a admin -p -
+```
+
+#### Users the container runs as
+
+**Started as root, as in the examples above, ePortal's Python processes run as the owner of the data directory.** That is `nginx` for the image's own directory and for a new named volume, and root for a root-owned host mount.
+
+* uwsgi's main process, its HTTP router and nginx's main process stay root. The nginx workers run as `nginx` whoever owns the directory.
+* Each start gives the owner any file under the data directory that root owns, such as files an earlier image created. It logs a warning for a file it can't change. On a large `resources/` directory this takes a few seconds.
+
+**To run as another user, pass `--user` with that user's uid and gid.** The image has nothing world-writable, and nginx writes nothing into it, so any uid and group work.
+
+* Mount a volume or a host folder owned by that uid.
+* `--network=host` can't be used in this mode.
+* Give the group too, `--user <uid>:<gid of the host folder>`. Docker runs a bare `--user <uid>` in group 0, which can't read a file in the folder's group, such as a mounted config file.
+
+```text
+docker run -d --rm -p 80:80 --sysctl net.unix.max_dgram_qlen=512 \
+    -v /var/lib/eportal/data:/var/lib/eportal/data/ \
+    --user <uid>:<gid> kernelcare/eportal:latest
+```
+
+**nginx's configuration is rendered at each start, into `/tmp/eportal-nginx`.** The folder is made afresh, owned by the user the container runs as. nginx keeps its pid file and temporary files there and logs to the container's output. To apply a setting that the nginx configuration carries, restart the container.
+
+#### The check-in socket's queue
+
+**Off the host network, start the container with `--sysctl net.unix.max_dgram_qlen=512`.** That covers `-p 80:80` and `--user`. nginx hands each agent check-in to ePortal through a Unix socket, and drops a check-in without logging it when the socket's queue is full. A container's own network namespace starts with a queue of 10.
+
+* With `--network=host`, the host's value applies, and Docker refuses a `net.*` sysctl. systemd sets 512 on the host. On a host without systemd, set it with `sysctl -w net.unix.max_dgram_qlen=512`, keep it in `/etc/sysctl.d/`, and restart the container.
+* In a compose file, set `sysctls: [net.unix.max_dgram_qlen=512]` on the ePortal service.
+* A start with a queue under 512 logs `the check-in socket queues only <N> lines`.
+
+#### Environment variables
+
+**Every setting the image doesn't fix is set by a variable named `EPORTAL_` and the setting's name.** For example, `EPORTAL_REDUCED_REPORT` sets `REDUCED_REPORT`. A file mounted at `/etc/eportal/config` sets any setting, and overrides a variable.
+
+* A variable that names no setting, or a setting that no variable sets, such as `EPORTAL_BASE_DIR`, is logged as a warning at start.
+* The patch source is taken whole, and only with `EPORTAL_PATCH_SOURCE_USER`. Its URL or password set without the user sets nothing and is logged as a warning, by name, never by value.
+* A boolean accepts `1`, `y`, `yes`, `t`, `true`, `on` and `0`, `n`, `no`, `f`, `false`, `off`, in any case. A list is comma-separated.
+* A value its setting refuses aborts the start and names the variable, so a typo can't leave a setting at its default. An unset, empty or blank variable keeps the default.
+
+For example, to send reduced stats:
 
 ```text
 docker run -d --rm --network=host \
@@ -368,15 +400,150 @@ docker run -d --rm --network=host \
     kernelcare/eportal:latest
 ```
 
-Users management command should be executed in the running container. For example, to create an admin user:
+The variables an operator may tune:
+
+| Variable | Description | Default |
+|---|---|---|
+| `EPORTAL_SERVER_STATS_PERIOD` | Seconds between usage statistics reports to the patch source. 0 sends none. | 1 day |
+| `EPORTAL_AUTO_UPDATE_PERIOD` | Seconds between automatic updates from the patch source. 0 turns them off. | 10 min |
+| `EPORTAL_LIMIT_PATCHSETS` | Fetch only the N newest patchsets the patch source offers a channel. 0 fetches them all. | None (all) |
+| `EPORTAL_LIMIT_LOCAL_PATCHSETS` | Keep at most N archive-deployed patchsets per feed (negative is an error). | None (all) |
+| `EPORTAL_PROXY` | Proxy connection string for ePortal's outbound requests (patch source, OIDC sign-in, reports, doctor upload, agents' proxied requests). HTTP(S)_PROXY overrides it, and replication never uses it. | unset |
+| `EPORTAL_REDUCED_REPORT` | Do not send detailed stats to patchserver, nor forward agents' /upload/ and /kcarectl-trace requests or their reboot reports. | False |
+| `EPORTAL_NODE_URL` | This node URL (replication setup). | unset |
+| `EPORTAL_LEADER_URL` | Leader node URL (replication setup). | unset |
+| `EPORTAL_REPLICATION_SHARED_KEY` | Shared secret for replicas (replication setup): the same on every node, and at least 16 bytes, or the node does not start. `python3 -c 'import os; print(os.urandom(30).hex())'` prints one. | unset |
+| `EPORTAL_REPLICATION_CHECK_CERT` | Whether to check node certificate. | True |
+| `EPORTAL_REPLICATION_PROXY` | Proxy connection string for reaching the other nodes. Unset falls back to the http_proxy/https_proxy environment (EPORTAL_PROXY is the patch source's route and never applies here). | unset |
+| `EPORTAL_REPLICATION_CLEAN_AGE` | Replication log retention period in seconds. Check-ins go already after EPORTAL_REPLICATION_CLEAN_AGGRESSIVE_AGE. | 7 days |
+| `EPORTAL_REPLICATION_CLEAN_AGGRESSIVE_AGE` | Retention period for aggressive policy. | 1 hour |
+| `EPORTAL_REPLICATION_STANDBY` | Passive mode for node (only receiving changes). | False |
+| `EPORTAL_CACHE_MODE` | Pass patch request directly to patchserver without preliminary downloading patchsets. | on for PostgreSQL, else off |
+| `EPORTAL_PATCH_SOURCE_URL` | Patch source, taken with EPORTAL_PATCH_SOURCE_USER. | https://downloads.kernelcare.com/patch-download/ |
+| `EPORTAL_PATCH_SOURCE_USER` | Patch source user, if set, will overwrite patch source configuration in UI. | unset |
+| `EPORTAL_PATCH_SOURCE_PASSWORD` | Patch source password, taken with EPORTAL_PATCH_SOURCE_USER. | unset |
+| `EPORTAL_AUTH_RESTRICTED_ARCHIVES` | Require a credential to download a patchset archive from /patch-download/ (prefer an X-Api-Key for automated callers: basic auth also opens a session, which is audited and replicated per request). | True |
+| `EPORTAL_AUTH_SESSION_PROTECTION_STRONG` | Log a session out when the client IP or User-Agent changes, whatever EPORTAL_AUTH_REFRESH_SESSION is. Relax it only for admins behind a VPN/NAT that rotates their source IP. Otherwise a stolen session cookie works from anywhere. | True |
+| `EPORTAL_BUNITS` | Enable business units feature (multi tenancy). | False |
+| `EPORTAL_BUNITS_LOGIN_SELECTOR` | Allows to select business unit when logging in. | False |
+| `EPORTAL_RADAR_PROXY_ENABLE` | Enable TuxCare RADAR proxying. | False |
+| `EPORTAL_RADAR_PROXY_BASEURL` | TuxCare RADAR URL. | https://radar.tuxcare.com |
+| `EPORTAL_SEND_CHECKIN_PERIOD` | Servers check-ins report period in seconds. | 1 day |
+| `EPORTAL_SEND_CHECKIN_PLAINTEXT` | Send raw server_id / remote_ip / node in check-in reports instead of hashing them. | False |
+| `EPORTAL_ENABLE_ERROR_REPORTING` | Send application errors to the patchserver. | False |
+| `EPORTAL_USE_BROWSER_TIMEZONE_FOR_UI` | Render admin UI timestamps in the browser's timezone, not UTC. | False |
+| `EPORTAL_USE_SERVER_TIMEZONE_FOR_API` | Return public-API datetimes in the server's timezone, not UTC. | False |
+| `EPORTAL_SERVER_SILENT_AFTER_DAYS` | Days without a check-in that make a server silent on the servers list, its detail page, the health monitor and the feeds dashboard, 1 to 365. | 30 |
+| `EPORTAL_SQLITE_DISABLE_FK` | Stop enforcing the declared foreign keys on SQLite (only the patch-data database declares any). Their checks and cascades stop. It is meant for getting a node working again when enforcement refuses its writes. | False |
+| `EPORTAL_DATABASE_URI` | The main database, e.g. `postgresql://<user>:<password>@<host>:5432/<database>`. Shows in `docker inspect`, so for one holding a password prefer a mounted `/etc/eportal/config` or EPORTAL_DATABASE_URI_FILE (below). | a SQLite file in the data dir |
+| `EPORTAL_PATCHES_DATA_DATABASE_URI` | The patch-data database. In PostgreSQL mode the same URI as EPORTAL_DATABASE_URI, so leave it unset there. | EPORTAL_DATABASE_URI when that names PostgreSQL, a SQLite file in the data dir otherwise |
+| `EPORTAL_DATABASE_POOL_SIZE` | PostgreSQL only: connections a process keeps per database. | 5 |
+| `EPORTAL_DATABASE_POOL_MAX_OVERFLOW` | PostgreSQL only: connections a process may open past the pool in a burst. | 0 |
+| `EPORTAL_DATABASE_POOL_TIMEOUT` | PostgreSQL only: seconds a thread waits for a connection at the cap before failing. | 10 |
+| `EPORTAL_DATABASE_CONNECT_TIMEOUT` | PostgreSQL only: seconds to reach the server. | 10 |
+| `EPORTAL_POSTGRES_STATEMENT_TIMEOUT` | PostgreSQL only: seconds a statement may run, lock waits included. 0 leaves the server's own value. | 60 |
+| `EPORTAL_POSTGRES_IDLE_IN_TRANSACTION_TIMEOUT` | PostgreSQL only: seconds a transaction may sit idle between statements. 0 leaves the server's own value. | 60 |
+| `EPORTAL_DATABASE_CA_BUNDLE` | PostgreSQL only: CA file verifying the server's certificate (a URI naming no `sslmode` connects with `verify-full`). | the system bundle |
+| `EPORTAL_SETTINGS_ENCRYPTION_KEY` | The key the stored settings' secrets are encrypted with: `kc.eportal settings genkey` prints one. The same on every node, and back it up apart from the database, as they cannot be read without it. | unset: stored in plain text |
+| `EPORTAL_LOGGING_LEVEL` | Log level, by name (`debug`, `info`, `warning`...) in any case, or by number. | INFO |
+| `EPORTAL_PATCHSERVER_URL` | The ePortal URL the UI's agent set-up instructions show. Unset, the URL the page was requested on. | unset |
+| `EPORTAL_CA_BUNDLE` | CA file verifying every outgoing TLS connection (mount it in). | the system bundle |
+| `EPORTAL_CLIENT_CERTIFICATE` | Client certificate (PEM, mount it in) sent to the patch source and patchserver in place of basic auth. | unset |
+| `EPORTAL_USE_CERTIFI` | Verify TLS with certifi's bundle rather than the system's. | False |
+| `EPORTAL_PUSH_METRICS` | Send StatsD metrics. | False |
+| `EPORTAL_ALLOWED_HOSTS` | Comma-separated host names the UI answers, with no port: the image's nginx passes the host alone, whatever port is published. Any other gets a 400. | unset (any host) |
+| `EPORTAL_API_AUTH_HEADER` | Header carrying a public-API key. | X-Api-Key |
+| `EPORTAL_AUTH_PASSWORD_MIN_LENGTH` | Shortest password a local user may set. | 10 |
+| `EPORTAL_AUTH_SESSION_LIFETIME` | Seconds an admin UI session lasts (31 days if unset): with EPORTAL_AUTH_REFRESH_SESSION on, each request renews it. Off, it counts from the session's last change, such as sign-in, and also ends when the browser closes. | unset |
+| `EPORTAL_AUTH_REFRESH_SESSION` | Expire a session after EPORTAL_AUTH_SESSION_LIFETIME of inactivity rather than that long after login. | False |
+| `EPORTAL_AUTH_RESTRICTED_INDEX` | Require a login for the patch index pages. | True |
+| `EPORTAL_AUTH_BASIC_AUTH_ALLOWED` | Sign a user in from HTTP Basic credentials (`curl -u`). `false` leaves the login form, LDAP, SSO, WebSEAL and API keys, and agents and replication peers still pass. | True |
+| `EPORTAL_WTF_CSRF_ENABLED` | Check CSRF tokens on form posts. On by default, and dangerous to turn off: another site could then post forms as a signed-in admin. | True |
+| `EPORTAL_WTF_CSRF_SSL_STRICT` | Over HTTPS, also require a matching Referer on form posts. | False |
+| `EPORTAL_CLEAN_INACTIVE_SERVERS_PERIOD` | Seconds between inactive-server cleanups. Unset never runs it. | unset |
+| `EPORTAL_CLEAN_INACTIVE_SERVERS_AFTER_DAYS` | Days without a check-in after which the inactive-server cleanup deletes a server, 1 to 365. | 30 |
+| `EPORTAL_CHECKIN_QUEUE_TIMEOUT` | Seconds a check-in batch waits before it is written. Raised toward minutes, it eats into the check-in report's fixed 5-minute late-commit window (`CHECKIN_LATE_COMMIT_WINDOW`), and a batch written later than that is left out of the report. | 5 |
+| `EPORTAL_COUNT_CHECKIN_PROCESSING` | Log a running count of the check-ins received. | True |
+| `EPORTAL_REBOOTS_EXTENDED_STATS` | Count every agent reboot, not only an anomalous one. | False |
+| `EPORTAL_REBOOTS_QUEUE_MAX_BATCH_SIZE` | Largest batch of reboot records written at once. | 200 |
+| `EPORTAL_REBOOTS_QUEUE_TIMEOUT` | Seconds a reboot-record batch waits before it is written. | 60 |
+| `EPORTAL_REGISTRATION_TOKEN_INCLUDES_KEY` | Embed the license key in agent registration tokens. | False |
+| `EPORTAL_REGISTRATION_TOKEN_TTL_HOURS` | Hours an agent registration token is valid. A fraction such as `0.5` is taken. | 48 |
+| `EPORTAL_RESTORE_REGISTRATIONS_FROM_TOKEN` | Re-register a server unknown here from its check-in's token. | False |
+| `EPORTAL_RESTORE_REGISTRATIONS_MIN_TOKEN_AGE` | Seconds old a token must be before it restores a registration. | 1 hour |
+| `EPORTAL_PATCH_STATUS_RECONCILE_PERIOD` | Seconds between Patch Status reconciliations. 0 turns them off, leaving Patch Status stale. | 5 min |
+| `EPORTAL_RECONCILE_PATCHES_PERIOD` | Seconds between a follower's reload of its leader's patch deploy status and first-enable dates. | 10 min |
+| `EPORTAL_OIDC_AUTH_URL` | OIDC provider's authorization endpoint. | unset |
+| `EPORTAL_OIDC_TOKEN_URL` | OIDC provider's token endpoint. | unset |
+| `EPORTAL_OIDC_USERINFO_URL` | OIDC provider's userinfo endpoint. | unset |
+| `EPORTAL_OIDC_LOGOUT_URL` | OIDC provider's logout endpoint. | unset |
+| `EPORTAL_OIDC_CLIENT_ID` | OIDC client id. Set, it turns OIDC sign-in on. | unset |
+| `EPORTAL_OIDC_CLIENT_SECRET` | OIDC client secret. Visible in `docker inspect`, as every secret set through a variable is (below). | unset |
+| `EPORTAL_WEBSEAL_AUTH` | Sign users in from the WebSEAL header, creating a user new here. The header is trusted as-is, with no signature check, so turn it on only where WebSEAL is the sole route to ePortal. | False |
+| `EPORTAL_WEBSEAL_AUTH_HEADER` | Header WebSEAL passes the user's token in. | unset |
+| `EPORTAL_WEBSEAL_AUTH_DEFAULT_ROLE` | Role given a user WebSEAL signs in for the first time. | readonly |
+| `EPORTAL_LDAP_DEBUG` | Trace LDAP calls in the log. This writes users' sign-in passwords to `docker logs` in clear text: only for debugging, and rotate the passwords used while it was on. | False |
+| `EPORTAL_UI_DEBUG` | Make the patch source URL and login editable and write its password into the page source (masked on screen). Off by default, and dangerous to turn on. | False |
+| `EPORTAL_PATCH_SOURCE_CONNECT_TIMEOUT` | Seconds to connect to the patch source. | 5 |
+| `EPORTAL_PATCH_SOURCE_READ_TIMEOUT` | Seconds to wait for the patch source to answer. | 30 |
+| `EPORTAL_PATCH_SOURCE_RETRY_COUNT` | Retries of a patch source request after a transient error. | 3 |
+| `EPORTAL_PATCH_STATUS_ENABLED` | Classify each server's Patch Status. Off, no server carries one. | True |
+| `EPORTAL_PATCH_STATUS_LAG_HOURS` | Hours of grace before a server is marked outdated. A fraction such as `0.5` is taken. | 24 |
+| `EPORTAL_HOLD_ON_REQUIRES_FIXUP` | Apply the requires_fixup hold on /latest. Off disables it. | True |
+| `EPORTAL_KILL_DISABLED_KERNELS_FILTER` | Make the per-kernel disabled-patch filter on /latest a no-op, should it ever cost a large fleet. | False |
+| `EPORTAL_REGISTER_RATE_LIMIT_PER_MINUTE` | Sustained requests per minute per client IP on the unauthenticated register and unregister endpoints, with a burst of twice it. 0 or less turns the limit off. | 60 |
+| `EPORTAL_CLEAN_INACTIVE_SERVERS_INCLUDE_NEVER_CHECKED_IN` | Let the inactive-server cleanup delete a server that never checked in too. | False |
+| `EPORTAL_REPLICATE_LOCAL_RELEASES` | Replicate a release deployed here from an archive to the other nodes. Off keeps it on this node. | True |
+| `EPORTAL_LOCAL_RELEASE_FETCH_ATTEMPTS` | Attempts to fetch an archive-deployed release from the node that has it. | 3 |
+| `EPORTAL_LOCAL_RELEASE_FETCH_RETRY_DELAY_SEC` | Seconds between those attempts. | 5 min |
+| `EPORTAL_DOCTOR_REPORTS_DIR` | Where doctor reports wait to be downloaded, in the UI's "generate only" mode. | doctor-reports in the data dir |
+| `EPORTAL_DOCTOR_REPORT_RETENTION_PERIOD` | Seconds a doctor report is kept. | 7 days |
+| `EPORTAL_DOCTOR_REPORT_CLEAN_PERIOD` | Seconds between doctor-report cleanups. 0 never runs it. | 1 day |
+| `EPORTAL_OIDC_EMAIL_CLAIM` | The OIDC userinfo claim holding the user's identifier: `email`, `upn`, `preferred_username`... | email |
+
+#### Secrets
+
+**A secret set through a variable is visible to anyone who can run `docker inspect` on the container.** That covers `EPORTAL_PATCH_SOURCE_PASSWORD`, `EPORTAL_REPLICATION_SHARED_KEY`, `EPORTAL_OIDC_CLIENT_SECRET`, `EPORTAL_SETTINGS_ENCRYPTION_KEY`, and each variable that holds a URL, such as `EPORTAL_DATABASE_URI`, as a URL may carry a password.
+
+To keep a secret out of `docker inspect`, put it in a mounted file and name the file in `EPORTAL_<NAME>_FILE`. `docker inspect` then shows only the path:
 
 ```text
-docker exec <container-id> kc.eportal -a admin -p AdminPassword
+docker run -d --network=host \
+    -v /etc/eportal/database-uri:/run/secrets/database-uri:ro \
+    -e EPORTAL_DATABASE_URI_FILE=/run/secrets/database-uri \
+    -v eportal-volume:/var/lib/eportal/data/ \
+    kernelcare/eportal:latest
+```
+
+* The value is the file's text, less one trailing newline. The container's user must be able to read the file.
+* The start aborts if both `EPORTAL_<NAME>` and `EPORTAL_<NAME>_FILE` are set, if the file is empty or not UTF-8 text, or if the variable holds no secret, such as `EPORTAL_PATCH_SOURCE_USER`. The error names the variables or the path, never the value.
+
+A mounted `/etc/eportal/config` keeps secrets out of `docker inspect` too.
+
+#### Mounted config file
+
+**Keep a mounted `/etc/eportal/config` owned by root, mode `0640`, in the group that owns the container's data directory.** The file may hold secrets. A node on PostgreSQL refuses to start when others may read it or the data directory's group can't, and a node on SQLite logs a warning. To set the owner and mode, read the data directory's group from the image, then apply it to the host file:
+
+```text
+SVC=$(docker run --rm <your -v options> --entrypoint stat kernelcare/eportal:<version> -c %g /var/lib/eportal/data)
+sudo chown root:"$SVC" /etc/eportal/config && sudo chmod 0640 /etc/eportal/config
+```
+
+With `--user`, you can instead keep the file `0600`, owned by that uid.
+
+#### Signing key
+
+**ePortal signs sessions, CSRF tokens and agent registration tokens with a key it generates at its first start and keeps in its database.** The image carries no key, and you set none. A `SECRET_KEY` is ignored wherever it is set, and the start logs one warning that names where, never the value. If the key leaks, replace it, which signs everyone out:
+
+```text
+docker exec <container-id> kc.eportal signing-key rotate
 ```
 
 #### Image upgrade and downgrade
 
-Typically, upgrading or downgrading ePortal image does not require any additional actions.
+**Upgrading or downgrading the image usually needs no extra steps.** Before you move from 3.x to 4.0, read [Upgrading to 4.0](#upgrading-to-40).
+
+Images before 4.0 made the data directory and its `arch`, `resources`, `user-resources`, `reports` and `cache` directories world-writable, and a volume keeps the modes it was first filled with. Each 4.0 start removes the world's write bit from those six directories, and logs a warning for one it can't change.
 
 Special cases of downgrading:
   * Downgrade **from** versions <= 2.11-1 is not supported
@@ -389,6 +556,41 @@ Special cases of downgrading:
         -it kernelcare/eportal:2.8-1 /var/lib/eportal/data/migration/migratedb.py
 ```
 Then you can use kernelcare/eportal:2.8-1 image to run container as usual.
+
+## Upgrading to 4.0
+
+**Upgrading from 3.x signs everyone out once, and pauses replication until every node runs 4.0.** Read this section before you upgrade a package install or a container.
+
+### What changes for every install
+
+* **Everyone signs in again once.** ePortal 4.0 signs sessions with a key it generates at its first start and keeps in its database, so the sessions 3.x signed stop working.
+* **`SECRET_KEY` is ignored.** If a config file, the container's environment or an env file still sets it, the start logs one warning that names where, never the value. Keep it only while you may roll back to 3.8, which signs with it. The package upgrade removes the `SECRET_KEY` file that earlier packages generated, and leaves one you wrote yourself.
+* **Agent registration tokens issued before the upgrade stop working, unless `REPLICATION_SHARED_KEY` is set.** With that key set, it signs the tokens as in 3.8, and they keep working while it stays the same. Without it, a server that the node it talks to doesn't know yet gets HTTP 401 on downloads until replication brings it there.
+* **`REPLICATION_SHARED_KEY` must be at least 16 bytes.** A node with a shorter key doesn't start. Set a new key of 16 bytes or longer, the same on every node.
+* **If the nginx cache directory, `/var/lib/eportal/cache` by default, is a symbolic link, ePortal replaces it with a directory** and logs a warning. The files where the link pointed stay there: delete them yourself.
+* **More servers can show Patching failed.** A server whose last automatic update failed now shows Patching failed, even with patches loaded.
+* **Strong session protection now covers refreshed sessions.** If your users' IP address or browser changes during a session, as behind a rotating-IP NAT, VPN or proxy pool, set `AUTH_SESSION_PROTECTION_STRONG = False`.
+* **The upgrade removes the users of business units deleted before 4.0, with their API keys.** It logs how many it removed.
+* **The public API answers invalid input and unknown parameters with HTTP 400.** See the [ePortal API](/eportal-api/) for each endpoint.
+
+### Replicated SQLite clusters
+
+**A 3.8 node and a 4.0 node exchange nothing until both run 4.0, and then they catch up.** Until then, `kc.eportal replication --status` on a 4.0 node whose leader still runs 3.8 shows replication from it as stopped.
+
+* Upgrade every node in the same window, node by node: for example within one day, and never more than 7 days apart. By default a node keeps its changes for the others for 7 days only (`REPLICATION_CLEAN_AGE`), and a node left behind longer must be set up again.
+* Change no settings, users or tags until every node runs 4.0 and `kc.eportal replication --short-status` is ok on every node.
+
+### Package installs
+
+* **`/etc/eportal/config` becomes root's, mode `0640`, in the service's group.** A script that reads it as another user gets Permission denied. See [Config file permissions](#config-file-permissions).
+* **On RHEL-based distros, the code in `/usr/share/kcare-eportal` now belongs to root.** An install that still keeps its data there, from before 2.6, stays as it is, and the upgrade warns about it.
+* **ePortal no longer reads files in `/usr/share/kcare-eportal/environment/`.** Move a setting kept there to `/etc/eportal/config`, and an environment variable to `/etc/eportal/service.env`. See [Custom environment variables](#custom-environment-variables).
+
+### Docker
+
+* **`/etc/nginx/conf.d` in the image is root's.** Mount any file you add there instead of writing it into the container.
+* **Start the container with `--sysctl net.unix.max_dgram_qlen=512` when it is not on the host network.** A 4.0 start with a shorter queue logs a warning. See [The check-in socket's queue](#the-check-in-sockets-queue).
+* **The start removes the world's write bit from the data directories** that earlier images made world-writable. See [Image upgrade and downgrade](#image-upgrade-and-downgrade).
 
 ## Allowed hosts
 
@@ -513,22 +715,26 @@ optional arguments:
   -h, --help            show this help message and exit
   -a                    action: add new user
   -c                    action: change user
-  -d                    action: delete user
+  -d                    action: delete user (also deletes their API keys)
   -p PASSWORD, --password PASSWORD
+                        password; '-' reads it from stdin, off the command line
   -r {admin,readonly}, --role {admin,readonly}
+                        role
   --note NOTE           description
 ```
+
+**Pass the password as `-p -`, so `kc.eportal` reads it from stdin.** It then stays out of `ps` and the shell history. At a terminal, type it at the prompt, which doesn't echo it. In a script, pipe it in as one line, for example `printf '%s\n' "$ADMIN_PASSWORD" | kc.eportal user -a -p - admin`.
 
 To add a user:
 
 ```text
-# kc.eportal user -a -p AdminPassword admin
+# kc.eportal user -a -p - admin
 ```
 
 To change user's password:
 
 ```text
-# kc.eportal user -c -p NewPassword admin
+# kc.eportal user -c -p - admin
 ```
 
 Set user as read-only:
@@ -674,7 +880,9 @@ The filter idea is to find the `mathematicians` group which has an attribute `un
 
 To access KernelCare.eportal management console, connect to **http://YOUR_IP/admin** and enter your login & password.
 
-![KernelCare.ePortal login form with username and password fields and a Sign In button](/images/access_eportal.png)
+![ePortal 4.0 sign-in page with the KernelCare logo, a Business Unit selector, Username and Password fields, and a Sign In button](/images/eportal-login.png)
+
+The Business Unit selector shows only when business units and `BUNITS_LOGIN_SELECTOR` are on.
 
 You can manage your login information using the [kc.eportal tool](#managing-users)
 
@@ -1663,21 +1871,17 @@ If you migrate from Debian-based to Debian-based system you can simply:
 
 * Stop ePortal on both hosts.
 * Copy `/var/lib/eportal` to a new host. Note: directory owner must stay as `eportal:eportal`.
-* Copy config `/etc/eportal/config` if it exists.
+* Copy config `/etc/eportal/config` if it exists, then run `kc.eportal secure-config` on the new host to give it back to root and the service's group.
 * Run migration `/usr/share/kcare-eportal/migratedb.py` on a new host.
 * Start ePortal on a new host.
 
-Migration from RHEL-based distro is more elaborate. Later we refer to a `$BASE_DIR` variable in scripts. You can export it for RHEL-based distros:
+Migration from RHEL-based distro is more elaborate. The steps below use a `$BASE_DIR` variable. For a package install, export it on each host:
 
 ```text
-# export BASE_DIR=/usr/share/kcare-eportal
+# export BASE_DIR=$(kc.eportal config --print BASE_DIR)
 ```
 
-or for Debian-based distros:
-
-```text
-# export BASE_DIR=/var/lib/eportal
-```
+It prints `/var/lib/eportal`, or `/usr/share/kcare-eportal` on an install that has kept its data there since before version 2.6.
 
 or for docker-based installation use corresponding data directory. For example if you run a container as `docker run -v /var/lib/eportal/data:/var/lib/eportal/data kernelcare/eportal`
 use /var/lib/eportal/data as `$BASE_DIR`:
@@ -1718,10 +1922,17 @@ use /var/lib/eportal/data as `$BASE_DIR`:
 [new-host ~]# chown -R nginx:nginx $BASE_DIR
 ```
 
-For Debian-based distros:
+For Debian-based distros, where nginx's cache directory belongs to `www-data`:
 
 ```text
 [new-host ~]# chown -R eportal:eportal $BASE_DIR
+[new-host ~]# chown -R www-data:www-data $BASE_DIR/cache
+```
+
+* If you copied `/etc/eportal/config`, give it back to root and the service's group:
+
+```text
+[new-host ~]# kc.eportal secure-config
 ```
 
 * Run migration `/usr/share/kcare-eportal/migratedb.py` on a new host.
@@ -1745,7 +1956,8 @@ docker run -d --rm --network=host -v /var/lib/eportal:/var/lib/eportal/data kern
 If you prefer to use a named volume for data-dir then all data should be copied from ```/var/lib/eportal``` to the volume (see [Docker docs](https://docs.docker.com/reference/cli/docker/container/cp/))
 
 If you have custom configuration at ```/etc/eportal/config``` you can pass it using environment variables or
-mount this configuration file directly into the container like this ```-v /etc/eportal/config:/etc/eportal/config:ro```
+mount this configuration file directly into the container like this ```-v /etc/eportal/config:/etc/eportal/config:ro```.
+Keep the mounted file root's, mode `0640`, in the group that owns the container's data directory, as [Mounted config file](#mounted-config-file) shows.
 
 
 ## Backup and restore
@@ -1841,6 +2053,30 @@ docker run --rm --volumes-from eportal2 -v $(pwd):/backup ubuntu bash -c "cd / &
 * Web Server (nginx) config: `/etc/nginx/conf.d/eportal.conf`.
 * Data directory: `/var/lib/eportal`.
 * Legacy data directory (RHEL based distros for old versions <2.6): `/usr/share/kcare-eportal`.
+
+### Config file permissions
+
+**`/etc/eportal/config` is owned by root, mode `0640`, in the service's group:** `nginx` on RHEL-based distros, `eportal` on Debian-based ones. The file may hold secrets such as `DATABASE_URI`, `PATCH_SOURCE_PASSWORD` and `REPLICATION_SHARED_KEY`, and root runs it as Python code.
+
+ePortal checks the file at each start. The file is wrong if:
+
+* other users may read it
+* the service's group can't read it
+* anyone but its owner may write it
+* root doesn't own it
+
+What a wrong file does depends on the database:
+
+* **PostgreSQL mode:** the node refuses to start, and logs the fix.
+* **SQLite:** the node starts, and logs a warning with the fix.
+
+To fix the owner and mode, run:
+
+```text
+# kc.eportal secure-config
+```
+
+The package runs it on every install and upgrade. On RHEL-based distros, the code in `/usr/share/kcare-eportal` belongs to root too, unless ePortal still keeps its data there.
 
 ## Stopping & starting
 
@@ -2044,14 +2280,16 @@ $ echo -n 'Subject: test\n\nTesting ssmtp' | sendmail -v some-recipient@gmail.co
 
 ## Custom environment variables
 
-You can define your own environment variables for ePortal process.
+**ePortal 4.0 no longer reads the `/usr/share/kcare-eportal/environment` folder.** Earlier versions loaded each file there into the ePortal process's environment.
 
-There is the `/usr/share/kcare-eportal/environment` folder, which is basically daemon tools compatible envdir.
+* **A setting you kept there** moves to the [ePortal config file](#config-files).
+* **An environment variable for the ePortal service** goes in `/etc/eportal/service.env`, one `NAME=value` line each. systemd loads that file into every process of the `eportal` service.
 
-For example, to disable the default https verification you can set the `PYTHONHTTPSVERIFY` environment variable to `0` as follows:
+For example, with `PUSH_METRICS` on, to send metrics to a StatsD server on another host:
 
 ```text
-# echo 0 > /usr/share/kcare-eportal/environment/PYTHONHTTPSVERIFY`
+# echo 'STATSD_HOST=192.0.2.10' >> /etc/eportal/service.env
+# systemctl restart eportal
 ```
 
 ## Authentication using Single Sign On
