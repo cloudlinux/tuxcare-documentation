@@ -291,7 +291,7 @@ Commit the new `package-lock.json` together with `package.json` and `.npmrc`.
 | :-- | :-- |
 | A `repository` or `pluginRepository` entry for the provider in `pom.xml`, `settings.xml` or `build.gradle` | The TuxCare `els_java` repository from the library's page |
 | The provider's credentials in a `server` block of `settings.xml`, or in `gradle.properties` | The TuxCare credentials, in the same place |
-| The provider's versions on dependencies or on the parent POM | The TuxCare version of the same upstream release, `version-tuxcare.N` |
+| The provider's versions on dependencies or on the parent POM | The TuxCare version of the same upstream release, exactly as the library's page shows it: `version-tuxcare.N` or `version.tuxcare.N` |
 | A changed group ID, where the provider publishes under its own | The upstream group ID |
 | A build plugin that the provider requires | Nothing — ELS artifacts are ordinary Maven artifacts |
 
