@@ -396,8 +396,8 @@ curl -u admin:<password> 'https://eportal.example.com/admin/api/servers?tag_id_i
 
 ### Patch status values
 
-**`patch_status` says whether a server needs your attention.** It is the status the
-**Servers** page shows, and the filter takes the same values:
+**`patch_status` says whether a server needs your attention.** It is the status
+**Monitor › Servers** shows, and the filter takes the same values:
 
 | Value | Meaning |
 |---|---|
@@ -479,7 +479,7 @@ answer is `400` `{"error": "bad-request", "details": "ip, hostname or server_id 
 **Each value must match exactly, case included.** `%` and `_` are plain characters here,
 unlike in [List servers](#list-servers), so a delete never takes a pattern. The endpoint
 reaches only servers whose key exists in the unit: to delete a server whose key is gone,
-use the **Servers** page.
+use **Monitor › Servers**.
 
 **Response:**
 
@@ -821,8 +821,8 @@ Any user can call it, a Viewer included.
 }
 ```
 
-`status` is the patchset's state in the feed, as the feed's column on the patchsets page
-shows it:
+`status` is the patchset's state in the feed, as the feed's column on the
+patchset lists under **Operate** shows it:
 
 * `enabled`: deployed to the feed and enabled. The feed's servers get its patches, also
   when the feed's channel no longer lists it.
@@ -838,8 +838,8 @@ shows it:
 * `blocked`: the patch source blocks it on the feed's channel. The next auto-update
   disables it if it is enabled.
 
-The patchsets page hides a patchset that is unavailable on every feed. The API always
-lists it.
+The patchset lists under **Operate** hide a patchset that is unavailable on every feed. The
+API always lists it.
 
 **Example:**
 
@@ -886,8 +886,8 @@ channel:**
 * **A `disable` or an undeploy keeps every feed it names, blocked ones included, as long
   as one of them lists the patchset.** Taking a patchset away is what a block asks for.
 * **While the patch source can't be reached, the request reads the patchsets this ePortal
-  already has,** as the patchsets page does. Then any patchset this ePortal holds counts
-  as listed, on any feed the request names.
+  already has,** as the patchset lists under **Operate** do. Then any patchset this ePortal
+  holds counts as listed, on any feed the request names.
 
 **A `disable`, `undeploy-downto` or `disable-downto` is done when the answer comes.** It
 first waits for a deploy running on the node to finish. An `enable` or `enable-upto` is
