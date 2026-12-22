@@ -401,7 +401,7 @@ To see applied patches, run:
 |`--test` | Try test builds instead of production builds (deprecated, use --prefix=test instead).|
 |`--prefix` | Patch source prefix, used to test different builds, by downloading builds from a different location, based on prefix (v2.2+)|
 |`--version` | Print KernelCare version.|
-|`--import-key PATH` | Import gpg key.|
+|`--nosignature` | Don't check the signatures of the patchset files this command downloads, for example with `--update`. `kcare.conf` has no setting for it. The patchset files it downloads stay in the cache under `/var/cache/kcare/`, and later runs load that patchset without checking its signatures again.|
 |`--set-monitoring-key` | Set monitoring key for IP based licenses. 16 to 32 characters, alphanumeric only [version 2.1+]|
 |`--freezer  [since 2.3]` | none: don't freeze any threads; full: freeze all threads; smart: freezes only threads that need to be frozen for patching. If option is not selected, best freezer method is chosen automatically.|
 |`--check [since 2.4-1]` | Check if new patchset is available, without updating. Exit code 0 means there is a new kernel. 1 when there is no new kernel.|
@@ -413,6 +413,10 @@ To see applied patches, run:
 
 :::tip Note
 Currently available userspace patch type is `libs`. To apply patches only for shared libraries, use `--userspace-update libs`.
+:::
+
+:::tip Note
+Since `kernelcare` 2.65-1, `kcarectl` has no `--import-key` option. It checks signatures against the TuxCare keys that the `kernelcare` package installs, so there is no key to import.
 :::
 
 ##### kcare-uname
@@ -467,6 +471,7 @@ If there was a connection problem during uploading the report, the report will b
 |`PREFIX=prefix` | Patch source prefix, used to test different builds, by downloading builds from a different location, based on prefix [kernelcare 2.2+]|
 |`UPDATE_POLICY=REMOTE\|LOCAL\|LOCAL_FIRST` | Depending on the policy, on server startup, use:<br>`REMOTE` - (default) patches from patch server.<br>`LOCAL` - only locally cached patches, if none cached (caching is done automatically) - do nothing.<br>`LOCAL_FIRST` - see if locally cached patches exist, and load them. If not, try getting them from remote server.|
 |`IGNORE_UNKNOWN_KERNEL=True\|False` | Don't provide notification if unknown kernel on auto-update. [kernelcare 2.5+]|
+|`IGNORE_FEATURE_FLAGS=True\|False` | `True` - ignore the settings that the patch server or ePortal sends. See [Settings the patch server can change](#settings-the-patch-server-can-change). False by default.|
 |`LOAD_KCARE_SYSCTL` | Controls if `/etc/sysconfig/kcare/sysctl.conf` will be loaded on patchset load. True by default. [kernelcare 2.7+]|
 |`STICKY_PATCH=KEY` | Retrieve sticky patch from `KEY` (see CLN, Key Edit); not supported for IP based servers or ePortal.|
 |`STICKY_PATCH=DDMMYY` | Stick patch to a particular date. More info at [Sticky Patches](/live-patching-services/#sticky-patches).|
@@ -475,6 +480,26 @@ If there was a connection problem during uploading the report, the report will b
 |`REPORT_FQDN=True\|False` | Force using Fully Qualified Domain as a hostname. False by default.|
 |`FORCE_GID=N`|Use this group ID for symlink protection patch. By default, it's 48 (default Apache user GID) or 99 (`nobody` user)|
 |`USERSPACE_PATCHES=libs`| Define which userspace patches will be applyed by default|
+
+##### Settings the patch server can change
+
+The patch server can change the `kcarectl` settings listed below on a host, and no others. It sends them as `KC-Flag-<Name>` response headers, with `1` for on and `0` for off. For example, `KC-Flag-Send-Perf-Metrics: 1` turns `SEND_PERF_METRICS` on. ePortal passes on the flags it receives from its patch source. `kcarectl` keeps the flags from the latest response in `/var/cache/kcare/feature_flags.json` and applies them on every run.
+
+A value set in `/etc/sysconfig/kcare/kcare.conf` wins over a flag. Each setting below is also a `kcare.conf` option that takes `True` or `False`. To ignore every flag, set `IGNORE_FEATURE_FLAGS=True` in `kcare.conf`.
+
+A flag can't turn signature checks off. Only the `--nosignature` option of [kcarectl](#kcarectl) skips them.
+
+| Setting | Default | When on |
+|-|-|-|
+|`USE_CONTENT_FILE_V3` | On | `kcarectl` checks each downloaded patch file against its SHA-256 hash in `release.content.json`, a signed list of the patchset's files. When off, or if the patchset has no `release.content.json`, it checks each file's own signature instead.|
+|`FORCE_JSON_SIG_V3` | On | `kcarectl` downloads a file's `.json-sig` signature first, and the `.sig` signature only if there is no `.json-sig`. When off, it tries `.sig` first.|
+|`ENABLE_CRASHREPORTER` | Off | The crash reporter of the `kcare` kernel module is on. It writes its dumps to `/var/cache/kcare/dumps`, or to the directory set in `KDUMPS_DIR`.|
+|`KMSG_OUTPUT` | On | The crash reporter saves kernel messages (`kmsg*.log`).|
+|`KCORE_OUTPUT` | On | The crash reporter saves a kernel memory dump (`kcore*.dump`).|
+|`SEND_PERF_METRICS` | Off | Each kernel check-in carries performance metrics: load average, memory, CPU, the number of KVM virtual machines, processes and open files, and the TCP and UDP connection counts.|
+|`SEND_EDF_EVENTS` | Off | After each kernel check-in, `kcarectl` uploads new events from the exploit detection framework log (`/proc/edf/log`), the EDF counters and the check-in data to the patch server.|
+|`KERNEL_ANOMALY_REPORT_ENABLE` | Off | If the first update after a reboot suggests that the host crashed soon after a patch update, `kcarectl` uploads a kernel anomaly report to the patch server. The report includes system logs, `kcarectl.log`, `dmesg`, `/proc/version`, the loaded kernel modules, the package list, `dpkg.log` where present, `kcare.conf` and the check-in data. It also includes `/etc/kdump.conf`, file listings of `/var/cache/kcare/` and the kdump directory, and recent kdump and crash reporter logs.|
+|`FORCE_DOCTOR_FALLBACK` | Off | `kcarectl --doctor` uses the legacy flow: it downloads the signed `doctor.sh` from the patch server and runs it. If the download or the signature check fails, it runs the installed `kcdoctor.sh` instead.|
 
 #### Disabling some patches
 
