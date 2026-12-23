@@ -357,7 +357,9 @@ AUTO_UPDATE=False
 ```
 
 :::tip Note
-This is the supported way to disable both boot-time and cron-based patch application. It does not remove the `/etc/cron.d/kcare-cron` entry: the cron job still invokes `kcarectl -q --auto-update`, but neither downloads nor applies patches. Deleting that file is not a persistent workaround, as the agent package re-creates it on install and upgrade.
+`AUTO_UPDATE=False` stops the cron updates only. The `/etc/cron.d/kcare-cron` entry stays: the cron job still invokes `kcarectl -q --auto-update`, but neither downloads nor applies patches. Deleting that file is not a persistent workaround, as the agent package re-creates it on install and upgrade.
+
+At boot, `kcare.service` still loads patches, whatever `AUTO_UPDATE` says. To keep a host without patches across a reboot, also run `systemctl disable kcare`. On RPM-based systems, a reinstall or upgrade of the `kernelcare` package enables the service again. See [Keep patches from coming back](/eportal/patchsets/#keep-patches-from-coming-back).
 :::
 
 To check the updated 'effective' version, run:
@@ -373,6 +375,8 @@ To see applied patches, run:
 ```text
 # kcarectl --patch-info
 ```
+
+To roll back patches on a host, or on the hosts of an ePortal feed, see [Rolling back patches](/eportal/patchsets/#rolling-back-patches).
 
 #### Command line tools
 
@@ -593,7 +597,7 @@ To enable Symlink Owner Match Protection, add `fs.enforce_symlinksifowner=1` to 
 #### Sticky patches
 
 :::tip Note
-This functionality is not available for ePortal customers. If you are using ePortal, please use [Feeds](/eportal/#feed-management) instead.
+This functionality is not available for ePortal customers. If you are using ePortal, please use [Feeds](/eportal/patchsets/#feed-management) instead.
 :::
 
 :::tip Note
