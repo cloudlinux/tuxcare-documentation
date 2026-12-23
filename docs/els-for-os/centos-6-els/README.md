@@ -66,15 +66,14 @@ TuxCare offers Endless Lifecycle Support (ELS) for CentOS 6, not for Red Hat Ent
 
 * Root access to the server
 * RHEL 6.x — Server, Workstation, Client, or ComputeNode. The script stops if the server is not RHEL 6.x, or is already CentOS
-* Architecture: x86_64, or 32-bit x86 (i386/i686). On a 32-bit system running a 64-bit kernel, run the script as `linux32 bash migration_to_centos.sh`
+* Architecture: x86_64, or 32-bit x86 (i386/i686)
 * `bash`, `coreutils`, `grep`, `gawk`, `sed`, `tar`, `gzip`, `curl`, `rpm`, and `yum` — all present on a minimal RHEL 6 install
 * TCP port 443 open to `repo.els.tuxcare.com` on x86_64, or to `archive.kernel.org`, `vault.centos.org`, and `mirror.nsc.liu.se` on i386
-* A backup or a snapshot of the server
 
 </ELSPrerequisites>
 
 :::warning Note:
-There is no rollback. The script does not unregister the server from Red Hat — to release its subscription, run `subscription-manager unregister` before you migrate.
+There is no rollback — back up the server, or take a snapshot of it, before you start. The script does not unregister the server from Red Hat either: to release its subscription, run `subscription-manager unregister` before you migrate.
 :::
 
 <ELSSteps>
@@ -90,6 +89,8 @@ There is no rollback. The script does not unregister the server from Red Hat —
    ```
    bash migration_to_centos.sh
    ```
+
+   On a 32-bit system running a 64-bit kernel, run `linux32 bash migration_to_centos.sh` instead. The script stops otherwise, because yum would take the x86_64 repositories.
 
    The script lists what it will change and asks for confirmation. Add `-f` to skip the prompt on an unattended run, or `-h` to print the options and the exit codes.
 
