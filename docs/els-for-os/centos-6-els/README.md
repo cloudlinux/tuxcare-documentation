@@ -2,9 +2,66 @@
 
 <ELSVendorEol os="centos-6-els" />
 
+## Installation
+
+<ELSPrerequisites>
+
+* A valid TuxCare Endless Lifecycle Support (ELS) license key
+* A server running CentOS 6. On Red Hat Enterprise Linux (RHEL) 6, convert it first — see [Migrating from Red Hat Enterprise Linux 6](#migrating-from-red-hat-enterprise-linux-6)
+* Root access to the server
+* TCP port 443 open to `cln.cloudlinux.com`, `repo.cloudlinux.com`, and `els-rollout.cloudlinux.com`
+* Architecture: x86_64 and i386. For other architectures, please contact [sales@tuxcare.com](mailto:sales@tuxcare.com).
+
+</ELSPrerequisites>
+
+<ELSSteps>
+
+1. Download the install script
+
+   ```
+   wget https://repo.els.tuxcare.com/centos6-els/install-centos6-els-repo.sh
+   ```
+
+2. Run with your license key (see [Prerequisites](#prerequisites) above)
+
+   The script registers the server in the CLN with the key, adds a PGP key to the server.
+
+   ```
+   sh install-centos6-els-repo.sh --license-key XXXXXXXX
+   ```
+
+3. Verify that the installation was successful by running the following command
+
+   ```
+   yum info els-define
+   ```
+
+   It should return information about the available package. If the package information is displayed, the installation was successful.
+   After that, you can install updates from the repository using a standard `yum upgrade` command.
+
+   Example:
+
+   ```
+   [els@centos6 ~]# yum info els-define
+   Loaded plugins: fastestmirror
+   Loading mirror speeds from cached hostfile
+   Available Packages
+   Name        : els-define
+   Arch        : x86_64
+   Version     : 1
+   Release     : 1.0.1.el6
+   Size        : 2.6 k
+   Repo        : centos6-els
+   Summary     : CentOS Server simulate release file
+   License     : GPLv2
+   Description : CentOS Server simulate els release files
+   ```
+
+</ELSSteps>
+
 ## Migrating from Red Hat Enterprise Linux 6
 
-TuxCare offers Endless Lifecycle Support (ELS) for CentOS 6, not for Red Hat Enterprise Linux (RHEL) 6. To put a RHEL 6 server under ELS, convert it to CentOS 6.10 first with the TuxCare migration script, then follow [Installation](#installation) below.
+TuxCare offers Endless Lifecycle Support (ELS) for CentOS 6, not for Red Hat Enterprise Linux (RHEL) 6. To put a RHEL 6 server under ELS, convert it to CentOS 6.10 first with the TuxCare migration script, then follow [Installation](#installation) above.
 
 <ELSPrerequisites id="migration-prerequisites">
 
@@ -62,63 +119,7 @@ There is no rollback. The script does not unregister the server from Red Hat —
 
 </ELSSteps>
 
-The server now runs CentOS 6.10. Continue with [Installation](#installation) to add the CentOS 6 ELS repository.
-
-## Installation
-
-<ELSPrerequisites>
-
-* A valid TuxCare Endless Lifecycle Support (ELS) license key
-* Root access to the server
-* TCP port 443 open to `cln.cloudlinux.com`, `repo.cloudlinux.com`, and `els-rollout.cloudlinux.com`
-* Architecture: x86_64 and i386. For other architectures, please contact [sales@tuxcare.com](mailto:sales@tuxcare.com).
-
-</ELSPrerequisites>
-
-<ELSSteps>
-
-1. Download the install script
-
-   ```
-   wget https://repo.els.tuxcare.com/centos6-els/install-centos6-els-repo.sh
-   ```
-
-2. Run with your license key (see [Prerequisites](#prerequisites) above)
-
-   The script registers the server in the CLN with the key, adds a PGP key to the server.
-
-   ```
-   sh install-centos6-els-repo.sh --license-key XXXXXXXX
-   ```
-
-3. Verify that the installation was successful by running the following command
-
-   ```
-   yum info els-define
-   ```
-
-   It should return information about the available package. If the package information is displayed, the installation was successful.
-   After that, you can install updates from the repository using a standard `yum upgrade` command.
-
-   Example:
-
-   ```
-   [els@centos6 ~]# yum info els-define
-   Loaded plugins: fastestmirror
-   Loading mirror speeds from cached hostfile
-   Available Packages
-   Name        : els-define
-   Arch        : x86_64
-   Version     : 1
-   Release     : 1.0.1.el6
-   Size        : 2.6 k
-   Repo        : centos6-els
-   Summary     : CentOS Server simulate release file
-   License     : GPLv2
-   Description : CentOS Server simulate els release files
-   ```
-
-</ELSSteps>
+The server now runs CentOS 6.10. Go to [Installation](#installation) above to add the CentOS 6 ELS repository.
 
 ## What's Next?
 
