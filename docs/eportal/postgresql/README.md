@@ -225,7 +225,7 @@ A node that stops or is lost can drop a little data, and nothing reconciles it:
 
 **Configure › System › Cluster lists every node that sent a heartbeat in the last minute.** The page exists only in PostgreSQL mode: a SQLite node has no Cluster page.
 
-![Configure › System › Cluster with one node, eportal-1.example.com: its last start, its last heartbeat, a clock offset of -0.0 s, and Latest settings](/images/eportal-cluster.png)
+![Configure › System › Cluster with one node, eportal-1.example.com: its last start, its last heartbeat, a clock offset of -0.0 s, and Latest settings](/images/eportal-cluster.webp)
 
 For each node, by hostname, it shows:
 
