@@ -515,7 +515,7 @@ Each setting takes the first value it finds, in this order:
 
 **Configure › System › Configuration lists every setting with its value, where it comes from, and when it was changed.** It is open to users with the `admin` role outside any business unit.
 
-![Configuration page with filters and collapsed sections, and the Interface section open: each setting's value, its source such as Default or Set by UI: admin, and its change date](/images/eportal-configuration.png)
+![Configuration page with filters and collapsed sections, and the Interface section open: each setting's value, its source such as Default or Set by UI: admin, and its change date](/images/eportal-configuration.webp)
 
 * **Source** says where the value comes from. A stored value shows **Set by UI**, **CLI** or **API**, with the user. A value from a file or variable on this node shows **From** and its name. A setting set nowhere shows **Default**.
 * **The "?" beside a setting** says what its value means: its unit, what 0 or empty does, any security effect.
@@ -1092,7 +1092,7 @@ The filter idea is to find the `mathematicians` group which has an attribute `un
 
 To access KernelCare.eportal management console, connect to **http://YOUR_IP/admin** and enter your login & password.
 
-![ePortal 4.0 sign-in page with the KernelCare logo, a Business Unit selector, Username and Password fields, and a Sign In button](/images/eportal-login.png)
+![ePortal 4.0 sign-in page with the KernelCare logo, a Business Unit selector, Username and Password fields, and a Sign In button](/images/eportal-login.webp)
 
 The Business Unit selector shows only when business units and `BUNITS_LOGIN_SELECTOR` are on.
 
@@ -1131,7 +1131,7 @@ Some pages have a rule of their own:
 
 **Configure › System › Patch Source connects ePortal to the TuxCare patch source, from which it downloads the latest patchsets.** To get your ePortal access credentials, contact [sales@tuxcare.com](mailto:sales@tuxcare.com).
 
-![Patch Source Settings page with the URL and Login fields, the Reset credentials button, and the distro checkboxes with almalinux9, rhel9 and ubuntu24.04 ticked](/images/eportal-patch-source.png)
+![Patch Source Settings page with the URL and Login fields, the Reset credentials button, and the distro checkboxes with almalinux9, rhel9 and ubuntu24.04 ticked](/images/eportal-patch-source.webp)
 
 * **URL, Login and Password:** the patch source is `https://downloads.kernelcare.com/patch-download/` unless you use a mirror. Save checks them with the patch source first, and keeps them only if it answers.
 * **Reset credentials:** once saved, the URL and login are read-only. To change them, click **Reset credentials**, which clears them and stops the downloads.
@@ -1141,7 +1141,7 @@ Agents load only patches that TuxCare signed, whatever Patch Source ePortal uses
 
 **Operate › Kernel patchsets lists the patchsets and where each one stands on every feed.** At the global URL with business units on, an administrator gets a **Business unit** picker that chooses whose feeds the page shows.
 
-![Available KernelCare PatchSets list for the Corporate IT unit, filtered to Used: five patchsets with their server counts, each Enabled or Disabled on the main, staging and test feeds, with a Manage button on each row](/images/eportal-kernel-patchsets.png)
+![Available KernelCare PatchSets list for the Corporate IT unit, filtered to Used: five patchsets with their server counts, each Enabled or Disabled on the main, staging and test feeds, with a Manage button on each row](/images/eportal-kernel-patchsets.webp)
 
 * **Usage**: amount of servers using particular patchset on any feed. You can click on the number to see a list of servers using the patchset. You can filter the patchset list to show only patchsets that are in use by using the Usage column filter.
 
@@ -1297,7 +1297,7 @@ To remove obsolete releases:
 
 **Operate › Userland patchsets manages the LibCare patchsets.** They come from the same Patch Source, so they need no setup of their own. The page has the same columns, filters and **Manage** button as [Kernel patchsets](#patchset-deployment).
 
-![Operate menu open with Userland patchsets selected, above the Available Userland PatchSets list with its main, staging and test feeds](/images/eportal-userland-patchsets.png)
+![Operate menu open with Userland patchsets selected, above the Available Userland PatchSets list with its main, staging and test feeds](/images/eportal-userland-patchsets.webp)
 
 ### Disable arbitrary patchset
 
@@ -1640,7 +1640,7 @@ To remove all tags from the server, run:
 
 To manage feeds, open Configure › Fleet › Feeds:
 
-![Configure menu open over the Feeds list, with its Fleet, Access and System groups and Feeds highlighted under Fleet](/images/eportal-configure-menu.png)
+![Configure menu open over the Feeds list, with its Fleet, Access and System groups and Feeds highlighted under Fleet](/images/eportal-configure-menu.webp)
 
 ![Feeds list with each feed's name, Auto Update, Deploy After in hours, channel and business unit, under the Delete All, Create Feed, Export CSV and Show Filters buttons](/images/eportal-feeds.webp)
 
@@ -1746,7 +1746,7 @@ To add a key, click **Create API Key**. Any user can create and delete their own
 
 **Monitor › Fleet Health shows how much of the fleet is up to date, and what needs your attention.** It is the page ePortal opens after you sign in. Most counts on it open Monitor › Servers, filtered to the servers they count.
 
-![Fleet Health with 10,000 servers split into Up to date, Needs action and Needs a look, the Needs action group open on its four problems with what to do about each, and the Issues to fix list under it, most urgent first](/images/eportal-fleet-health.png)
+![Fleet Health with 10,000 servers split into Up to date, Needs action and Needs a look, the Needs action group open on its four problems with what to do about each, and the Issues to fix list under it, most urgent first](/images/eportal-fleet-health.webp)
 
 **Three groups split the servers you can see, and add up to all of them.** Each shows its count and its share. Next to the Servers heading, the page counts your servers, keys and feeds, each a link to its list.
 
@@ -1764,7 +1764,7 @@ To add a key, click **Create API Key**. Any user can create and delete their own
 
 **Monitor › Distribution shows the uptime, CPU architecture, distro and kernel of the servers you select.** ePortal 3.x called this page Overview. Its old address, `/admin/health/`, opens it.
 
-![Distribution page with its filters and Selected servers: 10000 of 10000, above the uptime distribution chart, the max, average and median uptime, and the CPU arch distribution chart, each chart with its table](/images/eportal-distribution.png)
+![Distribution page with its filters and Selected servers: 10000 of 10000, above the uptime distribution chart, the max, average and median uptime, and the CPU arch distribution chart, each chart with its table](/images/eportal-distribution.webp)
 
 **The filters at the top select the servers.** They are the servers list's own: **Unit** (for an administrator at the global URL, with business units on), **Tag**, **Tag Value**, **Min days inactive** and **Max days inactive**. The last two bound the days since a server's last kernel check-in. **Selected servers** counts the servers they select, out of all you can see.
 
@@ -1798,7 +1798,7 @@ If the architecture is not reported, it appears as `unknown`.
 
 **The OS distribution table counts the selected servers per distro and version, by how recently each checked in.**
 
-![OS distribution (top 10) table with KCare active, silent and never checked in, and Userland active and silent server counts per distro, an others row, a total row, and a note on the 40 servers with no KCare key](/images/eportal-distribution-os.png)
+![OS distribution (top 10) table with KCare active, silent and never checked in, and Userland active and silent server counts per distro, an others row, a total row, and a note on the 40 servers with no KCare key](/images/eportal-distribution-os.webp)
 
 - **KCare active servers**: checked in for KernelCare within `SERVER_SILENT_AFTER_DAYS` days
 - **KCare silent servers**: checked in for KernelCare, but not within those days
@@ -1814,7 +1814,7 @@ A note under the table counts the selected servers with no KCare key. Their key 
 
 **The kernel distribution table counts the selected servers per kernel version, such as 5.14, with the same KCare columns.** It follows the same top-10, **others** and **total** rules as the OS table.
 
-![Kernel distribution (top 10) table with KCare active, silent and never checked in server counts per kernel version, an unknown row and a total row](/images/eportal-distribution-kernels.png)
+![Kernel distribution (top 10) table with KCare active, silent and never checked in server counts per kernel version, an unknown row and a total row](/images/eportal-distribution-kernels.webp)
 
 ## How to setup ePortal to use HTTPS
 
@@ -2171,7 +2171,7 @@ Where `my-key` should have the `Enterprise Support for AlmaLinux - ESU` product 
 
 **The Configure › System › Export/Import page and `kc.eportal export` write the same file:** one gzipped JSON line. The page is open to users with the `admin` role outside any business unit.
 
-![Export/Import page listing what the export file holds and what it leaves out, with the Export button and the Import file field](/images/eportal-export-import.png)
+![Export/Import page listing what the export file holds and what it leaves out, with the Export button and the Import file field](/images/eportal-export-import.webp)
 
 The file holds:
 
