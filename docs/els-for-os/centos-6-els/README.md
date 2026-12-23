@@ -73,7 +73,7 @@ TuxCare offers Endless Lifecycle Support (ELS) for CentOS 6, not for Red Hat Ent
 </ELSPrerequisites>
 
 :::warning Note:
-There is no rollback — back up the server, or take a snapshot of it, before you start. The script does not unregister the server from Red Hat either: to release its subscription, run `subscription-manager unregister` before you migrate.
+Back up the server, or take a snapshot of it, before you start. The script does not unregister the server from Red Hat: to release its subscription, run `subscription-manager unregister` before you migrate.
 :::
 
 <ELSSteps>
