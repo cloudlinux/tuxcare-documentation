@@ -920,7 +920,7 @@ ePortal supports LDAP authentication via bind operation. Every user should have 
 
 ### Configuration
 
-LDAP configuration settings are available inside the `Settings / LDAP` navigation item.
+To configure LDAP, open Configure › Access › LDAP.
 
 #### URL
 
@@ -974,14 +974,14 @@ You can use a `%s` placeholder in the `Filter` setting as well. It will be repla
 
 When a user logs in to ePortal, ePortal checks the user credentials in the local database at first. If the credentials are found, the user will be authenticated, and only if the user credentials are not found, ePortal redirects to LDAP.
 
-When you log in to ePortal with your LDAP credentials for the first time, a user with LDAP username, read-only permissions, and `LDAP` description is created in the database by default (`https://<eportal>/admin/user/`).
+When you log in to ePortal with your LDAP credentials for the first time, ePortal creates a read-only user with your LDAP username and the description `LDAP`. It shows under Configure › Access › Users.
 
 In the picture, you can see one user created with `kc.eportal` command line interface and two users logged in with LDAP credentials:
 
 ![ePortal users list with the local admin user and two read-only LDAP users](/images/eportalLDAPusers.png)
 
 :::tip Note
-All fresh LDAP users have read-only permissions. You can set admin rights on `User edit` page by turning off `Readonly` field.
+All fresh LDAP users have read-only permissions. To give a user admin rights, open the user under Configure › Access › Users and clear **Read-only access**.
 :::
 
 ### Basic setup example
@@ -1057,17 +1057,50 @@ The Business Unit selector shows only when business units and `BUNITS_LOGIN_SELE
 
 You can manage your login information using the [kc.eportal tool](#managing-users)
 
+## Navigating ePortal
+
+**The navigation bar holds three menus: Monitor, Operate and Configure.** After you sign in, ePortal opens Monitor › [Fleet Health](#fleet-health).
+
+| Menu | Pages |
+|---|---|
+| Monitor | [Fleet Health](#fleet-health), [Servers](#managing-servers), [Distribution](#distribution) |
+| Operate | User Log, [Kernel patchsets](#patchset-deployment), [Userland patchsets](#libcare-patchset-deployment) |
+| Configure › Fleet | [Feeds](#feed-management), [Keys](#managing-keys), [Server Tags](#managing-server-tags) |
+| Configure › Access | Users, Unit Users, Units, [LDAP](#authentication-using-ldap), [API Keys](#api-keys-management) |
+| Configure › System | [Patch Source](#patchset-deployment), [Configuration](#configuration-page), [Cluster](/eportal/postgresql/#the-cluster-page), [Export/Import](#export-and-import), [Send doctor report](#troubleshooting) |
+
+**A menu lists only the pages your role can open.** An administrator outside any business unit sees every page in the table. The other roles see less:
+
+* **A read-only user (Viewer)** sees Monitor, the two patchset lists under Operate, Configure › Fleet, and Users and API Keys under Configure › Access. User Log, LDAP and Configure › System don't show.
+* **A Unit Administrator** sees what a read-only user sees, plus User Log, with Configure › Access holding Unit, Users and API Keys.
+* **A Unit Patch Manager or a unit Viewer** sees Monitor, the two patchset lists, Configure › Fleet, and API Keys alone under Configure › Access.
+
+Some pages have a rule of their own:
+
+* **LDAP, Patch Source, Configuration, Export/Import and Send doctor report** show only to an administrator.
+* **Cluster** shows only to an administrator, and only in [PostgreSQL mode](/eportal/postgresql/).
+* **Unit Users and Units** show only when business units are on, and only to an administrator.
+* **Inside a business unit,** Configure › Access holds Unit, Users and API Keys, Unit and Users for a Unit Administrator only, and Configure › System doesn't show.
+
+**`TZ:` in the navigation bar names the time zone of every timestamp on the page.** It reads `TZ: UTC` unless `USE_BROWSER_TIMEZONE_FOR_UI` is on. With it on, it names the browser's zone, for example `TZ: Europe/Berlin`, and the page shows times in that zone. See `USE_BROWSER_TIMEZONE_FOR_UI` in [All settings](#all-settings).
+
+**The menu under your user name holds the theme (Light, Dark or System), the Docs page and Log out.** For a unit user, it lists their business units first, each a link to that unit's ePortal.
+
 ## PatchSet deployment
 
-ePortal has a built-in mechanism to download the latest patchsets. To start using it, click the _Settings_ link in the ePortal navigational bar and then click _Patch Source_. To get access, please contact [sales@tuxcare.com](mailto:sales@tuxcare.com) and request your ePortal access credentials.
+**Configure › System › Patch Source connects ePortal to the TuxCare patch source, from which it downloads the latest patchsets.** To get your ePortal access credentials, contact [sales@tuxcare.com](mailto:sales@tuxcare.com).
 
-![Patch Source Settings page with URL, login, password and checkboxes to select which distros to download patches for](/images/eportal-edit-patch-source.png)
+![Patch Source Settings page with the URL and Login fields, the Reset credentials button, and the distro checkboxes with almalinux9, rhel9 and ubuntu24.04 ticked](/images/eportal-patch-source.png)
 
-You can choose only a limited set of distros to fetch to reduce disk space and network bandwidth requirements. Once you set up patch source access info, you will get to a list of available patchsets.
+* **URL, Login and Password:** the patch source is `https://downloads.kernelcare.com/patch-download/` unless you use a mirror. Save checks them with the patch source first, and keeps them only if it answers.
+* **Reset credentials:** once saved, the URL and login are read-only. To change them, click **Reset credentials**, which clears them and stops the downloads.
+* **Download patches only for selected distros:** ePortal downloads kernel patchsets only for the ticked distros, which saves disk space and bandwidth. With none ticked, it downloads them for every distro. Userland patchsets are not filtered.
 
 Agents load only patches that TuxCare signed, whatever Patch Source ePortal uses. See [How KernelCare verifies patches](/live-patching-services/#how-kernelcare-verifies-patches).
 
-![Available KernelCare PatchSets list showing each patchset status (Enabled, Disabled, Not downloaded) per feed, with a Manage button](/images/eportal-dashboard.png)
+**Operate › Kernel patchsets lists the patchsets and where each one stands on every feed.** At the global URL with business units on, an administrator gets a **Business unit** picker that chooses whose feeds the page shows.
+
+![Available KernelCare PatchSets list for the Corporate IT unit, filtered to Used: five patchsets with their server counts, each Enabled or Disabled on the main, staging and test feeds, with a Manage button on each row](/images/eportal-kernel-patchsets.png)
 
 * **Usage**: amount of servers using particular patchset on any feed. You can click on the number to see a list of servers using the patchset. You can filter the patchset list to show only patchsets that are in use by using the Usage column filter.
 
@@ -1075,13 +1108,13 @@ Agents load only patches that TuxCare signed, whatever Patch Source ePortal uses
 
 * **Distribution**: shows the Linux distributions that this patchset supports. This column helps you identify which patchsets are relevant for your environment. You can use the [distribution filter](#filtering-patchsets) to view only patchsets for specific distributions.
 
-* **Feed name**: cells show patchset deployment and server usage status on particular feed. Numbers are also clickable to filter server list.
+* **Feed name**: cells show patchset deployment and server usage status on particular feed. Numbers are also clickable to filter server list. Next to the feed's name, the header shows an auto feed's Deploy After, such as `+24h`. It also counts the feed's servers that run this page's patches.
 
 * **Manage**: opens dialog to enable/disable the patchset.
 
 ### Patchset deployment statuses
 
-The dashboard displays different statuses for patchsets in each feed column:
+The patchset list shows a status for each patchset in each feed column. The **?** next to the page title explains each one.
 
 * **Enabled**: The patchset is enabled and available for servers to use.
 * **Disabled**: The patchset has been disabled by the administrator. It remains in the feed but is not available to servers.
@@ -1094,16 +1127,17 @@ The dashboard displays different statuses for patchsets in each feed column:
   * The patchset may have been removed from the patchserver for a specific feed or channel
 
   When you see this status, you should review the patchset and consider disabling it in ePortal or updating to a newer patchset if available. Servers using this patchset may encounter issues.
+* **Enabled later**: the feed's Deploy After still holds the patchset back. An auto-update enables it once the wait is over. To see when, point at the cell or tab to it.
 
 ### Filtering patchsets
 
-You can filter patchsets on the dashboard page:
+You can filter the patchset list:
 
 * **Usage filter**: Filter to show only patchsets that are currently in use by servers (i.e., have at least one server actively using them). This helps you focus on active patchsets or identify which ones can be safely removed. See the [Usage column](#patchset-deployment) description above for more details.
 
 * **Distribution filter**: Filter patchsets based on Linux distribution. This allows you to view only patchsets relevant to specific distributions (e.g., Ubuntu, Debian, RHEL-based), making it easier to manage patchsets for your environment. The filter works with the [Distribution column](#patchset-deployment) to help you find relevant patchsets.
 
-* **Show unavailable patchsets**: By default, patchsets that became unavailable (disabled on the patchserver) are hidden from the dashboard. Enable this toggle to display all patchsets, including those that are unavailable. This can be useful for troubleshooting or viewing the complete list of patchsets.
+* **Show unavailable patchsets**: By default, patchsets that became unavailable (disabled on the patchserver) are hidden from the patchset list. Enable this toggle to display all patchsets, including those that are unavailable. This can be useful for troubleshooting or viewing the complete list of patchsets.
 
 ### Manage patchset page
 
@@ -1143,11 +1177,7 @@ If you want to remove a patchset instead of just disabling it, you can use the `
 
 ### Automatic updates
 
-You can configure automatic updates by enabling Autoupdate on the desired feeds via LivePatching -> Feeds.
-
-:::danger Note
-The **default feed** cannot be configured via the Settings page to receive automatic updates. See the next section on configuring automatic updates for the **default feed**.
-:::
+To update a feed automatically, tick **Auto Update** on its form under Configure › Fleet › Feeds. The **default feed**, `main`, takes it too. A cron job, as the next section shows, is another way.
 
 ### Automatic updates on default feed
 
@@ -1214,12 +1244,9 @@ To remove obsolete releases:
 
 ## LibCare PatchSet Deployment
 
-Starting from version 1.18, ePortal supports the LibCare patchset management. It
-is accessible from the `Patches / LibCare` navigation item. LibCare patches
-use the same Patch Source credentials, and you don't need to perform additional
-configuration.
+**Operate › Userland patchsets manages the LibCare patchsets.** They come from the same Patch Source, so they need no setup of their own. The page has the same columns, filters and **Manage** button as [Kernel patchsets](#patchset-deployment).
 
-![LivePatching menu open with LibCare selected, above the Available LibCare PatchSets list](/images/eportal-libcare-feed.png)
+![Operate menu open with Userland patchsets selected, above the Available Userland PatchSets list with its main, staging and test feeds](/images/eportal-userland-patchsets.png)
 
 ### Disable arbitrary patchset
 
@@ -1282,14 +1309,10 @@ This command will deploy and enable the `U20210129_02` patchset in to the `test`
 ## QEMU PatchSet Deployment
 
 :::danger Note
-QemuCare is being deprecated. No new patchsets have been released since January 2025.
-
-Support for QemuCare will be removed in ePortal 2.23 and KernelCare 3.4 (February 2026). To continue using existing Qemu patchsets, use older versions of ePortal and KernelCare that include QemuCare support.
+QemuCare is deprecated. No new patchsets have been released since January 2025. KernelCare 3.4 (February 2026) and later don't apply QEMU patches. ePortal 3.3-3 and later no longer offer QemuCare for new keys, but still manage QEMU patchsets, as below.
 :::
 
-Qemu patchsets are accessible from the `Patches / QEMUcare` navigation item. QEMU patchsets use the same Patch Source credentials, and you don't need to perform additional configuration.
-
-![Patches menu open with QEMUCare selected, above the Available QEMUCare PatchSets list](/images/eportal-qemu-feed.png)
+**ePortal 4.0 has no menu item for QEMU patchsets.** Their page is still at `https://<eportal>/admin/feeds/?stream=qemu`. They use the same Patch Source credentials, and need no setup of their own.
 
 ### Command to install the latest patchsets
 
@@ -1336,7 +1359,7 @@ This command will deploy and enable the `U20210818_01-qemu` patchset in to the `
 
 ## Managing Keys
 
-To register new servers you need to create a KernelCare key that will be used for server registration. To go to the list of keys, click the _Keys_ navigation item.
+To register servers, you need a KernelCare key. To go to the list of keys, open Configure › Fleet › Keys.
 
 ![Keys list showing key, description, server count/limit, feed and products, with edit and remove icons](/images/key-menu_zoom70.png)
 
@@ -1440,13 +1463,12 @@ To view the list of all servers IDs that are connected to the particular key, do
 * In the UI go to the page with the list of keys. Then click the particular
   key. The list of servers connected to this key will be displayed.
 
-To view the list of all servers, use the
-<span class="notranslate">_Servers_</span> menu on the navigation bar and select _Servers_ from the dropdown menu. The dropdown menu also provides access to _Server tags_ and _Overview_ pages.
+To view the list of all servers, open Monitor › Servers.
 
 ![Servers page with total, active and silent server counts and the list of all servers](/images/eportal-servers.png)
 
 :::tip Clickable counters
-The counters displayed on the Servers page are clickable. Clicking on any counter will filter the server list to show only servers matching that criteria. For example, clicking on a counter showing "KCare active" will filter to show only servers with KernelCare actively reporting. This provides quick navigation and filtering capabilities. See also the [Overview page](#overview-page) for similar interactive features.
+The counters displayed on the Servers page are clickable. Clicking on any counter will filter the server list to show only servers matching that criteria. For example, clicking on a counter showing "KCare active" will filter to show only servers with KernelCare actively reporting. This provides quick navigation and filtering capabilities. See also the [Distribution](#distribution) page for similar interactive features.
 :::
 
 Also you can use CLI to see pairs of key/number of servers run:
@@ -1471,18 +1493,13 @@ Servers inactive for more than 30 days can be removed using the followed command
 Clean-up of inactive servers can be performed automatically every day or rarer. To enable daily auto clean-up, you can add an option `CLEAN_INACTIVE_SERVERS_PERIOD = 3600 * 24` (value in seconds)
 in the [ePortal config file](#config-files)
 
-### Show extended check-in statistics in admin UI
+### Server Counts
 
-A new table is added to the starting page. This table displays the following:
-
-* Total number of servers.
-* Number of servers that checked in for the past 48 hours.
-
-The number of servers for each key is listed on the _Keys_ page.
+**[Fleet Health](#fleet-health), the page ePortal opens after you sign in, counts the servers by state.** The **Server Count / Limit** column under Configure › Fleet › Keys counts the servers on each key.
 
 ## Managing server tags
 
-You can use 'Server tags' page to deal with tags.
+To manage tags, open Configure › Fleet › Server Tags.
 
 ![Server tags list with tag names and number of servers](/images/tags_view.png)
 
@@ -1529,9 +1546,9 @@ Where `""` is a parameter to delete the previously defined tag.
 Feeds are intended to manage patchsets on the server, and they provide a possibility to bind a set of patchsets to a specific key. Possible use cases:
 for preliminary testing of patchsets, for applying updates to groups of servers with the similar hardware, etc.
 
-To get into Feeds Management interface go to LivePatching -> Feeds:
+To manage feeds, open Configure › Fleet › Feeds:
 
-![LivePatching menu open with Feeds highlighted](/images/feed-button_zoom70.png)
+![Configure menu open over the Feeds list, with its Fleet, Access and System groups and Feeds highlighted under Fleet](/images/eportal-configure-menu.png)
 
 On this page a user can manage the existing feeds: create, delete, edit.
 
@@ -1564,7 +1581,7 @@ will repel.
 
 ![Create feed form with name, autoupdate, deploy after X hours and channel fields](/images/feedmanagement3_zoom70.png)
 
-On the main ePortal page, a user can set the corresponding key <> feed pair. This is done in the key creation interface or when editing a key.
+A user sets the feed a key uses on the key's form, under Configure › Fleet › Keys, when creating or editing the key.
 
 ![Keys list showing the feed bound to each key](/images/feedmanagement4_zoom70.png)
 
@@ -1623,7 +1640,7 @@ An API key may be used as an alternative to password authentication when accessi
 API tokens provide a more secure way to authenticate APIs because they can be easily revoked
 without affecting each other, and you don't need to share your credentials.
 
-To get into API keys Management interface go to Settings -> API keys:
+To manage API keys, open Configure › Access › API Keys:
 
 ![API keys list with key name, username, created date and expiration date](/images/api_key_list.png)
 
@@ -1647,16 +1664,37 @@ The API key is personal, meaning it is tied to a specific user and inherits thei
 A user with read-only permissions can only manage their own keys,
 while an administrator has access to any user's API keys.
 
-## Overview page
+## Fleet Health
 
-The Overview page provides a high-level summary of all selected servers.
-It includes data on server uptime, CPU architecture, OS and kernel distribution,
-and how many servers have KernelCare (KCare) or LibCare enabled.
+**Monitor › Fleet Health shows how much of the fleet is up to date, and what needs your attention.** It is the page ePortal opens after you sign in. Most counts on it open Monitor › Servers, filtered to the servers they count.
+
+![Fleet Health with 10,000 servers split into Up to date, Needs action and Needs a look, the Needs action group open on its four problems with what to do about each, and the Issues to fix list under it, most urgent first](/images/eportal-fleet-health.png)
+
+**Three groups split the servers you can see, and add up to all of them.** Each shows its count and its share. Next to the Servers heading, the page counts your servers, keys and feeds, each a link to its list.
+
+* **Up to date:** active servers whose Patch Status is Up to date.
+* **Needs action:** active servers with a red Patch Status: New patches available, Legacy agent, Not patched or Patching failed.
+* **Needs a look:** every other server. That covers the silent servers, the servers that never checked in, and the active servers with a grey Patch Status: No patches available, Not registered or No status.
+
+**A server's check-in decides first.** A server with no check-in for `SERVER_SILENT_AFTER_DAYS` days, 30 by default, is silent. It counts in Needs a look whatever its Patch Status says. With `PATCH_STATUS_ENABLED` off, servers have no Patch Status, and the groups are Active, Silent and Never checked in.
+
+**Needs action and Needs a look open into one line per problem, with what to do about it.** For example, the line for servers failing to apply patches counts them by error class, such as "The agent could not reach ePortal".
+
+**Issues to fix lists every problem on one line, most urgent first.** It holds the lines of both groups, from servers failing to apply patches down to silent servers. It also lists the enabled keys that use 90% or more of their server limit, since at its limit a key refuses new registrations.
+
+## Distribution
+
+**Monitor › Distribution shows the uptime, CPU architecture, distro and kernel of the servers you select.** ePortal 3.x called this page Overview. Its old address, `/admin/health/`, opens it.
+
+![Distribution page with its filters and Selected servers: 10000 of 10000, above the uptime distribution chart, the max, average and median uptime, and the CPU arch distribution chart, each chart with its table](/images/eportal-distribution.png)
+
+**The filters at the top select the servers.** They are the servers list's own: **Unit** (for an administrator at the global URL, with business units on), **Tag**, **Tag Value**, **Min days inactive** and **Max days inactive**. The last two bound the days since a server's last kernel check-in. **Selected servers** counts the servers they select, out of all you can see.
+
+**A chart slice opens Monitor › Servers on the servers it counts.** Each chart has a table under it with the same figures, where each row is a link too, but the uptime table's **not reported** row.
 
 ### Uptime distribution
 
-This section shows the uptime of servers where our agent is installed.
-Uptime refers to how long the server has been running without a reboot.
+**The uptime chart groups the selected servers by how long each has run since its last reboot.**
 
 The donut chart categorizes server uptime into:
 
@@ -1665,62 +1703,40 @@ The donut chart categorizes server uptime into:
 - **12 to 18 months**
 - **over 18 months**
 
+A month here is 30 days. The table counts the servers that report no uptime on a **not reported** row.
+
 Additional metrics:
 
-- **Max uptime** — the longest uptime among servers with a reporting agent
-- **Average uptime** — average uptime across these servers
-- **Median uptime** — median uptime across these servers
-
-:::tip Interactive charts
-You can click on any segment of the donut chart to drill down and filter the server list. This allows you to explore which servers fall into each uptime category and view detailed information about them.
-:::
-
-![Overview page with the uptime distribution donut chart, max, average and median uptime, and the CPU arch distribution chart](/images/overview_uptime_distribution.png)
+- **Max uptime**: the longest uptime among the selected servers
+- **Average uptime**: average uptime across the servers that report one
+- **Median uptime**: median uptime across the servers that report one
 
 ### CPU arch distribution
 
 Shows the breakdown of CPU architectures detected on servers.
 If the architecture is not reported, it appears as `unknown`.
 
-:::tip Interactive charts
-Click on any segment of the donut chart to filter the server list and view servers with that specific architecture. See also the [Uptime distribution](#uptime-distribution) section for similar functionality.
-:::
-
-![CPU arch distribution donut chart with a tooltip showing the number of aarch64 servers](/images/overview_arch_distribution.png)
-
 ### OS distribution
 
-This table displays the top 10 most common operating system distributions among the selected servers,
-along with how many of those servers have KernelCare (KCare) or LibCare enabled:
+**The OS distribution table counts the selected servers per distro and version, by how recently each checked in.**
 
-- **KCare active** — server has KCare enabled and is actively reporting
-- **KCare silent** — server has KCare enabled, but is not currently reporting
-- **LibCare active** — server has LibCare enabled and is actively reporting
-- **LibCare silent** — server has LibCare enabled, but is not currently reporting
+![OS distribution (top 10) table with KCare active, silent and never checked in, and Userland active and silent server counts per distro, an others row, a total row, and a note on the 40 servers with no KCare key](/images/eportal-distribution-os.png)
 
-The LibCare usage statistics show how many servers have LibCare enabled and are actively using it versus those that have it enabled but are not currently reporting. This helps you understand LibCare adoption and usage across your infrastructure.
+- **KCare active servers**: checked in for KernelCare within `SERVER_SILENT_AFTER_DAYS` days
+- **KCare silent servers**: checked in for KernelCare, but not within those days
+- **KCare never checked in**: registered, but never checked in
+- **Userland active servers**: checked in for a userspace library within those days
+- **Userland silent servers**: checked in for a userspace library, but not within those days
 
-If more than 10 OS types are detected, the rest are grouped under an **"Other"** row.
-A **Total** row summarizes all servers.
+The table lists distros by KCare active servers, then silent, then never checked in, most first. Distros with only Userland servers come after them. With more than ten distros, the tenth row, **others**, sums the rest. A **total** row sums all of them.
 
-![OS distribution (top 10) table with KernelCare and LibCare active and silent server counts per distro and a total row](/images/overview_os_distribution.png)
+A note under the table counts the selected servers with no KCare key. Their key is gone, or doesn't serve KernelCare patches, so the KCare columns leave them out.
 
 ### Kernel distribution
 
-This section lists the top 10 kernel versions detected across the selected servers,
-along with how many servers are running each version with KCare enabled:
+**The kernel distribution table counts the selected servers per kernel version, such as 5.14, with the same KCare columns.** It follows the same top-10, **others** and **total** rules as the OS table.
 
-- **KCare active** — server has KCare enabled and is actively reporting
-- **KCare silent** — server has KCare enabled, but is not currently reporting
-
-If more than 10 kernel versions are detected, the rest are grouped under an "Other" row.
-A **Total** row summarizes all servers.
-
-![Kernel distribution (top 10) table with KernelCare active and silent server counts per kernel version and a total row](/images/overview_kernel_distribution.png)
-
-### Effective kernels
-
-The Overview page also displays a list of **effective kernels** — the kernels that are actually in use across your servers. This differs from the [kernel distribution chart](#kernel-distribution) above in that it shows the complete list of active kernels rather than just the top 10, helping you identify all kernel versions that need patch coverage.
+![Kernel distribution (top 10) table with KCare active, silent and never checked in server counts per kernel version, an unknown row and a total row](/images/eportal-distribution-kernels.png)
 
 ## How to setup ePortal to use HTTPS
 
@@ -2636,6 +2652,11 @@ If you experience problems configuring the patch source or have problems accessi
 
 The above command will create an archive with the collected data and output the path to it.
 You can inspect the contents of the archive if necessary and then send it to the support team.
+
+**Configure › System › Send doctor report does the same from the UI.** It is open to users with the `admin` role outside any business unit. Under **Report delivery**, choose one:
+
+* **Upload to TuxCare support** sends the report through the patch source, which must be set, and shows a reference to give support.
+* **Generate only and download** keeps the report on this node, for you to download, for `DOCTOR_REPORT_RETENTION_PERIOD`.
 
 ## Related Pages
 
