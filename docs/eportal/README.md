@@ -51,7 +51,11 @@ As far as other requirements concerned, we have tested the following configurati
   * 1 CPU
   * 4 GB RAM
 
+For several nodes on one PostgreSQL database, see [Host requirements](/eportal/postgresql/#host-requirements).
+
 ## Installation
+
+To run several ePortal nodes for one fleet, see [High availability](#high-availability).
 
 ::: tip Note
 If you are installing for the first time, please confirm with our sales engineering team at [sales@tuxcare.com](mailto:sales@tuxcare.com) **BEFORE** trying the installation via the documentation below. Please note that support tickets resulting from not following this recommendation will not be accepted.
@@ -1798,6 +1802,15 @@ As an alternative you can use ePortal's special endpoint to update patch server 
 
 ## High availability
 
+**Several ePortal nodes can serve one fleet, in one of two ways.** Agents reach the nodes through one host name, by DNS or a load balancer.
+
+* **[Replication](#replication):** each node keeps its own SQLite database, and the nodes copy changes to each other. It works on every supported distribution, from ePortal 1.28.
+* **[PostgreSQL mode](/eportal/postgresql/):** the nodes keep all their state in one shared PostgreSQL database, your own or Amazon RDS for PostgreSQL, and copy nothing, so you can replace a node or add one at any time. It is production-ready from ePortal 4.0, needs PostgreSQL 16 or later, and is not available on CentOS 7, Ubuntu 20.04 or Debian 11.
+
+A cluster uses one of the two: nodes in PostgreSQL mode don't replicate. To move a replicated cluster to PostgreSQL, see [Move a replicated SQLite cluster](/eportal/postgresql/#move-a-replicated-sqlite-cluster).
+
+## Replication
+
 Starting from version 1.28, ePortal supports application level replication. It
 allows to propagate changes in both ways – from a leader to followers and from
 followers to the leader.
@@ -2348,6 +2361,10 @@ Example logrotate config:
     compress
 }
 ```
+
+## Metrics
+
+ePortal can send its metrics to your StatsD collector: see [ePortal metrics](/eportal/metrics/).
 
 ## Nagios & Zabbix support
 
