@@ -58,6 +58,69 @@
 
 </ELSSteps>
 
+## Migrating from Red Hat Enterprise Linux 6
+
+TuxCare offers Endless Lifecycle Support (ELS) for CentOS 6, not for Red Hat Enterprise Linux (RHEL) 6. To put a RHEL 6 server under ELS, convert it to CentOS 6.10 first with the TuxCare migration script, then follow [Installation](#installation) above.
+
+<ELSPrerequisites id="migration-prerequisites">
+
+* Root access to the server
+* RHEL 6.x — Server, Workstation, Client, or ComputeNode. The script stops if the server is not RHEL 6.x, or is already CentOS
+* Architecture: x86_64, or 32-bit x86 (i386/i686)
+* `bash`, `coreutils`, `grep`, `gawk`, `sed`, `tar`, `gzip`, `curl`, `rpm`, and `yum` — all present on a minimal RHEL 6 install
+* TCP port 443 open to `repo.els.tuxcare.com` on x86_64, or to `archive.kernel.org`, `vault.centos.org`, and `mirror.nsc.liu.se` on i386
+
+</ELSPrerequisites>
+
+:::warning Note:
+Back up the server, or take a snapshot of it, before you start. The script does not unregister the server from Red Hat: to release its subscription, run `subscription-manager unregister` before you migrate.
+:::
+
+<ELSSteps>
+
+1. Download the migration script
+
+   ```
+   curl -fsSLO https://repo.els.tuxcare.com/centos6-els/migration_to_centos.sh
+   ```
+
+2. Run the script as root
+
+   ```
+   bash migration_to_centos.sh
+   ```
+
+   On a 32-bit system running a 64-bit kernel, run `linux32 bash migration_to_centos.sh` instead. The script stops otherwise, because yum would take the x86_64 repositories.
+
+   The script lists what it will change and asks for confirmation. Add `-f` to skip the prompt on an unattended run, or `-h` to print the options and the exit codes.
+
+   It downloads `centos-release` 6.10 and verifies its checksum before it changes anything on the server. It then removes the RHEL subscription, RHN, and release packages, backs up the RHSM and RHN state to `/root/rhel-state-backup-<timestamp>.tar.gz`, disables `/etc/yum.repos.d/redhat.repo`, installs `centos-release` 6.10, and points the CentOS repositories at the mirror that served the verified package.
+
+   The script writes every step to `/var/log/migration_to_centos.log`.
+
+3. Update the system and reboot
+
+   ```
+   yum update
+   reboot
+   ```
+
+4. Verify that the server is now CentOS 6.10
+
+   ```
+   cat /etc/centos-release
+   ```
+
+   Example:
+
+   ```
+   CentOS release 6.10 (Final)
+   ```
+
+</ELSSteps>
+
+The server now runs CentOS 6.10. Go to [Installation](#installation) above to add the CentOS 6 ELS repository.
+
 ## What's Next?
 
 <WhatsNext hide-title>
