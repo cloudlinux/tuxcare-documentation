@@ -254,77 +254,172 @@ differently from 3.8:
 
 **GET /admin/api/servers**
 
-Filters servers on various criteria, iterate through list and get
-server counts.
+Lists the servers that match every filter you send, one page at a time, and counts them.
 
-Requires basic authorization with read only user permissions.
+Any user can call it, a Viewer included. See [Signing in](#signing-in).
 
 **Query string parameters:**
 
-* `hostname`: String, optional. Return servers with a hostname like value. Value can
-  contain `%` placeholder to match any string.
-* `ip`: String, optional. Return servers with IP like value. Value can
-  contain `%` placeholder to match any string.
-* `service_id`: String, optional. Return a single server with the service ID
-  equal to the provided value.
-* `feed`: String, optional. Return servers attached to feed. Use `main`
-  for default feed.
-* `key`: String, optional. Return servers registered to key.
+* `hostname`: String, optional. Return servers whose hostname matches the whole value,
+  ignoring case. `%` matches any string and `_` any one character. For example,
+  `hostname=web%` matches `web01.example.com`, and `hostname=web` matches only `web`.
+* `ip`: String, optional. Return servers whose IP matches the whole value, with the same
+  wildcards. For example, `ip=192.0.2.%`.
+* `server_id`: String, optional. Return the server with exactly this ID, case included.
+  `%` and `_` are plain characters here. Earlier versions of this page called it
+  `service_id`, a name ePortal never read. Since 4.0, `service_id` gets `400`
+  `unknown-params`.
+* `feed`: String, optional. Return servers on this feed. Use `main` for the default feed.
+  With business units, the feed of that name in every unit the request reaches matches.
+  An empty `feed=` is no filter.
+* `key`: String, optional. Return servers registered with exactly this key. An empty
+  `key=` is no filter.
 * `registered_age`: Integer, optional. Return servers registered more than
   `registered_age` days ago. If `registered_age` is negative then return
   servers registered less or equal -`registered_age` days ago. For example:
   `registered_age=-3` means to return servers registered 3 or less days ago.
   Hours can be specified by adding `h` suffix: `registered_age=4h` selects
-  servers registered more than 4 hours ago.
+  servers registered more than 4 hours ago. For the allowed range, see [Limits](#limits).
 * `checkin_age`: Integer, optional. Return servers sent check-in more than
-  `checkin_age` days ago. For negative values see `registered_age`.
+  `checkin_age` days ago. For negative values see `registered_age`. A server that never
+  checked in counts as older than any `checkin_age` of 0 or more.
 * `updated_age`: Integer, optional. Return servers loaded patches more than
-  `updated_age` days ago. For negative values see `registered_age`.
+  `updated_age` days ago. For negative values see `registered_age`. A server that never
+  loaded patches counts as older than any `updated_age` of 0 or more.
 * `is_updated`: Boolean, optional. If `true` then return servers updated to latest
-  available patches. If `false` return servers without latest patches.
+  available patches. If `false` return servers without latest patches. For how it
+  differs from `patch_status`, see
+  [Two ways to ask whether a server is patched](#two-ways-to-ask-whether-a-server-is-patched).
+  With business units, send `unit_id`: at the global URL without it, `is_updated`
+  compares each server with the default unit's feed of the same name.
+* `patch_status`: String, optional. Return servers with one of these patch statuses. Send
+  several as a comma-separated list, or by repeating the parameter, not both. The values
+  are in [Patch status values](#patch-status-values).
+* `tag`: String, optional. Return servers with a matching tag, ignoring case. `name`
+  matches the tag whatever its value, and `name:value` matches that value exactly. For
+  example, `tag=env` or `tag=env:prod`.
+* `tag_id_include`: Integer, optional. Return servers that have at least one of these
+  tags, by tag ID. Send one ID, several comma-separated (`tag_id_include=1,5`), or repeat
+  the parameter. `__none__` among them stands for a server with no tags. To find a tag's
+  ID, see [List tags](#list-tags).
+* `tag_id_exclude`: Integer, optional. Return servers that have none of these tags, in
+  the same forms as `tag_id_include`. A server with no tags at all is included.
+* `tag_value`: String, optional. Return servers where the value of any of their tags
+  contains this text, ignoring case. It checks every tag of the server, not only the tags
+  that `tag_id_include` picked.
+* `unit_id`: Integer, optional. The business unit to list. Without it, the global URL
+  lists every unit's servers. See [Business units](#business-units).
 * `limit`: Integer, optional. Limit result to a specified number of entries. By
   default `limit` is 10.
 * `offset`: Integer, optional. Set result to a specified offset. `limit` and
-  `offset` can be used to iterate through result.
+  `offset` can be used to iterate through result. The list is sorted by server ID.
 * `only_count`: Boolean, optional. Return server count only.
-* `tag`: String, optional. Adds filter by server tag. E.g `tag=env:test` or `tag=ubuntu`.
+* `iso8601_timeformat`: Boolean, optional. With `true`, the `registered`, `checkin` and
+  `updated` times are ISO 8601 with a UTC offset, such as
+  `2026-12-13T07:57:28.730948+00:00`. By default they look like
+  `2026-12-13 07:57:28.730948`, in UTC.
+
+ePortal refuses a parameter it doesn't know with `400`, so a misspelled filter doesn't
+return the whole fleet. See [Errors](#errors).
 
 **Response:**
 
+`count` is the number of servers that match the filters, whatever `limit` and `offset` you
+send.
+
 ```json
 {
-    "count": 42,
-    "limit": 10,
-    "offset": 0,
+    "count": 249,
     "result": [
         {
-            "id": "99c97tz44uKX13b5",
-            "ip": "10.51.16.72",
-            "hostname": "localhost.localdomain",
-            "key": "some-key",
-            "feed": "main",
-            "registered": "2021-04-08 16:43:23.907671",
-            "checkin": "2021-07-12 17:35:56.065077",
-            "updated": "2021-06-01 16:37:03.000000",
-            "euname": "3.10.0-1160.25.1.el7",        // effective kernel version
-            "release": "3.10.0-957.5.1.el7.x86_64",  // installed kernel version
-            "kernel_id": "9647204d2708cad906a75944ee56ac68fc5b5704",
-            "patch_level": 49,
-            "patch_type": "default",
-            "tags": null,
-            "uptime": 6394092,
-            "version": "#1 SMP Fri Feb 1 14:54:57 UTC 2019",
-            "virt": "kvm",
-            "kcare_version": "2.44-2",
-            "distro": "CentOS Linux",
-            "distro_version": "7.6.1810",
+            "id": "00gOLsYztehhsmLD",
+            "registered": "2025-05-25 17:18:27.074680",
+            "key": "web-prod",
+            "ip": "192.0.2.221",
+            "patch_level": 2,
+            "uptime": 1362356,
+            "kernel_id": "efb7b80f714193a5161341c66492555c08470345",
+            "distro_version": "8.10",
+            "distro": "AlmaLinux",
+            "hostname": "web-prod-132.example.com",
             "machine": "x86_64",
-            "processor": "x86_64"
+            "processor": "x86_64",
+            "release": "4.18.0-553.40.1.el8_10.x86_64",  // installed kernel version
+            "version": "#1 SMP",
+            "kcare_version": "2.96-1",
+            "virt": "kvm",
+            "euname": "4.18.0-553.40.1.el8_10.x86_64",   // effective kernel version
+            "checkin": "2026-12-13 08:28:08.341005",
+            "updated": "2026-12-03 19:14:16.958582",
+            "patch_type": "default",
+            "patchset": "K20220214_03",
+            "secure_boot": null,
+            "capabilities": -1,
+            "perf_metrics": null,
+            "update_error": "Conflicting kernel module kpatch_5_14_0 is loaded",
+            "feed": "main",
+            "tags": "env:prod;team:web;region:us-west-2",
+            "latest_patchset": "K20220214_03",
+            "patch_status": "patching_failed"
         },
         ...
-    ]
+    ],
+    "limit": 2,
+    "offset": 0
 }
 ```
+
+* `tags`: the server's tags as `name` or `name:value`, separated by `;`. `null` for a
+  server with no tags.
+* `update_error`: the error the agent reported for its last update, empty if none. `null`
+  for an agent too old to report one.
+* `patch_status`: the server's patch status, one of the values below.
+* `latest_patchset`: the newest patchset for the server's kernel on its feed.
+
+`patch_status` and `latest_patchset` are `null` while the `PATCH_STATUS_ENABLED` setting
+is off.
+
+**Example:**
+
+List production servers whose last update failed:
+
+```
+curl -u admin:<password> 'https://eportal.example.com/admin/api/servers?tag=env:prod&patch_status=patching_failed&limit=2'
+```
+
+Count the servers in either of two tags, by tag ID:
+
+```
+curl -u admin:<password> 'https://eportal.example.com/admin/api/servers?tag_id_include=1,5&only_count=true'
+{"count": 5157, "result": [], "limit": 10, "offset": 0}
+```
+
+### Patch status values
+
+**`patch_status` says whether a server needs your attention.** It is the status
+**Monitor › Servers** shows, and the filter takes the same values:
+
+| Value | Meaning |
+|---|---|
+| `up_to_date` | At the newest patch level on its feed, or every newer level came out less than `PATCH_STATUS_LAG_HOURS` ago. Nothing to do. |
+| `new_patches_available` | Patches are loaded, and a newer level is available. Run `kcarectl --update` on the server. |
+| `legacy_agent` | A newer level is available only to a newer agent. Update the KernelCare agent. |
+| `not_patched` | No patches are loaded, and the agent reported no error. Find out why nothing is loaded. |
+| `patching_failed` | The agent reported an error, with or without patches loaded. Read `update_error`. |
+| `no_patches_available` | The server's feed has no patches for its kernel. |
+| `not_registered` | The server has no key, or names a key that doesn't exist on this ePortal, so it is on no feed. |
+| `no_status` | The agent hasn't reported a kernel or a patch level yet. |
+
+A value outside this list gets `400`. While `PATCH_STATUS_ENABLED` is off, the
+`patch_status` filter gets `400` too.
+
+### Two ways to ask whether a server is patched
+
+**`is_updated` and `patch_status` answer different questions, so they can disagree on one
+server.** `is_updated=true` means the server runs the newest level on its feed right now.
+`patch_status` forgives a level released less than `PATCH_STATUS_LAG_HOURS` ago (24 by
+default). For that long after a release, a server can be `is_updated=false` and
+`patch_status: "up_to_date"` at once, and both answers are right.
 
 ## Register host
 
@@ -364,17 +459,27 @@ curl -X POST https://eportal.corp.com/admin/api/register -F key=test
 
 **POST /admin/api/delete_server**
 
-Removes registered servers by IP, hostname or server_id
+Removes the registered servers that match every value you send: an IP, a hostname, a
+server ID, or a combination.
 
-Requires basic authorization with admin user permissions.
+Needs an Administrator, a Unit Administrator or a Unit Patch Manager.
 
-**Query string parameters:**
+**Query string or form parameters:**
 
 * `hostname`: String, optional. Server's hostname to delete.
 * `ip`: String, optional. Server's IP to delete.
 * `server_id`: String, optional. Server's id to delete.
+* `unit_id`: Integer, optional. The business unit to delete in. Without it, the global
+  URL reaches only the default unit's servers, because an IP or a hostname can repeat
+  across units. See [Business units](#business-units).
 
-Endpoint requires at least one parameter `hostname`, `ip` or `server_id`.
+Endpoint requires at least one parameter `hostname`, `ip` or `server_id`. Without one, the
+answer is `400` `{"error": "bad-request", "details": "ip, hostname or server_id are required"}`.
+
+**Each value must match exactly, case included.** `%` and `_` are plain characters here,
+unlike in [List servers](#list-servers), so a delete never takes a pattern. The endpoint
+reaches only servers whose key exists in the unit: to delete a server whose key is gone,
+use **Monitor › Servers**.
 
 **Response:**
 
@@ -403,13 +508,22 @@ It can be more convenient to use on of:
 
 **DELETE /admin/api/servers**
 
-Removes registered servers by the latest check-in age.
+Removes the servers whose latest check-in is older than `checkin_age` days.
 
-Requires basic authorization with admin user permissions.
+Needs an Administrator, a Unit Administrator or a Unit Patch Manager.
 
-**Query string parameters:**
+**Query string or form parameters:**
 
-* `checkin_age`: Integer, required, greater or equal 1. Delete servers that sent latest check-in more than `checkin_age` days ago.
+* `checkin_age`: Integer, required, 1 to 365000. Delete servers that sent latest check-in more than `checkin_age` days ago.
+* `include_never_checked_in`: Boolean, optional. With `true`, a server that never checked
+  in is deleted too, aged from its registration. By default it stays.
+* `unit_id`: Integer, optional. The business unit to delete in. Without it, the global
+  URL reaches every unit. See [Business units](#business-units).
+
+**It deletes only servers on a key that lists the `kernel` product, or no product at all.**
+Only those servers send check-ins. A server on another key, or whose key is gone, stays,
+because its silence doesn't mean it is gone. So the endpoint can delete fewer servers than
+`GET /admin/api/servers` lists for the same `checkin_age`.
 
 **Response:**
 
@@ -433,7 +547,7 @@ curl --user admin:admin-password -X DELETE https://eportal.corp.com/admin/api/se
 
 If feed already exists request modifies it.
 
-Requires write permissions and accepts basic authorization.
+Needs an Administrator or a Unit Administrator.
 
 **Query string/Form/JSON parameters:**
 
@@ -470,7 +584,7 @@ curl -X POST -u admin -d name=test-feed -d auto=true https://eportal.corp.com/ad
 Returns list of existing feeds. Take note: `main` feed is alway present
 and couldn't be modified.
 
-Requires read permissions and accepts basic authorization.
+Any user can call it, a Viewer included.
 
 **Response:**
 
@@ -497,7 +611,7 @@ curl -u admin https://eportal.corp.com/admin/api/feeds/
 
 **DELETE /admin/api/feeds/:feed-name**
 
-Requires write permissions and accepts basic authorization.
+Needs an Administrator or a Unit Administrator.
 
 **Response:**
 
@@ -519,43 +633,74 @@ curl -X DELETE -u admin https://eportal.corp.com/admin/api/feeds/test-feed
 
 If key already exists request modifies it.
 
-Requires write permissions and accepts basic authorization.
+Needs an Administrator, a Unit Administrator or a Unit Patch Manager.
 
 **Query string/Form/JSON parameters:**
 
 * `key`: String, optional. Name of created or modified key. If it's empty
   random key is generated.
-* `feed`: String, optional. Name of attached feed. `main` by default.
+* `feed`: String, optional. Name of attached feed. `main` by default. A feed that doesn't
+  exist in the key's unit gets `400` `{"error": "invalid-feed-name"}`.
 * `note`: String, optional. Description of the key.
-* `server_limit`: Integer, optional. Advisory limit of a maximum number of hosts
-  one can register on the key.
+* `server_limit`: Integer, optional. The most servers the key registers. A registration
+  past it gets `key-limit-reached`. `0`, the default, means no limit.
+* `product`: String, optional. A product the key's servers get: `kernel`, `libcare`,
+  `qemu` or `tuxcare-esu`. Repeat it for several. A key that names none gets `kernel`,
+  `libcare` and `qemu`, and `products` reads `null`. An unknown product gets `400`.
+* `enabled`: Boolean, optional. `false` disables the key and `true` enables it. Without
+  it, the key keeps its state.
+* `unit_id`: Integer, optional. The business unit to write the key in. Without it, the
+  global URL writes in the default unit. See [Business units](#business-units).
+
+**Each call writes the key's `server_limit` and products, so an update must send both
+again.** Without `server_limit`, the key's limit becomes `0`, no limit. Without `product`,
+the key names no products and gets the default ones. `feed`, `note` and `enabled` keep
+their values when you leave them out.
+
+**A disabled key refuses new registrations, and its servers get no patches until you
+enable it again.** Its servers stay registered. A registration with a disabled key gets
+`400` `{"error": "invalid-key"}`, as with a key that doesn't exist.
 
 **Response:**
+
+The key as stored. An answer to a request that sends `enabled` adds the key's `enabled`.
 
 ```json
 {
   "result": {
-    "key": "key",
-    "feed": "feed-name",
-    "note": "some-note",
-    "server_limit": 0
+    "key": "web-prod",
+    "server_limit": 50,
+    "note": "Web servers",
+    "feed": "main",
+    "products": null,
+    "enabled": false
   }
 }
 ```
 
 **Example:**
 
+Disable the key `web-prod`, which has a limit of 50 servers and names no products. The
+request sends `server_limit` again, and sends no `product`, to keep both as they are:
+
 ```
-curl -X POST -u admin -d key=test-key -d feed=test-feed https://eportal.corp.com/admin/api/keys/
+curl -X POST -u admin:<password> -d key=web-prod -d server_limit=50 -d enabled=false https://eportal.example.com/admin/api/keys/
 ```
 
 ## List keys
 
 **GET /admin/api/keys/**
 
-Returns list of existing keys.
+Returns the keys, sorted by name.
 
-Requires read permissions and accepts basic authorization.
+Any user can call it, a Viewer included.
+
+**Query string parameters:**
+
+* `with_enabled`: Boolean, optional. With `true`, each key carries `enabled`, `false`
+  for a disabled key.
+* `unit_id`: Integer, optional. The business unit to list. Without it, the global URL
+  lists every unit's keys. See [Business units](#business-units).
 
 **Response:**
 
@@ -563,10 +708,20 @@ Requires read permissions and accepts basic authorization.
 {
   "result": [
     {
-      "key": "test",
+      "key": "web-dev",
+      "server_limit": 0,
+      "note": "Test lab",
+      "feed": "test",
+      "products": null,
+      "enabled": true
+    },
+    {
+      "key": "web-legacy",
+      "server_limit": 0,
+      "note": "Retired datacenter",
       "feed": "main",
-      "note": null,
-      "server_limit": 0
+      "products": null,
+      "enabled": false
     },
     ...
   ]
@@ -576,14 +731,44 @@ Requires read permissions and accepts basic authorization.
 **Example:**
 
 ```
-curl -u admin https://eportal.corp.com/admin/api/keys/
+curl -u admin:<password> 'https://eportal.example.com/admin/api/keys/?with_enabled=true'
 ```
 
 ## Delete key
 
 **DELETE /admin/api/keys/:key**
 
-Requires write permissions and accepts basic authorization.
+Deletes a key. A key with registered servers has to say what happens to them.
+
+Needs an Administrator, a Unit Administrator or a Unit Patch Manager.
+
+**Query string parameters:**
+
+* `delete_servers`: Boolean, optional. With `true`, the key's servers are deleted with it.
+* `migrate_servers_to`: String, optional. A key of the same unit to move the servers to.
+* `unit_id`: Integer, optional. The business unit to delete in. Without it, the global
+  URL finds the key in any unit, since a key name is unique across units. See
+  [Business units](#business-units).
+
+**A key that still has servers is not deleted without `delete_servers` or
+`migrate_servers_to`.** The answer is `409`, and `refusal` names the reason for a script to
+branch on:
+
+```json
+{
+  "error": "Key \"web-prod\" still has 3 servers. Pass delete_servers=true, or migrate_servers_to=<key>.",
+  "refusal": "no-disposition"
+}
+```
+
+| Status | `refusal` | When |
+|---|---|---|
+| `409` | `no-disposition` | The key has servers, and the request sends neither parameter. |
+| `400` | `contradictory` | The request sends both parameters. |
+| `404` | `target-gone` | `migrate_servers_to` names a key that doesn't exist. |
+| `409` | `target-is-source` | `migrate_servers_to` names the key being deleted. |
+| `409` | `target-other-unit` | `migrate_servers_to` names a key of another unit. Only at the global URL without `unit_id`: elsewhere, another unit's key gets `404` `target-gone`. |
+| `409` | `target-over-limit` | The servers would take the target key past its `server_limit`. |
 
 **Response:**
 
@@ -595,8 +780,10 @@ Requires write permissions and accepts basic authorization.
 
 **Example:**
 
+Delete the key `web-test` and move its servers to `web-prod`:
+
 ```
-curl -X DELETE -u admin https://eportal.corp.com/admin/api/keys/test-key
+curl -X DELETE -u admin:<password> 'https://eportal.example.com/admin/api/keys/web-test?migrate_servers_to=web-prod'
 ```
 
 ## List patchsets
@@ -604,16 +791,20 @@ curl -X DELETE -u admin https://eportal.corp.com/admin/api/keys/test-key
 **GET /admin/api/patchsets/**
 
 Endpoint lists available patchsets for a specified feed and product, optionally filtered by distribution(s). The distro filter narrows results to only those patchsets that apply to the specified distributions.
-If no distro is provided, patchsets for all available distributions are returned. Results are returned from oldest to newest patchsets.
+If no distro is provided, patchsets for all available distributions are returned. Results are sorted by patchset name.
 
-Requires read permissions and accepts basic authorization.
+Any user can call it, a Viewer included.
 
 **Query string parameters:**
 
-* `feed`: String, optional. Name of the feed to list patchsets for. `main` by default.
-* `product`: String, optional. Possible values are: `kernel`, `user`, `qemu`, `db`.
-  Selects a patchstore for a specified product. `kernel` by default.
+* `feed`: String, optional. Name of the feed to list patchsets for. `main` by default. A
+  feed that doesn't exist gets `400` `{"error": "invalid-feed-name"}`.
+* `product`: String, optional. Possible values are: `kernel`, `user`, `qemu`.
+  Selects a patchstore for a specified product. `kernel` by default. Any other value gets
+  `400`.
 * `distro`:	String (multi), optional.	Filters results by one or more Linux distributions. Can be passed multiple times, e.g., `?distro=centos7&distro=almalinux8`.
+* `unit_id`: Integer, optional. The business unit whose feed to read. Without it, the
+  global URL reads the default unit. See [Business units](#business-units).
 
 **Response:**
 
@@ -622,7 +813,7 @@ Requires read permissions and accepts basic authorization.
   "result": [
     {
       "patchset": "patchset-name",
-      "status": "enabled", // possible values are: enabled, disabled, not-downloaded, undeployed
+      "status": "enabled", // see the list below
       "distros": ["distro-1", "distro-2"]
     },
     ...
@@ -630,38 +821,103 @@ Requires read permissions and accepts basic authorization.
 }
 ```
 
+`status` is the patchset's state in the feed, as the feed's column on the
+patchset lists under **Operate** shows it:
+
+* `enabled`: deployed to the feed and enabled. The feed's servers get its patches, also
+  when the feed's channel no longer lists it.
+* `disabled`: deployed to the feed and held disabled. "Enable all up to" and auto-updates
+  pass it over, and only `enable` turns it on.
+* `undeployed`: downloaded, and not on this feed. Nothing holds it off.
+* `not-downloaded`: the feed's channel lists it, and this ePortal hasn't downloaded it.
+  `enable` downloads it.
+* `enabled-later`: not served yet. The feed's auto-update enables it once the feed's
+  delay is over.
+* `not-available`: the feed's channel doesn't list it, and the feed doesn't have it. It
+  can't be enabled.
+* `blocked`: the patch source blocks it on the feed's channel. The next auto-update
+  disables it if it is enabled.
+
+The patchset lists under **Operate** hide a patchset that is unavailable on every feed. The
+API always lists it.
+
 **Example:**
 
 ```
-curl -u admin 'https://eportal.corp.com/admin/api/patchsets/?feed=main&product=kernel&distro=almalinux8'
+curl -u admin:<password> 'https://eportal.example.com/admin/api/patchsets/?feed=main&product=kernel&distro=almalinux8'
 ```
 
 ## Manage patchsets
 
 **POST /admin/api/patchsets/manage**
 
-Allows to perform deploy actions on the patchsets.
+Enables, disables or undeploys a patchset on one or more feeds.
 
-Requires write permissions and accepts basic authorization.
+Needs an Administrator, a Unit Administrator or a Unit Patch Manager.
 
-**Query string parameters:**
+**Query string or form parameters:**
 
 * `patchset`: String, required. Name of the patchset to operate on.
 * `feed`: String, required. Name of the feed to operate on. Can be specified
-  multiple times.
+  multiple times. `all` means every feed of the unit. A request without `feed` gets
+  `400` `invalid-patchset`.
 * `action`: String, requred. Operartion to perform:
   - `enable`: enable specified patchset.
   - `disable`: disable specified patchset.
-  - `enable-upto`: enable all patchset up to (older than) specified.
-  - `undeploy-downto`: undeploy all patchsets down to (newer than) specified.
-* `product`: String, optional. Possible values are: `kernel`, `user`, `qemu`, `db`.
+  - `enable-upto`: enable every patchset up to and including this one. Patchsets held
+    disabled in the feed stay disabled.
+  - `undeploy-downto`: undeploy every patchset from the newest that the feed's channel
+    lists down to and including this one.
+  - `disable-downto`: disable every enabled patchset from the newest that the feed's
+    channel lists down to and including this one.
+* `product`: String, optional. Possible values are: `kernel`, `user`, `qemu`.
   Selects a patchstore for a specified product. `kernel` by default.
+* `unit_id`: Integer, optional. The business unit whose feeds to change. Without it, the
+  global URL changes the default unit's feeds. See [Business units](#business-units).
+
+**What the request does depends on what the patch source offers on each feed's
+channel:**
+
+* **An enable skips a feed whose channel blocks the patchset.** If the patch source
+  blocks it on every feed the request names, the request gets `400` and changes nothing.
+* **An `enable`, `enable-upto` or `disable-downto` on a feed whose channel doesn't list
+  the patchset gets `400`, and changes nothing.** With `feed=all`, such a feed is skipped
+  instead, as long as another feed lists the patchset.
+* **A `disable` or an undeploy keeps every feed it names, blocked ones included, as long
+  as one of them lists the patchset.** Taking a patchset away is what a block asks for.
+* **While the patch source can't be reached, the request reads the patchsets this ePortal
+  already has,** as the patchset lists under **Operate** do. Then any patchset this ePortal
+  holds counts as listed, on any feed the request names.
+
+**A `disable`, `undeploy-downto` or `disable-downto` is done when the answer comes.** It
+first waits for a deploy running on the node to finish. An `enable` or `enable-upto` is
+queued, and the answer comes at once.
 
 **Response:**
 
 ```json
 {
   "result": "ok"
+}
+```
+
+**Errors:**
+
+All of these get `400` and change nothing:
+
+| `error` | When |
+|---|---|
+| `Invalid parameters` | `action` or `product` has a value outside the lists above. |
+| `invalid-feed-name` | A feed doesn't exist. `details` lists the unknown feeds. |
+| `invalid-patchset` | The patchset doesn't exist on the named feeds' channels, or the patch source doesn't offer it on a feed's channel. `details` says why. |
+| `invalid-action` | `enable-upto` names a patchset deployed from an archive, which no patch source lists. |
+
+For example, a patchset that no channel of the named feeds lists:
+
+```json
+{
+  "error": "invalid-patchset",
+  "details": "Patchset 'K99999999_01' does not exist"
 }
 ```
 
@@ -679,7 +935,7 @@ curl -X POST -u admin 'https://eportal.corp.com/admin/api/patchsets/manage?patch
 
 Returns list of existing users.
 
-Requires read permissions and accepts basic authorization.
+Any user can call it, a Viewer included.
 
 **Response:**
 
@@ -707,16 +963,22 @@ curl -u admin https://eportal.corp.com/admin/api/users/
 
 **POST /admin/api/set_tags**
 
-Allows assign tags to server
+Replaces a server's tags with the ones you send.
 
-Requires write permissions and accepts basic authorization.
+Needs an Administrator, a Unit Administrator or a Unit Patch Manager.
 
-**Query string parameters:**
+**Form or JSON body parameters:**
 
 * `server_id`: String, required. ID of the server to attach tags.
-* `tags`: String, optional. String with semicolon divided tags. If the parameter is not presented, all tags will be removed
+* `tags`: String, optional. The tags, separated by `;`, each as `name` or `name:value`.
+  Without it, the request removes all the server's tags.
 
-These parameters can also be provided in the JSON body with the header `Content-Type: application/json`
+A tag name that doesn't exist yet is created in the server's unit. Unlike
+[Create/rename tag](#createrename-tag), `set_tags` doesn't check the name's
+characters.
+
+Send the parameters in the request body, as a form or as JSON with the header
+`Content-Type: application/json`. ePortal doesn't read them from the query string.
 
 **Response:**
 
@@ -726,12 +988,302 @@ These parameters can also be provided in the JSON body with the header `Content-
 }
 ```
 
+A server that doesn't exist gets `400`
+`{"error": "NoSuchServer", "details": "Server '<id>' - doesn't exist."}`.
+
 **Example:**
 
 Assign tags `test` and `stage` to server with id `test-centos`
 
 ```
-curl -X POST -u admin 'https://eportal.corp.com/admin/api/set_tags?server_id=test-centos&tags=test;stage'
+curl -X POST -u admin:<password> -d server_id=test-centos -d 'tags=test;stage' https://eportal.example.com/admin/api/set_tags
+```
+
+## List tags
+
+**GET /admin/api/tags**
+
+Lists the server tags, sorted by business unit and then by name.
+
+Any user can call it, a Viewer included.
+
+**Query string parameters:**
+
+* `name`: String, optional. Return tags whose name contains this text, ignoring case.
+  It takes letters, digits, `_`, `+` and `-`.
+* `unit_id`: Integer, optional. The business unit to list. Without it, the global URL
+  lists every unit's tags. See [Business units](#business-units).
+* `limit`: Integer, optional. The most tags to return. `0`, the default, returns every
+  tag.
+* `offset`: Integer, optional. How many tags to skip.
+
+**Response:**
+
+`count` is the number of tags that match, whatever `limit` and `offset` you send, when
+`limit` is above 0.
+
+```json
+{
+  "count": 7,
+  "result": [
+    {"tag_id": 5, "unit_id": 2, "name": "env"},
+    {"tag_id": 9, "unit_id": 3, "name": "env"}
+  ],
+  "limit": 2,
+  "offset": 1
+}
+```
+
+**Example:**
+
+```
+curl -u admin:<password> 'https://eportal.example.com/admin/api/tags?name=env&limit=2&offset=1'
+```
+
+## Create/rename tag
+
+**POST /admin/api/tags**
+
+Creates a tag, or renames one when you send its `tag_id`.
+
+Needs an Administrator, a Unit Administrator or a Unit Patch Manager.
+
+**Form or JSON body parameters:**
+
+* `name`: String, required. The tag's name: letters, digits, `_`, `+` and `-`. Any other
+  character, such as `:` or a space, gets `400`.
+* `tag_id`: Integer, optional. The tag to rename. Without it, the request creates a tag.
+* `unit_id`: Integer, optional. The business unit to create the tag in. Without it, the
+  global URL creates the tag in the default unit, and renames a tag of any unit. See
+  [Business units](#business-units).
+
+**Response:**
+
+The tag as stored, not wrapped in `result`:
+
+```json
+{"tag_id": 29, "unit_id": 0, "name": "web"}
+```
+
+| Status | `error` | When |
+|---|---|---|
+| `409` | `tag-exists` | On create, the unit already has a tag with this name. |
+| `404` | `non-existent-tag` | `tag_id` names no tag in the units the request reaches. |
+
+**Example:**
+
+```
+curl -X POST -u admin:<password> -d name=web https://eportal.example.com/admin/api/tags
+```
+
+## Delete tag
+
+**DELETE /admin/api/tags/:tag_id**
+
+Deletes a tag and removes it from every server. The servers stay.
+
+Needs an Administrator, a Unit Administrator or a Unit Patch Manager.
+
+**Query string parameters:**
+
+* `unit_id`: Integer, optional. The business unit to delete in. Without it, the global
+  URL finds the tag in any unit. See [Business units](#business-units).
+
+**Response:**
+
+```json
+{
+  "result": 1  // number of deleted tags, 0 if there is no such tag.
+}
+```
+
+**Example:**
+
+```
+curl -X DELETE -u admin:<password> https://eportal.example.com/admin/api/tags/29
+```
+
+## Tag/untag servers
+
+**POST /admin/api/tags/:tag_id/servers**
+**DELETE /admin/api/tags/:tag_id/servers**
+
+`POST` puts a tag on servers, and `DELETE` takes it off. The servers' other tags stay as
+they are.
+
+Needs an Administrator, a Unit Administrator or a Unit Patch Manager.
+
+**Form or JSON body parameters:**
+
+* `servers`: String, required. A server ID. Repeat it for up to 100 servers, or send a
+  JSON list.
+* `tag_value`: String, optional, `POST` only. The tag's value on these servers, such as
+  `prod` for `env:prod`. It takes letters, digits, `_`, `+` and `-`. Without it, the tag
+  has no value. A server that already has the tag gets the new value.
+* `unit_id`: Integer, optional. The business unit of the tag. Without it, the global URL
+  finds the tag in any unit. See [Business units](#business-units).
+
+**A tag goes only on servers of its own unit.** A server of another unit, or an ID that
+names no server, is skipped.
+
+**Response:**
+
+`result` is the number of servers tagged or untagged.
+
+```json
+{
+  "result": 2
+}
+```
+
+A `tag_id` that names no tag in the units the request reaches gets `404`
+`{"error": "non-existent-tag"}`.
+
+**Example:**
+
+Tag two servers `env:prod`, where `env` is the tag with ID 29:
+
+```
+curl -X POST -u admin:<password> -d servers=00gOLsYztehhsmLD -d servers=09vxXYTa5SJvWKZW -d tag_value=prod https://eportal.example.com/admin/api/tags/29/servers
+```
+
+## List settings
+
+**GET /admin/api/settings**
+
+Lists every setting, with its current value and where the value comes from. It is the
+data the **Configure › System › Configuration** page shows.
+
+Needs an Administrator. With business units, only at the global URL: a unit's URL gets
+`403` `{"error": "forbidden"}`. The same holds for every settings endpoint.
+
+**Response:**
+
+```json
+{
+  "result": [
+    {
+      "name": "SERVER_SILENT_AFTER_DAYS",
+      "section": "Interface",
+      "value": 30,
+      "is_secret": false,
+      "source": "default",
+      "source_text": "Default",
+      "stored_by": null,
+      "stored_via": null,
+      "stored_at": null,
+      "applies_after_restart": false
+    },
+    {
+      "name": "USE_BROWSER_TIMEZONE_FOR_UI",
+      "section": "Interface",
+      "value": true,
+      "is_secret": false,
+      "source": "stored",
+      "source_text": "Set in the UI",
+      "stored_by": "admin",
+      "stored_via": "ui",
+      "stored_at": "2026-12-16T09:01:24.228926+00:00",
+      "applies_after_restart": true
+    },
+    ...
+  ]
+}
+```
+
+* `value`: the value in the setting's type: a number, `true` or `false`, text, a list, or
+  `null` where it is unset. A secret's value shows as `**********`, a URL shows with its
+  user and password masked, and an unset secret is empty.
+* `source`: `stored` for a value stored in the database, `default`, `derived` for a value
+  computed from other settings, or the file or environment variable that sets it.
+* `source_text`: the same, as the Configuration page words it.
+* `stored_by`, `stored_via`, `stored_at`: who stored the value, how (`ui`, `cli` or
+  `api`) and when. `null` where nothing is stored.
+* `applies_after_restart`: `true` where a changed value takes effect only after
+  ePortal restarts.
+
+**Example:**
+
+```
+curl -u admin:<password> https://eportal.example.com/admin/api/settings
+```
+
+## Get setting
+
+**GET /admin/api/settings/:name**
+
+Returns one setting, in the same form as [List settings](#list-settings) under `result`.
+A name that names no setting gets `404`.
+
+```
+curl -u admin:<password> https://eportal.example.com/admin/api/settings/NO_SUCH_SETTING
+{"error": "unknown-setting", "details": "NO_SUCH_SETTING is no setting"}
+```
+
+## Change setting
+
+**PUT /admin/api/settings/:name**
+
+Stores a setting's value in the database. It applies on every node, over the value in each
+node's files. It works on SQLite as well as on PostgreSQL.
+
+**JSON body parameters:**
+
+* `value`: Required. The new value, in the setting's type: `30`, `true`, `"text"` or a
+  list.
+* `take_over`: Boolean, optional. Send `true` to store a setting that this node's files
+  or environment set. See below.
+
+**The settings that ePortal needs before it opens the database, and the ones that describe
+one node, stay in each node's files.** They are the sections "Needed before the database
+opens" and "Describes the node" in the list. A write to one of them gets `404`
+`unknown-setting`.
+
+A setting in a group, such as the patch source's, is stored with the rest of its group.
+
+**Response:**
+
+The answer lists the settings whose stored value changed, and the nodes that must restart
+to take a change that applies after a restart:
+
+```json
+{"result":{"awaiting_restart":[],"changed":["DOCTOR_REPORT_RETENTION_PERIOD"],"pending_settings":[]}}
+```
+
+* `changed`: the settings whose stored value changed. Empty when the value was already
+  stored.
+* `awaiting_restart`: the hostnames of the nodes that started before the last change
+  that applies after a restart.
+* `pending_settings`: for each of those nodes, `host` and the `settings` it waits for.
+
+| Status | `error` | When |
+|---|---|---|
+| `400` | `refused-value` | The value doesn't fit the setting's type, or is the mask `**********`. `details` says why. |
+| `404` | `unknown-setting` | No setting has this name, or the setting stays in the files. |
+| `409` | `takes-over-files` | This node's files or environment set the setting, and the request didn't send `"take_over": true`. `files` names them. |
+
+**Example:**
+
+Keep doctor reports for 14 days:
+
+```
+curl -X PUT -u admin:<password> -H 'Content-Type: application/json' -d '{"value": 1209600}' https://eportal.example.com/admin/api/settings/DOCTOR_REPORT_RETENTION_PERIOD
+```
+
+## Reset setting
+
+**DELETE /admin/api/settings/:name**
+
+Removes a setting's stored value, so each node reads the setting from its files again, or
+uses the default. A setting in a group goes back with its whole group.
+
+The answer has the same form as [Change setting](#change-setting). A setting with no stored
+value gets `404` `{"error": "nothing-stored", "details": "nothing is stored for <name>"}`.
+
+**Example:**
+
+```
+curl -X DELETE -u admin:<password> https://eportal.example.com/admin/api/settings/DOCTOR_REPORT_RETENTION_PERIOD
 ```
 
 ## Configuration manager integration
