@@ -57,6 +57,8 @@ As far as other requirements concerned, we have tested the following configurati
 If you are installing for the first time, please confirm with our sales engineering team at [sales@tuxcare.com](mailto:sales@tuxcare.com) **BEFORE** trying the installation via the documentation below. Please note that support tickets resulting from not following this recommendation will not be accepted.
 :::
 
+To serve ePortal over HTTPS with a certificate from your own CA, follow [ePortal with a private CA certificate](/eportal/private-ca/) once ePortal is installed.
+
 ePortal is compatible with 64-bit versions of EL7/8/9 based distros like CentOS 7/8, AlmaLinux 8/9/10, Ubuntu 20.04/22.04/24.04/26.04 and Debian 11/12/13
 
 ## Automated Installation Script
@@ -1567,6 +1569,8 @@ A **Total** row summarizes all servers.
 The Overview page also displays a list of **effective kernels** — the kernels that are actually in use across your servers. This differs from the [kernel distribution chart](#kernel-distribution) above in that it shows the complete list of active kernels rather than just the top 10, helping you identify all kernel versions that need patch coverage.
 
 ## How to setup ePortal to use HTTPS
+
+For a certificate from your own CA, see [ePortal with a private CA certificate](/eportal/private-ca/): it covers the chain file, trusting the root CA on every server, and troubleshooting.
 
 Some assumptions for a server where e-portal is deployed:
 
