@@ -35,7 +35,7 @@ The intermediate is required. Without it, servers reject ePortal even when they 
 
 ## 3. Trust the Root CA on Every KernelCare Server
 
-Every KernelCare server must trust your root CA before you switch nginx in step 4. Copy `root-ca.crt` to every KernelCare server, and to every ePortal node if you use [replication](/eportal/#high-availability), then add it to the system trust store. The KernelCare agent, `curl`, `yum`, `dnf` and `apt` all use that store.
+Every KernelCare server must trust your root CA before you switch nginx in step 4. Copy `root-ca.crt` to every KernelCare server, and to every ePortal node if you use [replication](/eportal/#replication), then add it to the system trust store. The KernelCare agent, `curl`, `yum`, `dnf` and `apt` all use that store.
 
 On RHEL, AlmaLinux, Rocky Linux, CentOS, Oracle Linux, CloudLinux and Amazon Linux, run:
 
