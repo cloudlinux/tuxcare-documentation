@@ -7,7 +7,6 @@
 <ELSPrerequisites>
 
 * A valid TuxCare Endless Lifecycle Support (ELS) license key
-* A server running CentOS 6. On Red Hat Enterprise Linux (RHEL) 6, convert it first — see [Migrating from Red Hat Enterprise Linux 6](#migrating-from-red-hat-enterprise-linux-6)
 * Root access to the server
 * TCP port 443 open to `cln.cloudlinux.com`, `repo.cloudlinux.com`, and `els-rollout.cloudlinux.com`
 * Architecture: x86_64 and i386. For other architectures, please contact [sales@tuxcare.com](mailto:sales@tuxcare.com).
