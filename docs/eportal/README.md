@@ -402,106 +402,7 @@ docker run -d --rm --network=host \
     kernelcare/eportal:latest
 ```
 
-The variables an operator may tune:
-
-| Variable | Description | Default |
-|---|---|---|
-| `EPORTAL_SERVER_STATS_PERIOD` | Seconds between usage statistics reports to the patch source. 0 sends none. | 1 day |
-| `EPORTAL_AUTO_UPDATE_PERIOD` | Seconds between automatic updates from the patch source. 0 turns them off. | 10 min |
-| `EPORTAL_LIMIT_PATCHSETS` | Fetch only the N newest patchsets the patch source offers a channel. 0 fetches them all. | None (all) |
-| `EPORTAL_LIMIT_LOCAL_PATCHSETS` | Keep at most N archive-deployed patchsets per feed (negative is an error). | None (all) |
-| `EPORTAL_PROXY` | Proxy connection string for ePortal's outbound requests (patch source, OIDC sign-in, reports, doctor upload, agents' proxied requests). HTTP(S)_PROXY overrides it, and replication never uses it. | unset |
-| `EPORTAL_REDUCED_REPORT` | Do not send detailed stats to patchserver, nor forward agents' /upload/ and /kcarectl-trace requests or their reboot reports. | False |
-| `EPORTAL_NODE_URL` | This node URL (replication setup). | unset |
-| `EPORTAL_LEADER_URL` | Leader node URL (replication setup). | unset |
-| `EPORTAL_REPLICATION_SHARED_KEY` | Shared secret for replicas (replication setup): the same on every node, and at least 16 bytes, or the node does not start. `python3 -c 'import os; print(os.urandom(30).hex())'` prints one. | unset |
-| `EPORTAL_REPLICATION_CHECK_CERT` | Whether to check node certificate. | True |
-| `EPORTAL_REPLICATION_PROXY` | Proxy connection string for reaching the other nodes. Unset falls back to the http_proxy/https_proxy environment (EPORTAL_PROXY is the patch source's route and never applies here). | unset |
-| `EPORTAL_REPLICATION_CLEAN_AGE` | Replication log retention period in seconds. Check-ins go already after EPORTAL_REPLICATION_CLEAN_AGGRESSIVE_AGE. | 7 days |
-| `EPORTAL_REPLICATION_CLEAN_AGGRESSIVE_AGE` | Retention period for aggressive policy. | 1 hour |
-| `EPORTAL_REPLICATION_STANDBY` | Passive mode for node (only receiving changes). | False |
-| `EPORTAL_CACHE_MODE` | Pass patch request directly to patchserver without preliminary downloading patchsets. | on for PostgreSQL, else off |
-| `EPORTAL_PATCH_SOURCE_URL` | Patch source, taken with EPORTAL_PATCH_SOURCE_USER. | https://downloads.kernelcare.com/patch-download/ |
-| `EPORTAL_PATCH_SOURCE_USER` | Patch source user, if set, will overwrite patch source configuration in UI. | unset |
-| `EPORTAL_PATCH_SOURCE_PASSWORD` | Patch source password, taken with EPORTAL_PATCH_SOURCE_USER. | unset |
-| `EPORTAL_AUTH_RESTRICTED_ARCHIVES` | Require a credential to download a patchset archive from /patch-download/ (prefer an X-Api-Key for automated callers: basic auth also opens a session, which is audited and replicated per request). | True |
-| `EPORTAL_AUTH_SESSION_PROTECTION_STRONG` | Log a session out when the client IP or User-Agent changes, whatever EPORTAL_AUTH_REFRESH_SESSION is. Relax it only for admins behind a VPN/NAT that rotates their source IP. Otherwise a stolen session cookie works from anywhere. | True |
-| `EPORTAL_BUNITS` | Enable business units feature (multi tenancy). | False |
-| `EPORTAL_BUNITS_LOGIN_SELECTOR` | Allows to select business unit when logging in. | False |
-| `EPORTAL_RADAR_PROXY_ENABLE` | Enable TuxCare RADAR proxying. | False |
-| `EPORTAL_RADAR_PROXY_BASEURL` | TuxCare RADAR URL. | https://radar.tuxcare.com |
-| `EPORTAL_SEND_CHECKIN_PERIOD` | Servers check-ins report period in seconds. | 1 day |
-| `EPORTAL_SEND_CHECKIN_PLAINTEXT` | Send raw server_id / remote_ip / node in check-in reports instead of hashing them. | False |
-| `EPORTAL_ENABLE_ERROR_REPORTING` | Send application errors to the patchserver. | False |
-| `EPORTAL_USE_BROWSER_TIMEZONE_FOR_UI` | Render admin UI timestamps in the browser's timezone, not UTC. | False |
-| `EPORTAL_USE_SERVER_TIMEZONE_FOR_API` | Return public-API datetimes in the server's timezone, not UTC. | False |
-| `EPORTAL_SERVER_SILENT_AFTER_DAYS` | Days without a check-in that make a server silent on the servers list, its detail page, the health monitor and the feeds dashboard, 1 to 365. | 30 |
-| `EPORTAL_SQLITE_DISABLE_FK` | Stop enforcing the declared foreign keys on SQLite (only the patch-data database declares any). Their checks and cascades stop. It is meant for getting a node working again when enforcement refuses its writes. | False |
-| `EPORTAL_DATABASE_URI` | The main database, e.g. `postgresql://<user>:<password>@<host>:5432/<database>`. Shows in `docker inspect`, so for one holding a password prefer a mounted `/etc/eportal/config` or EPORTAL_DATABASE_URI_FILE (below). | a SQLite file in the data dir |
-| `EPORTAL_PATCHES_DATA_DATABASE_URI` | The patch-data database. In PostgreSQL mode the same URI as EPORTAL_DATABASE_URI, so leave it unset there. | EPORTAL_DATABASE_URI when that names PostgreSQL, a SQLite file in the data dir otherwise |
-| `EPORTAL_DATABASE_POOL_SIZE` | PostgreSQL only: connections a process keeps per database. | 5 |
-| `EPORTAL_DATABASE_POOL_MAX_OVERFLOW` | PostgreSQL only: connections a process may open past the pool in a burst. | 0 |
-| `EPORTAL_DATABASE_POOL_TIMEOUT` | PostgreSQL only: seconds a thread waits for a connection at the cap before failing. | 10 |
-| `EPORTAL_DATABASE_CONNECT_TIMEOUT` | PostgreSQL only: seconds to reach the server. | 10 |
-| `EPORTAL_POSTGRES_STATEMENT_TIMEOUT` | PostgreSQL only: seconds a statement may run, lock waits included. 0 leaves the server's own value. | 60 |
-| `EPORTAL_POSTGRES_IDLE_IN_TRANSACTION_TIMEOUT` | PostgreSQL only: seconds a transaction may sit idle between statements. 0 leaves the server's own value. | 60 |
-| `EPORTAL_DATABASE_CA_BUNDLE` | PostgreSQL only: CA file verifying the server's certificate (a URI naming no `sslmode` connects with `verify-full`). | the system bundle |
-| `EPORTAL_SETTINGS_ENCRYPTION_KEY` | The key the stored settings' secrets are encrypted with: `kc.eportal settings genkey` prints one. The same on every node, and back it up apart from the database, as they cannot be read without it. | unset: stored in plain text |
-| `EPORTAL_LOGGING_LEVEL` | Log level, by name (`debug`, `info`, `warning`...) in any case, or by number. | INFO |
-| `EPORTAL_PATCHSERVER_URL` | The ePortal URL the UI's agent set-up instructions show. Unset, the URL the page was requested on. | unset |
-| `EPORTAL_CA_BUNDLE` | CA file verifying every outgoing TLS connection (mount it in). | the system bundle |
-| `EPORTAL_CLIENT_CERTIFICATE` | Client certificate (PEM, mount it in) sent to the patch source and patchserver in place of basic auth. | unset |
-| `EPORTAL_USE_CERTIFI` | Verify TLS with certifi's bundle rather than the system's. | False |
-| `EPORTAL_PUSH_METRICS` | Send StatsD metrics. | False |
-| `EPORTAL_ALLOWED_HOSTS` | Comma-separated host names the UI answers, with no port: the image's nginx passes the host alone, whatever port is published. Any other gets a 400. | unset (any host) |
-| `EPORTAL_API_AUTH_HEADER` | Header carrying a public-API key. | X-Api-Key |
-| `EPORTAL_AUTH_PASSWORD_MIN_LENGTH` | Shortest password a local user may set. | 10 |
-| `EPORTAL_AUTH_SESSION_LIFETIME` | Seconds an admin UI session lasts (31 days if unset): with EPORTAL_AUTH_REFRESH_SESSION on, each request renews it. Off, it counts from the session's last change, such as sign-in, and also ends when the browser closes. | unset |
-| `EPORTAL_AUTH_REFRESH_SESSION` | Expire a session after EPORTAL_AUTH_SESSION_LIFETIME of inactivity rather than that long after login. | False |
-| `EPORTAL_AUTH_RESTRICTED_INDEX` | Require a login for the patch index pages. | True |
-| `EPORTAL_AUTH_BASIC_AUTH_ALLOWED` | Sign a user in from HTTP Basic credentials (`curl -u`). `false` leaves the login form, LDAP, SSO, WebSEAL and API keys, and agents and replication peers still pass. | True |
-| `EPORTAL_WTF_CSRF_ENABLED` | Check CSRF tokens on form posts. On by default, and dangerous to turn off: another site could then post forms as a signed-in admin. | True |
-| `EPORTAL_WTF_CSRF_SSL_STRICT` | Over HTTPS, also require a matching Referer on form posts. | False |
-| `EPORTAL_CLEAN_INACTIVE_SERVERS_PERIOD` | Seconds between inactive-server cleanups. Unset never runs it. | unset |
-| `EPORTAL_CLEAN_INACTIVE_SERVERS_AFTER_DAYS` | Days without a check-in after which the inactive-server cleanup deletes a server, 1 to 365. | 30 |
-| `EPORTAL_CHECKIN_QUEUE_TIMEOUT` | Seconds a check-in batch waits before it is written. Raised toward minutes, it eats into the check-in report's fixed 5-minute late-commit window (`CHECKIN_LATE_COMMIT_WINDOW`), and a batch written later than that is left out of the report. | 5 |
-| `EPORTAL_COUNT_CHECKIN_PROCESSING` | Log a running count of the check-ins received. | True |
-| `EPORTAL_REBOOTS_EXTENDED_STATS` | Count every agent reboot, not only an anomalous one. | False |
-| `EPORTAL_REBOOTS_QUEUE_MAX_BATCH_SIZE` | Largest batch of reboot records written at once. | 200 |
-| `EPORTAL_REBOOTS_QUEUE_TIMEOUT` | Seconds a reboot-record batch waits before it is written. | 60 |
-| `EPORTAL_REGISTRATION_TOKEN_INCLUDES_KEY` | Embed the license key in agent registration tokens. | False |
-| `EPORTAL_REGISTRATION_TOKEN_TTL_HOURS` | Hours an agent registration token is valid. A fraction such as `0.5` is taken. | 48 |
-| `EPORTAL_RESTORE_REGISTRATIONS_FROM_TOKEN` | Re-register a server unknown here from its check-in's token. | False |
-| `EPORTAL_RESTORE_REGISTRATIONS_MIN_TOKEN_AGE` | Seconds old a token must be before it restores a registration. | 1 hour |
-| `EPORTAL_PATCH_STATUS_RECONCILE_PERIOD` | Seconds between Patch Status reconciliations. 0 turns them off, leaving Patch Status stale. | 5 min |
-| `EPORTAL_RECONCILE_PATCHES_PERIOD` | Seconds between a follower's reload of its leader's patch deploy status and first-enable dates. | 10 min |
-| `EPORTAL_OIDC_AUTH_URL` | OIDC provider's authorization endpoint. | unset |
-| `EPORTAL_OIDC_TOKEN_URL` | OIDC provider's token endpoint. | unset |
-| `EPORTAL_OIDC_USERINFO_URL` | OIDC provider's userinfo endpoint. | unset |
-| `EPORTAL_OIDC_LOGOUT_URL` | OIDC provider's logout endpoint. | unset |
-| `EPORTAL_OIDC_CLIENT_ID` | OIDC client id. Set, it turns OIDC sign-in on. | unset |
-| `EPORTAL_OIDC_CLIENT_SECRET` | OIDC client secret. Visible in `docker inspect`, as every secret set through a variable is (below). | unset |
-| `EPORTAL_WEBSEAL_AUTH` | Sign users in from the WebSEAL header, creating a user new here. The header is trusted as-is, with no signature check, so turn it on only where WebSEAL is the sole route to ePortal. | False |
-| `EPORTAL_WEBSEAL_AUTH_HEADER` | Header WebSEAL passes the user's token in. | unset |
-| `EPORTAL_WEBSEAL_AUTH_DEFAULT_ROLE` | Role given a user WebSEAL signs in for the first time. | readonly |
-| `EPORTAL_LDAP_DEBUG` | Trace LDAP calls in the log. This writes users' sign-in passwords to `docker logs` in clear text: only for debugging, and rotate the passwords used while it was on. | False |
-| `EPORTAL_UI_DEBUG` | Make the patch source URL and login editable and write its password into the page source (masked on screen). Off by default, and dangerous to turn on. | False |
-| `EPORTAL_PATCH_SOURCE_CONNECT_TIMEOUT` | Seconds to connect to the patch source. | 5 |
-| `EPORTAL_PATCH_SOURCE_READ_TIMEOUT` | Seconds to wait for the patch source to answer. | 30 |
-| `EPORTAL_PATCH_SOURCE_RETRY_COUNT` | Retries of a patch source request after a transient error. | 3 |
-| `EPORTAL_PATCH_STATUS_ENABLED` | Classify each server's Patch Status. Off, no server carries one. | True |
-| `EPORTAL_PATCH_STATUS_LAG_HOURS` | Hours of grace before a server is marked outdated. A fraction such as `0.5` is taken. | 24 |
-| `EPORTAL_HOLD_ON_REQUIRES_FIXUP` | Apply the requires_fixup hold on /latest. Off disables it. | True |
-| `EPORTAL_KILL_DISABLED_KERNELS_FILTER` | Make the per-kernel disabled-patch filter on /latest a no-op, should it ever cost a large fleet. | False |
-| `EPORTAL_REGISTER_RATE_LIMIT_PER_MINUTE` | Sustained requests per minute per client IP on the unauthenticated register and unregister endpoints, with a burst of twice it. 0 or less turns the limit off. | 60 |
-| `EPORTAL_CLEAN_INACTIVE_SERVERS_INCLUDE_NEVER_CHECKED_IN` | Let the inactive-server cleanup delete a server that never checked in too. | False |
-| `EPORTAL_REPLICATE_LOCAL_RELEASES` | Replicate a release deployed here from an archive to the other nodes. Off keeps it on this node. | True |
-| `EPORTAL_LOCAL_RELEASE_FETCH_ATTEMPTS` | Attempts to fetch an archive-deployed release from the node that has it. | 3 |
-| `EPORTAL_LOCAL_RELEASE_FETCH_RETRY_DELAY_SEC` | Seconds between those attempts. | 5 min |
-| `EPORTAL_DOCTOR_REPORTS_DIR` | Where doctor reports wait to be downloaded, in the UI's "generate only" mode. | doctor-reports in the data dir |
-| `EPORTAL_DOCTOR_REPORT_RETENTION_PERIOD` | Seconds a doctor report is kept. | 7 days |
-| `EPORTAL_DOCTOR_REPORT_CLEAN_PERIOD` | Seconds between doctor-report cleanups. 0 never runs it. | 1 day |
-| `EPORTAL_OIDC_EMAIL_CLAIM` | The OIDC userinfo claim holding the user's identifier: `email`, `upn`, `preferred_username`... | email |
+[All settings](#all-settings) lists every setting. A variable sets each one but those the table says no variable sets.
 
 #### Secrets
 
@@ -522,6 +423,8 @@ docker run -d --network=host \
 
 A mounted `/etc/eportal/config` keeps secrets out of `docker inspect` too.
 
+**The image carries no signing key, and you set none.** See [Signing key](#signing-key).
+
 #### Mounted config file
 
 **Keep a mounted `/etc/eportal/config` owned by root, mode `0640`, in the group that owns the container's data directory.** The file may hold secrets. A node on PostgreSQL refuses to start when others may read it or the data directory's group can't, and a node on SQLite logs a warning. To set the owner and mode, read the data directory's group from the image, then apply it to the host file:
@@ -532,14 +435,6 @@ sudo chown root:"$SVC" /etc/eportal/config && sudo chmod 0640 /etc/eportal/confi
 ```
 
 With `--user`, you can instead keep the file `0600`, owned by that uid.
-
-#### Signing key
-
-**ePortal signs sessions, CSRF tokens and agent registration tokens with a key it generates at its first start and keeps in its database.** The image carries no key, and you set none. A `SECRET_KEY` is ignored wherever it is set, and the start logs one warning that names where, never the value. If the key leaks, replace it, which signs everyone out:
-
-```text
-docker exec <container-id> kc.eportal signing-key rotate
-```
 
 #### Image upgrade and downgrade
 
@@ -565,7 +460,7 @@ Then you can use kernelcare/eportal:2.8-1 image to run container as usual.
 
 ### What changes for every install
 
-* **Everyone signs in again once.** ePortal 4.0 signs sessions with a key it generates at its first start and keeps in its database, so the sessions 3.x signed stop working.
+* **Everyone signs in again once.** ePortal 4.0 signs sessions with a new [signing key](#signing-key), so the sessions 3.x signed stop working.
 * **`SECRET_KEY` is ignored.** If a config file, the container's environment or an env file still sets it, the start logs one warning that names where, never the value. Keep it only while you may roll back to 3.8, which signs with it. The package upgrade removes the `SECRET_KEY` file that earlier packages generated, and leaves one you wrote yourself.
 * **Agent registration tokens issued before the upgrade stop working, unless `REPLICATION_SHARED_KEY` is set.** With that key set, it signs the tokens as in 3.8, and they keep working while it stays the same. Without it, a server that the node it talks to doesn't know yet gets HTTP 401 on downloads until replication brings it there.
 * **`REPLICATION_SHARED_KEY` must be at least 16 bytes.** A node with a shorter key doesn't start. Set a new key of 16 bytes or longer, the same on every node.
@@ -581,6 +476,7 @@ Then you can use kernelcare/eportal:2.8-1 image to run container as usual.
 
 * Upgrade every node in the same window, node by node: for example within one day, and never more than 7 days apart. By default a node keeps its changes for the others for 7 days only (`REPLICATION_CLEAN_AGE`), and a node left behind longer must be set up again.
 * Change no settings, users or tags until every node runs 4.0 and `kc.eportal replication --short-status` is ok on every node.
+* **From then on, each setting stored in the database reaches every node, secrets and the signing key included.** They travel in plain text unless every node sets the same `SETTINGS_ENCRYPTION_KEY`. See [Settings on a replicated SQLite cluster](#settings-on-a-replicated-sqlite-cluster).
 
 ### Package installs
 
@@ -593,6 +489,259 @@ Then you can use kernelcare/eportal:2.8-1 image to run container as usual.
 * **`/etc/nginx/conf.d` in the image is root's.** Mount any file you add there instead of writing it into the container.
 * **Start the container with `--sysctl net.unix.max_dgram_qlen=512` when it is not on the host network.** A 4.0 start with a shorter queue logs a warning. See [The check-in socket's queue](#the-check-in-sockets-queue).
 * **The start removes the world's write bit from the data directories** that earlier images made world-writable. See [Image upgrade and downgrade](#image-upgrade-and-downgrade).
+
+## Settings
+
+**A setting changed on the Configuration page, with `kc.eportal settings` or through the API is stored in ePortal's database, and applies on every node.** That holds on SQLite and on PostgreSQL. A stored value overrides what the nodes' configuration files set. A setting nobody stored comes from each node's own files, as before.
+
+Each setting takes the first value it finds, in this order:
+
+1. **Stored in the database:** set on the Configuration page, with `kc.eportal settings`, through the [settings API](/eportal-api/#list-settings), or on the Patch Source and LDAP pages. It applies on every node.
+2. **This node's files and variables.** They are read when the service starts, and apply on this node only. Where both set a setting, `/etc/eportal/config` wins:
+   * `/etc/eportal/config`;
+   * in a container, an `EPORTAL_<NAME>` variable, or a secret file named in `EPORTAL_<NAME>_FILE`, such as a Docker secret under `/run/secrets/`. See [Secrets](#secrets).
+3. **The `config.json` that ePortal 3.x saved on this node,** which holds its patch source and LDAP settings.
+4. **The default.**
+
+**Settings a node needs before its database opens, or that describe the node, are kept in files only.** Examples are `DATABASE_URI`, `BUNITS`, `NODE_URL`, `REPLICATION_SHARED_KEY` and `SETTINGS_ENCRYPTION_KEY`. Nothing can store them, so they never travel between nodes.
+
+**Some settings take effect only after the ePortal service restarts.** Their help text says "Applies after a restart". `kc.eportal settings set` names each one it stores, and the Configuration page marks it with a warning sign until each node has restarted.
+
+### Configuration page
+
+**Configure › System › Configuration lists every setting with its value, where it comes from, and when it was changed.** It is open to users with the `admin` role outside any business unit.
+
+![Configuration page with filters and collapsed sections, and the Interface section open: each setting's value, its source such as Default or Set by UI: admin, and its change date](/images/eportal-configuration.png)
+
+* **Source** says where the value comes from. A stored value shows **Set by UI**, **CLI** or **API**, with the user. A value from a file or variable on this node shows **From** and its name. A setting set nowhere shows **Default**.
+* **The "?" beside a setting** says what its value means: its unit, what 0 or empty does, any security effect.
+* **Save** asks you to confirm the settings it changes, and names those that take effect after a restart. Saving a setting a file sets on this node asks you to confirm that the stored value overrides the file.
+* **Settings kept in files only** are hidden until you turn on **Show settings kept in files only**. The page can't change them.
+* **The patch source and LDAP** are shown here, and changed on their own pages.
+* **A secret's value is masked.**
+
+### `kc.eportal settings`
+
+**`kc.eportal settings` shows and changes the settings from the command line.** On a container, run it with `docker exec <container-id> kc.eportal settings ...`.
+
+| Command | What it does |
+|---|---|
+| `kc.eportal settings list` | Shows every setting, its value and where it comes from. A secret is masked. |
+| `kc.eportal settings get <NAME>...` | Shows the settings named. |
+| `kc.eportal settings set <NAME> <VALUE>...` | Stores the values in one save. A value is JSON or plain text. `-` reads the value from stdin, which keeps a secret out of `ps` and the shell history. |
+| `kc.eportal settings unset <NAME>...` | Deletes the stored values, so each node reads its own files again. |
+| `kc.eportal settings import [--dry-run]` | Stores what this node's files set, as [Store file settings in the database](#store-file-settings-in-the-database) says. |
+| `kc.eportal settings genkey` | Prints a new key for `SETTINGS_ENCRYPTION_KEY`. It stores nothing. |
+| `kc.eportal settings drop-unreadable [--yes]` | Lists the stored secrets this node's settings key can't decrypt. `--yes` deletes them. See [Settings encryption key](#settings-encryption-key). |
+
+For example, to mark a server silent after 14 days without a check-in on every node:
+
+```text
+# kc.eportal settings set SERVER_SILENT_AFTER_DAYS 14
+```
+
+A patch source, LDAP, OIDC or WebSEAL setting is saved with the rest of its group, so `unset` of one returns the whole group to the files. `kc.eportal config --print <NAME>` still prints one value, a secret masked unless you add `--reveal`.
+
+### Store file settings in the database
+
+**`kc.eportal settings import` stores, in one save, the values this node's files set that the database can hold and doesn't hold yet.** Run it with `--dry-run` first: it lists each value and where it is set, and stores nothing.
+
+```text
+# kc.eportal settings import --dry-run
+# kc.eportal settings import
+```
+
+* **On a cluster, run it on one node.** What it stores applies on every node. It reads only this node's files, `EPORTAL_*` variables and the `config.json` that earlier versions wrote.
+* **It edits no file.** It names each file value that a stored value now overrides. Remove each from its file.
+* **It leaves the settings kept in files only**, and names each with the reason.
+* **Importing a setting that applies after a restart marks the service restart pending**, though the value doesn't change.
+
+### Settings on a replicated SQLite cluster
+
+**On a replicated SQLite cluster, each stored setting reaches every node at its next replication pass, secrets included.** Two saves of one setting that cross settle on the later one on every node. Configuration files and `EPORTAL_*` variables are never replicated.
+
+* **Secret settings and the [signing key](#signing-key) travel as the database stores them.** Without `SETTINGS_ENCRYPTION_KEY` that is plain text, and each node's replication log keeps them in plain text until it removes the entry: after `REPLICATION_CLEAN_AGE`, 7 days by default. Secret settings include the patch source password, the LDAP settings, the OIDC client secret, and any URL setting, as a URL may carry a password.
+* **Use HTTPS between the nodes:** `https://` in `NODE_URL` and `LEADER_URL`, with `REPLICATION_CHECK_CERT` left on.
+* **Set the same `SETTINGS_ENCRYPTION_KEY` on every node, or on none.** With the key, secrets are stored and sent encrypted. A node whose key differs from the sender's stops its replication at the first secret, until the keys match.
+* **Values from 3.x stay on their node until they are stored.** ePortal 3.x kept the patch source and LDAP settings in each node's own `config.json`. Once one node saves them, on their page or with `kc.eportal settings import`, its values apply on every node.
+
+### Settings encryption key
+
+**`SETTINGS_ENCRYPTION_KEY` encrypts the secret settings and the signing key that ePortal stores in its database.** It is optional, and ePortal never generates it. Without it, they are stored in plain text.
+
+To set it:
+
+1. On a cluster, upgrade every node to 4.0 first. A 3.8 node can't read an encrypted value.
+2. Print a key once, and keep a copy apart from the database and its backups:
+
+   ```text
+   # kc.eportal settings genkey
+   ```
+
+3. Set the same key on every node, in `/etc/eportal/config`:
+
+   ```text
+   SETTINGS_ENCRYPTION_KEY = '<key>'
+   ```
+
+   In a container, set `EPORTAL_SETTINGS_ENCRYPTION_KEY`, or name a mounted file in `EPORTAL_SETTINGS_ENCRYPTION_KEY_FILE`, as [Secrets](#secrets) shows.
+4. Restart each node. The first start with the key encrypts the secrets already stored.
+   * **On PostgreSQL,** restart the nodes one after another, without a pause. A node not restarted yet can't read the encrypted signing key, so its sessions, CSRF tokens and agent tokens fail.
+   * **On a replicated SQLite cluster,** first wait until `kc.eportal replication --short-status` is ok on every node. Change no secret setting, and rotate no signing key, until every node runs with the key.
+   * **On SQLite, that first start rewrites the database file** (`VACUUM`), so it keeps no earlier plain value. It needs the file's size again in free disk and in free memory, and takes longer.
+
+**Copies taken before the key hold the secrets in plain text:** backups, dumps and volume snapshots, and on PostgreSQL its WAL and old row versions. Once every node runs with the key, rotate the [signing key](#signing-key), change the patch source password, the OIDC client secret and the LDAP credentials where they are issued, and save the new values.
+
+**A node whose key doesn't match the database's refuses to start, and names the database's key.** Set the right key on that node. The database keeps a fingerprint of the key, never the key.
+
+**A `kc.eportal backup` archive holds the key when `/etc/eportal/config` sets it.** Anyone with the archive can then read the stored secrets: keep it as safe as the secrets. A container's key comes from a variable or a mounted file, which no archive holds: keep it separately for a restore.
+
+#### Change or recover the key
+
+**ePortal 4.0 can't change the key in place: the values encrypted with the old key are lost, and you enter them again.** A command that changes the key and keeps the values is planned for ePortal 4.1. The same steps recover from a lost key. To change it, or to recover:
+
+1. For a planned change, note each secret setting's value first, on a node that still has the key: `kc.eportal config --print <NAME> --reveal`. `kc.eportal settings list` masks them.
+2. Stop the service, and set the new key.
+3. Run `kc.eportal settings drop-unreadable` to list the settings the key can't decrypt, then `kc.eportal settings drop-unreadable --yes` to delete them.
+   * **On PostgreSQL,** run it once: it deletes them for every node, so set the new key on every node first.
+   * **On a replicated SQLite cluster,** run it on every node, as it acts on this node only.
+4. Start the service, and enter the deleted settings again. The start generates a new signing key, so everyone signs in again.
+
+### All settings
+
+**Every setting ePortal reads, with its default and the first ePortal release that has it.** Set one in `/etc/eportal/config`, in the UI or with `kc.eportal settings`, as [Settings](#settings) describes, or in a container with a variable named `EPORTAL_` and the setting's name. Before 3.8-1, ePortal kept the LDAP page's values in `config.json`.
+
+| Setting | Description | Default | Added in |
+|---|---|---|---|
+| `ALLOWED_HOSTS` | Comma-separated host names the UI answers, with no port: the image's nginx passes the host alone, whatever port is published. Any other gets a 400. | unset (any host) | 1.44-1 |
+| `API_AUTH_HEADER` | Header carrying a public-API key. | X-Api-Key | 2.14-1 |
+| `AUTH_BASIC_AUTH_ALLOWED` | Sign a user in from HTTP Basic credentials (`curl -u`). `false` leaves the login form, LDAP, SSO, WebSEAL and API keys, and agents and replication peers still pass. | True | 4.0-1 |
+| `AUTH_PASSWORD_MIN_LENGTH` | Shortest password a local user may set. | 10 | 1.29-1 |
+| `AUTH_REFRESH_SESSION` | Expire a session after AUTH_SESSION_LIFETIME of inactivity rather than that long after login. | False | 1.29-1 |
+| `AUTH_RESTRICTED_ARCHIVES` | Require a credential to download a patchset archive from /patch-download/ (prefer an X-Api-Key for automated callers: basic auth also opens a session, which is audited and replicated per request). | True | 3.3-1 |
+| `AUTH_RESTRICTED_INDEX` | Require a login for the patch index pages. | True | 1.39-1 |
+| `AUTH_SESSION_LIFETIME` | Seconds an admin UI session lasts (31 days if unset): with AUTH_REFRESH_SESSION on, each request renews it. Off, it counts from the session's last change, such as sign-in, and also ends when the browser closes. | unset | 1.29-1 |
+| `AUTH_SESSION_PROTECTION_STRONG` | Log a session out when the client IP or User-Agent changes, whatever AUTH_REFRESH_SESSION is. Relax it only for admins behind a VPN/NAT that rotates their source IP. Otherwise a stolen session cookie works from anywhere. | True | 3.6-1 |
+| `AUTO_UPDATE_PERIOD` | Seconds between automatic updates from the patch source. 0 turns them off. | 10 min | 1.9-1 |
+| `BUNITS` | Enable business units feature (multi tenancy). | False | 2.7-1 |
+| `BUNITS_LOGIN_SELECTOR` | Allows to select business unit when logging in. | False | 2.8-1 |
+| `CACHE_MODE` | Pass patch request directly to patchserver without preliminary downloading patchsets. | on for PostgreSQL, else off | 1.30-2 |
+| `CA_BUNDLE` | CA file verifying every outgoing TLS connection (mount it in). | the system bundle | 1.11-1 |
+| `CHECKIN_QUEUE_TIMEOUT` | Seconds a check-in batch waits before it is written. Raised toward minutes, it eats into the check-in report's fixed 5-minute late-commit window (`CHECKIN_LATE_COMMIT_WINDOW`), and a batch written later than that is left out of the report. | 5 | 2.9-1 |
+| `CLEAN_INACTIVE_SERVERS_AFTER_DAYS` | Days without a check-in after which the inactive-server cleanup and `kc.eportal server clean --inactive` delete a server, 1 to 365. Independent of `SERVER_SILENT_AFTER_DAYS`. | 30 | 4.0-1 |
+| `CLEAN_INACTIVE_SERVERS_INCLUDE_NEVER_CHECKED_IN` | Let the inactive-server cleanup delete a server that never checked in too. | False | 3.0-1 |
+| `CLEAN_INACTIVE_SERVERS_PERIOD` | Seconds between inactive-server cleanups. Unset never runs it. | unset | 1.37-1 |
+| `CLIENT_CERTIFICATE` | Client certificate (PEM, mount it in) sent to the patch source and patchserver in place of basic auth. | unset | 1.13-1 |
+| `COUNT_CHECKIN_PROCESSING` | Log a running count of the check-ins received. | True | 1.44-1 |
+| `DATABASE_CA_BUNDLE` | PostgreSQL only: CA file verifying the server's certificate (a URI naming no `sslmode` connects with `verify-full`). | the system bundle | 3.8-1 |
+| `DATABASE_CONNECT_TIMEOUT` | PostgreSQL only: seconds to reach the server. | 10 | 3.8-1 |
+| `DATABASE_POOL_MAX_OVERFLOW` | PostgreSQL only: connections a process may open past the pool in a burst. | 0 | 3.8-1 |
+| `DATABASE_POOL_SIZE` | PostgreSQL only: connections a process keeps per database. | 5 | 3.8-1 |
+| `DATABASE_POOL_TIMEOUT` | PostgreSQL only: seconds a thread waits for a connection at the cap before failing. | 10 | 3.8-1 |
+| `DATABASE_URI` | The main database, e.g. `postgresql://<user>:<password>@<host>:5432/<database>`. In a container, keep one holding a password out of `docker inspect`, as [Secrets](#secrets) shows. | a SQLite file in the data dir | 1.6-1 |
+| `DEFAULT_FS_OWNER` | Package installs: the user, or `user:group`, that `kc.eportal sync-nginx-conf` gives the data and patch directories to. Empty changes no owner. No variable sets it. | empty | 1.36-1 |
+| `DEFAULT_NGINX_CACHE_OWNER` | Package installs: the user, or `user:group`, that `kc.eportal sync-nginx-conf` gives nginx's cache directory to. Empty changes no owner. No variable sets it. | empty | 1.37-1 |
+| `DOCTOR_REPORTS_DIR` | Where doctor reports wait to be downloaded, in the UI's "generate only" mode. | doctor-reports in the data dir | 3.1-1 |
+| `DOCTOR_REPORT_CLEAN_PERIOD` | Seconds between doctor-report cleanups. 0 never runs it. | 1 day | 3.1-1 |
+| `DOCTOR_REPORT_RETENTION_PERIOD` | Seconds a doctor report is kept. | 7 days | 3.1-1 |
+| `ENABLE_ERROR_REPORTING` | Send application errors to the patchserver. | False | 2.22-1 |
+| `HOLD_ON_REQUIRES_FIXUP` | Apply the requires_fixup hold on /latest. Off disables it. | True | 3.1-1 |
+| `KILL_DISABLED_KERNELS_FILTER` | Make the per-kernel disabled-patch filter on /latest a no-op, should it ever cost a large fleet. | False | 3.2-1 |
+| `LDAP_BIND_TEMPLATE` | The DN a user binds to LDAP as, `%s` standing for the name typed at sign-in, such as `uid=%s,ou=people,dc=example,dc=com`. Set on the LDAP page. | empty | 3.8-1 |
+| `LDAP_DEBUG` | Trace LDAP calls in the log. This writes users' sign-in passwords to `docker logs` in clear text: only for debugging, and rotate the passwords used while it was on. | False | 2.22-1 |
+| `LDAP_FILTER_TEMPLATE` | An optional search run after the bind, as `base?attributes?scope?filter`, `%s` standing for the name. A user it finds nothing for is refused. Set on the LDAP page. | empty | 3.8-1 |
+| `LDAP_URL` | The LDAP server, `ldap://` or `ldaps://`. Empty turns LDAP sign-in off. `ldap://` uses StartTLS unless the URL adds `?tls=0`. Set on the LDAP page. | empty | 3.8-1 |
+| `LEADER_URL` | Leader node URL (replication setup). | unset | 1.28-1 |
+| `LIMIT_LOCAL_PATCHSETS` | Keep at most N archive-deployed patchsets per feed (negative is an error). | None (all) | 3.5-1 |
+| `LIMIT_PATCHSETS` | Fetch only the N newest patchsets the patch source offers a channel. 0 fetches them all. | None (all) | 1.16-1 |
+| `LOCAL_RELEASE_FETCH_ATTEMPTS` | Attempts to fetch an archive-deployed release from the node that has it. | 3 | 3.3-1 |
+| `LOCAL_RELEASE_FETCH_RETRY_DELAY_SEC` | Seconds between those attempts. | 5 min | 3.3-1 |
+| `LOGGING` | A Python logging `dictConfig` that replaces ePortal's own log setup. `LOGGING_LEVEL` is then ignored. | unset | 1.6-1 |
+| `LOGGING_LEVEL` | Log level, by name (`debug`, `info`, `warning`...) in any case, or by number. | INFO | 1.6-1 |
+| `NODE_URL` | This node URL (replication setup). | unset | 1.28-1 |
+| `OIDC_AUTH_URL` | OIDC provider's authorization endpoint. | unset | 1.26-1 |
+| `OIDC_CLIENT_ID` | OIDC client id. Set, it turns OIDC sign-in on. | unset | 1.26-1 |
+| `OIDC_CLIENT_SECRET` | OIDC client secret. Visible in `docker inspect`, as every secret set through a variable is (below). | unset | 1.26-1 |
+| `OIDC_EMAIL_CLAIM` | The OIDC userinfo claim holding the user's identifier: `email`, `upn`, `preferred_username`... | email | 3.0-1 |
+| `OIDC_LOGOUT_URL` | OIDC provider's logout endpoint. | unset | 2.4-1 |
+| `OIDC_TOKEN_URL` | OIDC provider's token endpoint. | unset | 1.26-1 |
+| `OIDC_USERINFO_URL` | OIDC provider's userinfo endpoint. | unset | 1.26-1 |
+| `PATCHES_DATA_DATABASE_URI` | The patch-data database. In PostgreSQL mode the same URI as DATABASE_URI, so leave it unset there. | DATABASE_URI when that names PostgreSQL, a SQLite file in the data dir otherwise | 2.7-1 |
+| `PATCHSERVER_URL` | The ePortal URL the UI's agent set-up instructions show. Unset, the URL the page was requested on. | unset | 1.42-1 |
+| `PATCH_SOURCE_CONNECT_TIMEOUT` | Seconds to connect to the patch source. | 5 | 2.22-3 |
+| `PATCH_SOURCE_DISTROS` | The kernel distributions ePortal asks the patch source for. Empty asks for all. Set on the Patch Source page. | empty (all) | 3.8-1 |
+| `PATCH_SOURCE_ENABLED` | Fetch patches from the patch source. Set on the Patch Source page. Always on while a config file sets `PATCH_SOURCE_USER`. | False | 3.8-1 |
+| `PATCH_SOURCE_PASSWORD` | Patch source password, taken with PATCH_SOURCE_USER. | unset | 1.30-2 |
+| `PATCH_SOURCE_READ_TIMEOUT` | Seconds to wait for the patch source to answer. | 30 | 2.22-3 |
+| `PATCH_SOURCE_RETRY_COUNT` | Retries of a patch source request after a transient error. | 3 | 2.22-3 |
+| `PATCH_SOURCE_URL` | Patch source, taken with PATCH_SOURCE_USER. | https://downloads.kernelcare.com/patch-download/ | 1.30-2 |
+| `PATCH_SOURCE_USER` | Patch source user. Set, the whole patch source comes from these settings until a Save on the Patch Source page, even of the distro list alone, stores it in the database. The stored copy then applies over them, so a change to PATCH_SOURCE_PASSWORD has no effect until `kc.eportal settings unset PATCH_SOURCE_USER`. | unset | 1.30-2 |
+| `PATCH_STATUS_ENABLED` | Classify each server's Patch Status. Off, no server carries one. | True | 3.0-1 |
+| `PATCH_STATUS_LAG_HOURS` | Hours of grace before a server is marked outdated. A fraction such as `0.5` is taken. | 24 | 3.0-1 |
+| `PATCH_STATUS_RECONCILE_PERIOD` | Seconds between Patch Status reconciliations. 0 turns them off, leaving Patch Status stale. | 5 min | 3.2-1 |
+| `PERMANENT_SESSION_LIFETIME` | Seconds a UI session lasts while `AUTH_SESSION_LIFETIME` is 0 or unset. Applies after a restart. No variable sets it: in a container, use `AUTH_SESSION_LIFETIME`. | 2678400 (31 days) | 1.29-1 |
+| `POSTGRES_IDLE_IN_TRANSACTION_TIMEOUT` | PostgreSQL only: seconds a transaction may sit idle between statements. 0 leaves the server's own value. | 60 | 3.8-1 |
+| `POSTGRES_STATEMENT_TIMEOUT` | PostgreSQL only: seconds a statement may run, lock waits included. 0 leaves the server's own value. | 60 | 3.8-1 |
+| `PROXY` | Proxy connection string for ePortal's outbound requests (patch source, OIDC sign-in, reports, doctor upload, agents' proxied requests). HTTP(S)_PROXY overrides it, and replication never uses it. | unset | 1.9-4 |
+| `PUSH_METRICS` | Send StatsD metrics. | False | 1.39-1 |
+| `RADAR_PROXY_BASEURL` | TuxCare RADAR URL. | https://radar.tuxcare.com | 2.19-1 |
+| `RADAR_PROXY_ENABLE` | Enable TuxCare RADAR proxying. | False | 2.16-1 |
+| `REBOOTS_EXTENDED_STATS` | Count every agent reboot, not only an anomalous one. | False | 2.11-1 |
+| `REBOOTS_QUEUE_MAX_BATCH_SIZE` | Largest batch of reboot records written at once. | 200 | 2.11-1 |
+| `REBOOTS_QUEUE_TIMEOUT` | Seconds a reboot-record batch waits before it is written. | 60 | 2.11-1 |
+| `RECONCILE_PATCHES_PERIOD` | Seconds between a follower's reload of its leader's patch deploy status and first-enable dates. | 10 min | 1.45-1 |
+| `REDUCED_REPORT` | Do not send detailed stats to patchserver, nor forward agents' /upload/ and /kcarectl-trace requests or their reboot reports. | False | 1.11-1 |
+| `REGISTER_RATE_LIMIT_PER_MINUTE` | Sustained requests per minute per client IP on the unauthenticated register and unregister endpoints, with a burst of twice it. 0 or less turns the limit off. | 60 | 3.3-1 |
+| `REGISTRATION_TOKEN_INCLUDES_KEY` | Embed the license key in agent registration tokens. | False | 2.9-1 |
+| `REGISTRATION_TOKEN_TTL_HOURS` | Hours an agent registration token is valid. A fraction such as `0.5` is taken. | 48 | 3.3-1 |
+| `REPLICATE_LOCAL_RELEASES` | Replicate a release deployed here from an archive to the other nodes. Off keeps it on this node. | True | 3.3-1 |
+| `REPLICATION_CHECK_CERT` | Whether to check node certificate. | True | 1.34-1 |
+| `REPLICATION_CLEAN_AGE` | Replication log retention period in seconds. Check-ins go already after REPLICATION_CLEAN_AGGRESSIVE_AGE. | 7 days | 1.42-1 |
+| `REPLICATION_CLEAN_AGGRESSIVE_AGE` | Retention period for aggressive policy. | 1 hour | 1.42-1 |
+| `REPLICATION_PROXY` | Proxy connection string for reaching the other nodes. Unset falls back to the http_proxy/https_proxy environment (PROXY is the patch source's route and never applies here). | unset | 3.5-1 |
+| `REPLICATION_SHARED_KEY` | Shared secret for replicas (replication setup): the same on every node, and at least 16 bytes, or the node does not start. `python3 -c 'import os; print(os.urandom(30).hex())'` prints one. | unset | 1.28-1 |
+| `REPLICATION_STANDBY` | Passive mode for node (only receiving changes). | False | 2.6-1 |
+| `RESTORE_REGISTRATIONS_FROM_TOKEN` | Re-register a server unknown here from its check-in's token. | False | 2.9-1 |
+| `RESTORE_REGISTRATIONS_MIN_TOKEN_AGE` | Seconds old a token must be before it restores a registration. | 1 hour | 2.9-1 |
+| `SEND_CHECKIN_PERIOD` | Servers check-ins report period in seconds. | 1 day | 2.17-1 |
+| `SEND_CHECKIN_PLAINTEXT` | Send raw server_id / remote_ip / node in check-in reports instead of hashing them. | False | 3.3-1 |
+| `SERVER_SILENT_AFTER_DAYS` | Days without a check-in that make a server silent on the servers list, the server's page, Fleet Health, Distribution and the patchset lists, 1 to 365. | 30 | 4.0-1 |
+| `SERVER_STATS_PERIOD` | Seconds between usage statistics reports to the patch source. 0 sends none. | 1 day | 1.7-8 |
+| `SESSION_COOKIE_SAMESITE` | The session cookie's SameSite attribute: `Strict`, `Lax` or `None`. `Strict` is relaxed to `Lax` while `OIDC_CLIENT_ID` is set. Applies after a restart. No variable sets it. | Strict | 1.29-1 |
+| `SETTINGS_ENCRYPTION_KEY` | The key the stored settings' secrets are encrypted with: `kc.eportal settings genkey` prints one. The same on every node, and back it up apart from the database, as they cannot be read without it. Kept in files only: see [Settings encryption key](#settings-encryption-key). | unset: stored in plain text | 4.0-1 |
+| `SQLITE_DISABLE_FK` | Stop enforcing the declared foreign keys on SQLite (only the patch-data database declares any). Their checks and cascades stop. It is meant for getting a node working again when enforcement refuses its writes. | False | 3.7-1 |
+| `UI_DEBUG` | Make the patch source URL and login editable and write its password into the page source (masked on screen). Off by default, and dangerous to turn on. | False | 1.44-1 |
+| `USE_BROWSER_TIMEZONE_FOR_UI` | Render admin UI timestamps in the browser's timezone, not UTC. CSV and JSON downloads stay in UTC. Applies after a restart. | False | 3.5-1 |
+| `USE_CERTIFI` | Verify TLS with certifi's bundle rather than the system's. | False | 1.11-1 |
+| `USE_SERVER_TIMEZONE_FOR_API` | Return public-API datetimes in the server's timezone, not UTC. | False | 3.5-1 |
+| `WEBSEAL_AUTH` | Sign users in from the WebSEAL header, creating a user new here. The header is trusted as-is, with no signature check, so turn it on only where WebSEAL is the sole route to ePortal. | False | 1.36-1 |
+| `WEBSEAL_AUTH_DEFAULT_ROLE` | Role given a user WebSEAL signs in for the first time. | readonly | 1.36-1 |
+| `WEBSEAL_AUTH_HEADER` | Header WebSEAL passes the user's token in. | unset | 1.36-1 |
+| `WTF_CSRF_ENABLED` | Check CSRF tokens on form posts. On by default, and dangerous to turn off: another site could then post forms as a signed-in admin. | True | 2.13-1 |
+| `WTF_CSRF_SSL_STRICT` | Over HTTPS, also require a matching Referer on form posts. | False | 2.13-1 |
+
+## Signing key
+
+**ePortal signs admin sessions, CSRF tokens and agent registration tokens with a key it generates at its first start and keeps in its database.** It is not a patch-signing key: it never signs or checks a patch. You set no key, and a `SECRET_KEY` is ignored, as [Upgrading to 4.0](#upgrading-to-40) says.
+
+* **Every node of one PostgreSQL database signs with the same key.** On a replicated SQLite cluster the nodes share one key too, which travels with the stored settings. Once each node has had a full sync, a session from one node works on every node.
+* **While `REPLICATION_SHARED_KEY` is set, it signs the agent registration tokens** instead of the signing key.
+* **Every copy of the main database holds the key:** a `kc.eportal backup` archive, a `backup-db` copy, and a PostgreSQL dump or snapshot. Protect each copy as you protect the secrets in it. An export file holds no signing key, as [Export and import](#export-and-import) says.
+
+**If a copy of the main database may have reached someone it should not, replace the key.** Whoever holds it can sign a session as any admin. Run, on any node:
+
+```text
+# kc.eportal signing-key rotate
+```
+
+In a container, run `docker exec <container-id> kc.eportal signing-key rotate`.
+
+* **Everyone signs in again**, and a form left open in a browser is refused until the page reloads.
+* **Agent registration tokens the old key signed stop working.** None does while `REPLICATION_SHARED_KEY` is set.
+* **Every node takes the new key:** on PostgreSQL within a second, and on a replicated SQLite cluster at each node's next replication pass.
+* **The audit log records it** as "Replaced the signing key", with the user who ran it.
+
+**Restoring a backup, dump or snapshot brings back the key it holds.** If the key was replaced after that copy was taken, sessions and agent registration tokens signed with the newer key stop working, and the old key signs again. Rotate the key after such a restore.
 
 ## Allowed hosts
 
@@ -695,11 +844,12 @@ Installing ePortal's OS dependencies (for example, the Nginx web server) may add
 | Setting | Description |
 |---|---|
 | `AUTH_RESTRICTED_INDEX`    | Allow access to the index page only for registered users |
-| `AUTH_PASSWORD_MIN_LENGTH` | Minimal password length, default 5 |
-| `AUTH_SESSION_LIFETIME`    | Session lifetime in seconds, by default session will last till browser closing |
+| `AUTH_PASSWORD_MIN_LENGTH` | The fewest characters a local user's password may have, default 10 |
+| `AUTH_SESSION_LIFETIME`    | Seconds a session lasts, 31 days if unset. With `AUTH_REFRESH_SESSION` off, a session also ends when the browser closes. Applies after a restart. |
 | `AUTH_REFRESH_SESSION`     | If `False` (default), expires session after lifetime seconds after login. If `True`, expires session after lifetime seconds of inactivity. |
+| `AUTH_BASIC_AUTH_ALLOWED`  | Sign users in from HTTP Basic credentials, default `True`. See [All settings](#all-settings). |
 
-You can set configuration in [ePortal config file](#config-files).
+Set them on the Configuration page, with `kc.eportal settings`, or in the [ePortal config file](#config-files), as [Settings](#settings) says.
 
 ### Turn off HTTP Basic sign-in
 
@@ -1884,9 +2034,63 @@ tuxctl is the setup tool for TuxCare's Extended Security Updates product for Alm
 
 Where `my-key` should have the `Enterprise Support for AlmaLinux - ESU` product enabled.
 
+## Export and import
+
+**Export and import copy an installation's data into another ePortal, which stays itself.** The importing ePortal keeps its own installation ID, signing key and history, so its registrations stay tied to its ID and nobody is signed out. To move an installation whole, with its history, installation ID and signing key, follow [Migrate ePortal](#migrate-eportal) or restore a [backup](#backup-and-restore) instead.
+
+**The Configure › System › Export/Import page and `kc.eportal export` write the same file:** one gzipped JSON line. The page is open to users with the `admin` role outside any business unit.
+
+![Export/Import page listing what the export file holds and what it leaves out, with the Export button and the Import file field](/images/eportal-export-import.png)
+
+The file holds:
+
+* users and their API keys, with their password and key hashes;
+* business units;
+* license keys, in plain text;
+* server registrations and their tags;
+* feeds;
+* the patchsets each feed has deployed, which are enabled, and when each was first enabled;
+* the patch source and LDAP connection details that `config.json` holds, as earlier versions kept them, with the patch source password;
+* the settings stored in the database, with their secrets.
+
+It leaves out the patch files, the installation ID, the signing key and the history: the audit log, server details, userspace check-ins and patchset deploy times.
+
+**Secrets go into the file as the database stores them.** Without a [settings encryption key](#settings-encryption-key) the stored secrets, such as the patch source password, are readable in it. With a key they stay encrypted, and only an ePortal with the same key can import them. The `config.json` part is always in plain text. Keep every export file where only ePortal's administrators can read it.
+
+### Export
+
+* **On the page,** click **Export**. The browser downloads `eportal-state-<date>_<time>.json.gz`, named in the ePortal host's local time.
+* **On the command line,** name the file to write. `kc.eportal export` makes it readable by the ePortal service's user alone:
+
+  ```text
+  # kc.eportal export /var/lib/eportal/eportal-state.json.gz
+  ```
+
+### Import
+
+**Import into an ePortal of the same version as the one that exported the file, or a later one.** A file in a newer format than this ePortal reads, or with data this ePortal has no place for, is refused, and nothing is written. A section this ePortal doesn't know is skipped, and the import names it. A file that ePortal 3.x exported imports too.
+
+* **On the page,** choose the file under **Import**, click **Import**, and confirm.
+* **On the command line,** `kc.eportal import` prints where, when and by which ePortal version the file was exported, and what the import does, then asks before it writes. `--force` imports without asking, and a script needs it, as there is no terminal to ask at:
+
+  ```text
+  # kc.eportal import /var/lib/eportal/eportal-state.json.gz
+  ```
+
+What an import does:
+
+* **Each user, key, tag, feed and server in the file overwrites the row with the same ID** in this ePortal. Rows only this ePortal holds stay.
+* **Each feed's patchsets are deployed, enabled, disabled or removed to match the file.** A patchset whose name ends in `-local` is never added or removed.
+* **The file's stored settings replace this ePortal's**, but for the signing key, which this ePortal keeps. A secret is stored encrypted if this ePortal has a settings key. A value encrypted with a key this ePortal doesn't have is refused before anything is written.
+* **The file's `config.json` replaces this node's**, on this node only. Values stored in the database, and this node's own config files, apply over it.
+* **A 3.x file carries no stored settings**, and leaves this ePortal's as they are.
+* **An import can't be undone.** Take a [backup](#backup-and-restore) first.
+
 ## Migrate ePortal
 
 Here is a procedure to migrate feed/server/key configuration and patchsets data from one ePortal to another. ePortal version on a new host should be >=1.18 and equal or greater than on an old host.
+
+**The steps below move the whole installation:** its history, installation ID, signing key and stored settings. To copy the data into another ePortal that keeps its own, use [Export and import](#export-and-import).
 
 If you migrate from Debian-based to Debian-based system you can simply:
 
@@ -1929,9 +2133,11 @@ use /var/lib/eportal/data as `$BASE_DIR`:
 
 * Copy database files `$BASE_DIR/*.sqlite*` from an old host to a new host.
 
-* (Optional) copy runtime LDAP and Feed Source settings `$BASE_DIR/config/config.json`.
+* (Optional) copy `$BASE_DIR/config/config.json`, which holds the LDAP and patch source settings that versions before 4.0 saved. ePortal 4.0 stores them in the database files.
 
 * (Optional) copy ePortal web app settings `/usr/share/kcare-eportal/config/local.py` or for new ePortal `/etc/eportal/config` to `/etc/eportal/config` on a new host if it exists.
+
+* If the old host sets `SETTINGS_ENCRYPTION_KEY`, the new host needs the same key, or it refuses to start. See [Settings encryption key](#settings-encryption-key).
 
 * Copy `$BASE_DIR/instance-id` so our billing can know that the new ePortal was migrated and to avoid double billing.
 
@@ -1982,6 +2188,8 @@ Keep the mounted file root's, mode `0640`, in the group that owns the container'
 
 
 ## Backup and restore
+
+**A backup holds the whole installation, so keep it as safe as the secrets in it.** The archive holds the databases, with the stored settings and the [signing key](#signing-key), and `/etc/eportal/config`, which may set the [settings encryption key](#settings-encryption-key). Since 4.0, `kc.eportal backup` writes an archive only its owner can read. To copy the data into another ePortal that keeps its own installation ID and signing key, use [Export and import](#export-and-import) instead.
 
 ### Create backup
 
