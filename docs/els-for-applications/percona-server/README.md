@@ -10,7 +10,9 @@ Percona Server ships from its own `percona-els` repository. For MySQL Community 
 | :-----------------------------------------------------: | :----------: | :--------: | :--------------------: |
 | EL 7 (CentOS, CloudLinux, Oracle Linux, etc.)          | RPM          | 7.x        | 8.0                    |
 | EL 8 (AlmaLinux, Rocky, RHEL, Oracle Linux)            | RPM          | 8.x        | 8.0                    |
-| Ubuntu                                                 | DEB          | 22.04, 24.04 | 8.0                  |
+| EL 9 (AlmaLinux, CloudLinux, RHEL, etc.)               | RPM          | 9.x        | 8.0                    |
+| Ubuntu                                                 | DEB          | 22.04      | 8.0                    |
+| Ubuntu                                                 | DEB          | 24.04      | 8.0                    |
 
 **Supported architectures:** x86_64 (64-bit) for RPM, amd64 for DEB
 
@@ -54,8 +56,8 @@ Percona Server ships from its own `percona-els` repository. For MySQL Community 
 
 <WhatsNext hide-title>
 
-* ![](/images/eye.webp) [CVE Tracker](https://tuxcare.com/cve-tracker/?q=percona) — Track vulnerability fixes and updates
-* ![](/images/shield.webp) [Available fixes](https://tuxcare.com/cve-tracker/fixes?q=percona) — Patched versions and changelogs
+* ![](/images/eye.webp) [CVE Tracker](https://tuxcare.com/cve-tracker/?product=EL+7&product=EL+8&product=EL+9&product=Ubuntu+22.04&product=Ubuntu+24.04&component=percona-server) — Track vulnerability fixes and updates
+* ![](/images/shield.webp) [Available fixes](https://tuxcare.com/cve-tracker/fixes?product=EL+7&product=EL+8&product=EL+9&product=Ubuntu+22.04&product=Ubuntu+24.04&q=percona) — Patched versions and changelogs
 * ![](/images/clipboard-notes.webp) [Supported components](https://tuxcare.com/cve-tracker/technologies/) — Full list of product parts covered by ELS
 
 </WhatsNext>

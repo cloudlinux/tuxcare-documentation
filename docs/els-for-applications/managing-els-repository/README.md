@@ -51,9 +51,10 @@ sh install-mariadb-els-repo.sh --delete
 
 <template #Percona_Server>
 
-```text
-sh install-percona-els-repo.sh --delete
-```
+<CodeTabs :tabs="[
+  { title: 'RPM', content: `sh install-percona-els-rpm-repo.sh --delete` },
+  { title: 'DEB', content: `bash install-percona-els-deb-repo.sh --delete` }
+]" />
 
 </template>
 
