@@ -10,7 +10,7 @@ This product ships MySQL Community Server only. Percona Server is patched separa
 | :-----------------------------------------------------: | :----------: | :--------: | :-----------: |
 | EL 7 (CentOS, CloudLinux, Oracle Linux, etc.)          | RPM          | 7.x        | 8.0           |
 | EL 8 (AlmaLinux, CloudLinux, RHEL, etc.)               | RPM          | 8.x        | 8.0           |
-| EL 9                                                    | RPM          | 9.x        | 8.0           |
+| EL 9 (AlmaLinux, CloudLinux, RHEL, etc.)               | RPM          | 9.x        | 8.0           |
 | Ubuntu                                                  | DEB          | 22.04      | 8.0           |
 | Ubuntu                                                  | DEB          | 24.04      | 8.0           |
 
