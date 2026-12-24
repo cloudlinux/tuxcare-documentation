@@ -4,7 +4,7 @@ Endless Lifecycle Support (ELS) for Mongoose from TuxCare provides security fixe
 
 ## Supported Versions
 
-* Mongoose 5.13.23, 6.12.2, 7.8.8, 8.7.2, 9.4.1, 9.5.0, 9.6.2, 9.6.3, 9.7.0, 9.7.1, 9.7.2, 9.7.3, 9.7.4, 9.9.4, 9.9.5, 9.10.1, 9.10.3, 9.10.4, 9.11.4
+* Mongoose 5.13.23, 6.12.2, 7.8.8, 8.2.0, 8.7.2, 9.4.1, 9.5.0, 9.6.2, 9.6.3, 9.7.0, 9.7.1, 9.7.2, 9.7.3, 9.7.4, 9.9.4, 9.9.5, 9.10.1, 9.10.3, 9.10.4, 9.11.4
 
 ## Installation
 
@@ -60,61 +60,18 @@ Follow the [TuxCare registry guide](https://sc.tuxcare.cloud/guide/registry) ins
 
      Manually update your `package.json` file by replacing your Mongoose dependencies with the TuxCare packages. This method gives you full control over which packages to update.
 
-     <TableTabs label="Choose Mongoose version: " >
+     :::tip
+     The snippet below is only an example — check [Nexus](https://nexus.repo.tuxcare.com/#browse/browse:els_js) for the current version of your Mongoose line.
+     :::
 
-      <template #Mongoose_5.13.23>
-
-      ```text
-      "dependencies": {
-        "mongoose": "npm:@els-js/mongoose@>=5.13.23-tuxcare.1"
-      },
-      "overrides": {
-        "mongoose@5.13.23": "npm:@els-js/mongoose@>=5.13.23-tuxcare.1"
-      }
-      ```
-
-      </template>
-
-      <template #Mongoose_6.12.2>
-
-      ```text
-      "dependencies": {
-        "mongoose": "npm:@els-js/mongoose@>=6.12.2-tuxcare.1"
-      },
-      "overrides": {
-        "mongoose@6.12.2": "npm:@els-js/mongoose@>=6.12.2-tuxcare.1"
-      }
-      ```
-
-      </template>
-
-      <template #Mongoose_7.8.8>
-
-      ```text
-      "dependencies": {
-        "mongoose": "npm:@els-js/mongoose@>=7.8.8-tuxcare.1"
-      },
-      "overrides": {
-        "mongoose@7.8.8": "npm:@els-js/mongoose@>=7.8.8-tuxcare.1"
-      }
-      ```
-
-      </template>
-
-      <template #Mongoose_9.6.2>
-
-      ```text
-      "dependencies": {
-        "mongoose": "npm:@els-js/mongoose@>=9.6.2-tuxcare.1"
-      },
-      "overrides": {
-        "mongoose@9.6.2": "npm:@els-js/mongoose@>=9.6.2-tuxcare.1"
-      }
-      ```
-
-      </template>
-
-     </TableTabs>
+     ```text
+     "dependencies": {
+       "mongoose": "npm:@els-js/mongoose@>=5.13.23-tuxcare.1"
+     },
+     "overrides": {
+       "mongoose@5.13.23": "npm:@els-js/mongoose@>=5.13.23-tuxcare.1"
+     }
+     ```
 
    * **Option 2: TuxCare Patcher (Automated)**
 

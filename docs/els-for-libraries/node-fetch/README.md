@@ -4,7 +4,7 @@ Endless Lifecycle Support (ELS) for node-fetch from TuxCare provides security fi
 
 ## Supported Versions
 
-* node-fetch 1.6.3, 1.7.3, 2.1.2, 2.6.0, 2.6.1, 2.6.5
+* node-fetch 1.0.0, 1.6.3, 1.7.3, 2.1.2, 2.6.0, 2.6.1, 2.6.2, 2.6.5, 2.6.7, 2.6.8, 2.6.9, 2.6.11, 2.6.12, 2.6.13, 2.7.0, 3.0.0, 3.3.0, 3.3.1, 3.3.2
 
 ## Installation
 
@@ -60,48 +60,18 @@ Follow the [TuxCare registry guide](https://sc.tuxcare.cloud/guide/registry) ins
 
      Manually update your `package.json` file by replacing your node-fetch dependencies with the TuxCare packages. This method gives you full control over which packages to update.
 
-     <TableTabs label="Choose node-fetch version: " >
+     :::tip
+     The snippet below is only an example — check [Nexus](https://nexus.repo.tuxcare.com/#browse/browse:els_js) for the current version of your node-fetch line.
+     :::
 
-      <template #node-fetch_1.6.3>
-
-      ```text
-      "dependencies": {
-        "node-fetch": "npm:@els-js/node-fetch@>=1.6.3-tuxcare.1"
-      },
-      "overrides": {
-        "node-fetch@1.6.3": "npm:@els-js/node-fetch@>=1.6.3-tuxcare.1"
-      }
-      ```
-
-      </template>
-
-      <template #node-fetch_1.7.3>
-
-      ```text
-      "dependencies": {
-        "node-fetch": "npm:@els-js/node-fetch@>=1.7.3-tuxcare.1"
-      },
-      "overrides": {
-        "node-fetch@1.7.3": "npm:@els-js/node-fetch@>=1.7.3-tuxcare.1"
-      }
-      ```
-
-      </template>
-
-      <template #node-fetch_2.6.1>
-
-      ```text
-      "dependencies": {
-        "node-fetch": "npm:@els-js/node-fetch@>=2.6.1-tuxcare.1"
-      },
-      "overrides": {
-        "node-fetch@2.6.1": "npm:@els-js/node-fetch@>=2.6.1-tuxcare.1"
-      }
-      ```
-
-      </template>
-
-     </TableTabs>
+     ```text
+     "dependencies": {
+       "node-fetch": "npm:@els-js/node-fetch@>=1.6.3-tuxcare.1"
+     },
+     "overrides": {
+       "node-fetch@1.6.3": "npm:@els-js/node-fetch@>=1.6.3-tuxcare.1"
+     }
+     ```
 
    * **Option 2: TuxCare Patcher (Automated)**
 
