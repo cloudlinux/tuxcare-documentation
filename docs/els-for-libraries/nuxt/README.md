@@ -4,7 +4,7 @@ Endless Lifecycle Support (ELS) for Nuxt from TuxCare provides security fixes fo
 
 ## Supported Versions
 
-* Nuxt 0.10.7, 1.4.5, 2.18.1, 3.2.0, 3.12.3, 3.12.4, 3.19.3, 3.21.11, 4.0.3
+* Nuxt 0.10.7, 1.4.5, 2.18.1, 3.2.0, 3.12.3, 3.12.4, 3.19.3, 3.21.11, 4.0.3, 4.4.8, 4.5.2
 
 ## Installation
 
@@ -58,14 +58,37 @@ Follow the [TuxCare registry guide](https://sc.tuxcare.cloud/guide/registry) ins
 
      <TableTabs label="Choose Nuxt version: " >
 
-      <template #nuxt_3.12.4>
+      <template #nuxt_0.10.7>
+
+      ```text
+      "overrides": {
+        "ajv@4.11.8": "npm:@els-js/ajv@>=4.11.8-tuxcare.1",
+        "ajv@6.14.0": "npm:@els-js/ajv@>=6.14.0-tuxcare.1",
+        "color-string@0.3.0": "npm:@els-js/color-string@>=0.3.0-tuxcare.1",
+        "deep-extend@0.4.2": "npm:@els-js/deep-extend@>=0.4.2-tuxcare.1",
+        "is-svg@2.1.0": "npm:@els-js/is-svg@>=2.1.0-tuxcare.1",
+        "js-yaml@3.7.0": "npm:@els-js/js-yaml@>=3.7.0-tuxcare.1",
+        "mime@1.3.0": "npm:@els-js/mime@>=1.3.0-tuxcare.1",
+        "postcss@5.2.18": "npm:@els-js/postcss@>=5.2.18-tuxcare.1",
+        "serialize-javascript@1.9.1": "npm:@els-js/serialize-javascript@>=1.9.1-tuxcare.1",
+        "ssri@5.3.0": "npm:@els-js/ssri@>=5.3.0-tuxcare.1",
+        "webpack-dev-middleware@1.12.2": "npm:@els-js/webpack-dev-middleware@>=1.12.2-tuxcare.1",
+        "webpack-dev-middleware@2.0.6": "npm:@els-js/webpack-dev-middleware@>=2.0.6-tuxcare.1",
+        "ws@4.1.0": "npm:@els-js/ws@>=4.1.0-tuxcare.1",
+        "yargs-parser@4.2.1": "npm:@els-js/yargs-parser@>=4.2.1-tuxcare.1"
+      }
+      ```
+
+      </template>
+
+      <template #nuxt_1.4.5>
 
       ```text
       "dependencies": {
-        "nuxt": "npm:@els-js/nuxt@>=3.12.4-tuxcare.1"
+        "nuxt": "npm:@els-js/nuxt@>=1.4.5-tuxcare.1"
       },
       "overrides": {
-        "nuxt@3.12.4": "npm:@els-js/nuxt@>=3.12.4-tuxcare.1"
+        "nuxt@1.4.5": "npm:@els-js/nuxt@>=1.4.5-tuxcare.1"
       }
       ```
 
@@ -91,37 +114,105 @@ Follow the [TuxCare registry guide](https://sc.tuxcare.cloud/guide/registry) ins
 
       </template>
 
-      <template #nuxt_1.4.5>
+      <template #nuxt_3.2.0>
 
       ```text
       "dependencies": {
-        "nuxt": "npm:@els-js/nuxt@>=1.4.5-tuxcare.1"
+        "nuxt": "npm:@els-js/nuxt@>=3.2.0-tuxcare.1"
       },
       "overrides": {
-        "nuxt@1.4.5": "npm:@els-js/nuxt@>=1.4.5-tuxcare.1"
+        "nuxt@3.2.0": "npm:@els-js/nuxt@>=3.2.0-tuxcare.1"
       }
       ```
 
       </template>
 
-      <template #nuxt_0.10.7>
+      <template #nuxt_3.12.3>
 
       ```text
+      "dependencies": {
+        "nuxt": "npm:@els-js/nuxt@>=3.12.3-tuxcare.1"
+      },
       "overrides": {
-        "ajv@4.11.8": "npm:@els-js/ajv@>=4.11.8-tuxcare.1",
-        "ajv@6.14.0": "npm:@els-js/ajv@>=6.14.0-tuxcare.1",
-        "color-string@0.3.0": "npm:@els-js/color-string@>=0.3.0-tuxcare.1",
-        "deep-extend@0.4.2": "npm:@els-js/deep-extend@>=0.4.2-tuxcare.1",
-        "is-svg@2.1.0": "npm:@els-js/is-svg@>=2.1.0-tuxcare.1",
-        "js-yaml@3.7.0": "npm:@els-js/js-yaml@>=3.7.0-tuxcare.1",
-        "mime@1.3.0": "npm:@els-js/mime@>=1.3.0-tuxcare.1",
-        "postcss@5.2.18": "npm:@els-js/postcss@>=5.2.18-tuxcare.1",
-        "serialize-javascript@1.9.1": "npm:@els-js/serialize-javascript@>=1.9.1-tuxcare.1",
-        "ssri@5.3.0": "npm:@els-js/ssri@>=5.3.0-tuxcare.1",
-        "webpack-dev-middleware@1.12.2": "npm:@els-js/webpack-dev-middleware@>=1.12.2-tuxcare.1",
-        "webpack-dev-middleware@2.0.6": "npm:@els-js/webpack-dev-middleware@>=2.0.6-tuxcare.1",
-        "ws@4.1.0": "npm:@els-js/ws@>=4.1.0-tuxcare.1",
-        "yargs-parser@4.2.1": "npm:@els-js/yargs-parser@>=4.2.1-tuxcare.1"
+        "nuxt@3.12.3": "npm:@els-js/nuxt@>=3.12.3-tuxcare.1"
+      }
+      ```
+
+      </template>
+
+      <template #nuxt_3.12.4>
+
+      ```text
+      "dependencies": {
+        "nuxt": "npm:@els-js/nuxt@>=3.12.4-tuxcare.1"
+      },
+      "overrides": {
+        "nuxt@3.12.4": "npm:@els-js/nuxt@>=3.12.4-tuxcare.1"
+      }
+      ```
+
+      </template>
+
+      <template #nuxt_3.19.3>
+
+      ```text
+      "dependencies": {
+        "nuxt": "npm:@els-js/nuxt@>=3.19.3-tuxcare.1"
+      },
+      "overrides": {
+        "nuxt@3.19.3": "npm:@els-js/nuxt@>=3.19.3-tuxcare.1"
+      }
+      ```
+
+      </template>
+
+      <template #nuxt_3.21.11>
+
+      ```text
+      "dependencies": {
+        "nuxt": "npm:@els-js/nuxt@>=3.21.11-tuxcare.1"
+      },
+      "overrides": {
+        "nuxt@3.21.11": "npm:@els-js/nuxt@>=3.21.11-tuxcare.1"
+      }
+      ```
+
+      </template>
+
+      <template #nuxt_4.0.3>
+
+      ```text
+      "dependencies": {
+        "nuxt": "npm:@els-js/nuxt@>=4.0.3-tuxcare.1"
+      },
+      "overrides": {
+        "nuxt@4.0.3": "npm:@els-js/nuxt@>=4.0.3-tuxcare.1"
+      }
+      ```
+
+      </template>
+
+      <template #nuxt_4.4.8>
+
+      ```text
+      "dependencies": {
+        "nuxt": "npm:@els-js/nuxt@>=4.4.8-tuxcare.1"
+      },
+      "overrides": {
+        "nuxt@4.4.8": "npm:@els-js/nuxt@>=4.4.8-tuxcare.1"
+      }
+      ```
+
+      </template>
+
+      <template #nuxt_4.5.2>
+
+      ```text
+      "dependencies": {
+        "nuxt": "npm:@els-js/nuxt@>=4.5.2-tuxcare.1"
+      },
+      "overrides": {
+        "nuxt@4.5.2": "npm:@els-js/nuxt@>=4.5.2-tuxcare.1"
       }
       ```
 

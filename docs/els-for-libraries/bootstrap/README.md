@@ -4,7 +4,7 @@ Endless Lifecycle Support (ELS) for Bootstrap from TuxCare provides security fix
 
 ## Supported Versions
 
-* Bootstrap 3.0.0, 3.2.0, 3.3.1, 3.3.2, 3.3.5, 3.3.6, 3.3.7, 3.4.1, 4.1.1, 4.1.3, 4.6.2
+* Bootstrap 3.0.0, 3.2.0, 3.3.1, 3.3.2, 3.3.5, 3.3.6, 3.3.7, 3.4.1, 4.0.0, 4.1.1, 4.1.3, 4.6.2
 
 ## Installation
 
@@ -60,61 +60,18 @@ Follow the [TuxCare registry guide](https://sc.tuxcare.cloud/guide/registry) ins
 
      Manually update your `package.json` file by replacing your Bootstrap dependencies with the TuxCare packages. This method gives you full control over which packages to update.
 
-     <TableTabs label="Choose Bootstrap version: " >
+     :::tip
+     The snippet below is only an example — check [Nexus](https://nexus.repo.tuxcare.com/#browse/browse:els_js) for the current version of your Bootstrap line.
+     :::
 
-      <template #bootstrap_3.2.0>
-
-      ```text
-      "dependencies": {
-        "bootstrap": "npm:@els-js/bootstrap@>=3.2.0-tuxcare.1"
-      },
-      "overrides": {
-        "bootstrap@3.2.0": "npm:@els-js/bootstrap@>=3.2.0-tuxcare.1"
-      }
-      ```
-
-      </template>
-
-      <template #bootstrap_3.4.1>
-
-      ```text
-      "dependencies": {
-        "bootstrap": "npm:@els-js/bootstrap@>=3.4.1-tuxcare.1"
-      },
-      "overrides": {
-        "bootstrap@3.4.1": "npm:@els-js/bootstrap@>=3.4.1-tuxcare.1"
-      }
-      ```
-
-      </template>
-
-      <template #bootstrap_4.1.1>
-
-      ```text
-      "dependencies": {
-        "bootstrap": "npm:@els-js/bootstrap@>=4.1.1-tuxcare.1"
-      },
-      "overrides": {
-        "bootstrap@4.1.1": "npm:@els-js/bootstrap@>=4.1.1-tuxcare.1"
-      }
-      ```
-
-      </template>
-
-      <template #bootstrap_4.6.2>
-
-      ```text
-      "dependencies": {
-        "bootstrap": "npm:@els-js/bootstrap@>=4.6.2-tuxcare.1"
-      },
-      "overrides": {
-        "bootstrap@4.6.2": "npm:@els-js/bootstrap@>=4.6.2-tuxcare.1"
-      }
-      ```
-
-      </template>
-
-     </TableTabs>
+     ```text
+     "dependencies": {
+       "bootstrap": "npm:@els-js/bootstrap@>=3.2.0-tuxcare.1"
+     },
+     "overrides": {
+       "bootstrap@3.2.0": "npm:@els-js/bootstrap@>=3.2.0-tuxcare.1"
+     }
+     ```
 
    * **Option 2: TuxCare Patcher (Automated)**
 

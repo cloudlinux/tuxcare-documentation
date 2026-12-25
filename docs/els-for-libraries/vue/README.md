@@ -6,9 +6,9 @@ Endless Lifecycle Support (ELS) for Vue from TuxCare provides security fixes for
 
 | Package | Version |
 |---|---|
-| vue | 2.2.6, 2.6.11, 2.6.14, 2.7.16 |
-| @vue/server-renderer | 2.2.6, 2.6.11, 2.6.14, 2.7.16 |
-| vue-template-compiler | 2.2.6, 2.6.11, 2.6.14, 2.7.16 |
+| vue | 2.2.6, 2.6.11, 2.6.12, 2.6.14, 2.7.16 |
+| @vue/server-renderer | 2.2.6, 2.6.11, 2.6.12, 2.6.14, 2.7.16 |
+| vue-template-compiler | 2.2.6, 2.6.11, 2.6.12, 2.6.14, 2.7.16 |
 
 ## Installation
 
@@ -60,10 +60,6 @@ Follow the [TuxCare registry guide](https://sc.tuxcare.cloud/guide/registry) ins
 
    Update your `package.json` dependencies to use TuxCare packages.
 
-   :::tip
-   For exact available patched versions, check your Nexus access first. The snippets below are examples. The `>=` range with `-tuxcare.1` resolves to the latest TuxCare build for that upstream Vue version.
-   :::
-
      <TableTabs label="Choose version: " >
 
       <template #2.7.16>
@@ -100,6 +96,23 @@ Follow the [TuxCare registry guide](https://sc.tuxcare.cloud/guide/registry) ins
 
       </template>
 
+      <template #2.6.12>
+
+      ```text
+      "dependencies": {
+        "vue": "npm:@els-js/vue@>=2.6.12-tuxcare.1",
+        "@vue/server-renderer": "npm:@els-js/vue-server-renderer@>=2.6.12-tuxcare.1",
+        "vue-template-compiler": "npm:@els-js/vue-template-compiler@>=2.6.12-tuxcare.1"
+      },
+      "overrides": {
+        "vue@2.6.12": "npm:@els-js/vue@>=2.6.12-tuxcare.1",
+        "@vue/server-renderer@2.6.12": "npm:@els-js/vue-server-renderer@>=2.6.12-tuxcare.1",
+        "vue-template-compiler@2.6.12": "npm:@els-js/vue-template-compiler@>=2.6.12-tuxcare.1"
+      }
+      ```
+
+      </template>
+
       <template #2.6.11>
 
       ```text
@@ -112,6 +125,23 @@ Follow the [TuxCare registry guide](https://sc.tuxcare.cloud/guide/registry) ins
         "vue@2.6.11": "npm:@els-js/vue@>=2.6.11-tuxcare.1",
         "@vue/server-renderer@2.6.11": "npm:@els-js/vue-server-renderer@>=2.6.11-tuxcare.1",
         "vue-template-compiler@2.6.11": "npm:@els-js/vue-template-compiler@>=2.6.11-tuxcare.1"
+      }
+      ```
+
+      </template>
+
+      <template #2.2.6>
+
+      ```text
+      "dependencies": {
+        "vue": "npm:@els-js/vue@>=2.2.6-tuxcare.1",
+        "@vue/server-renderer": "npm:@els-js/vue-server-renderer@>=2.2.6-tuxcare.1",
+        "vue-template-compiler": "npm:@els-js/vue-template-compiler@>=2.2.6-tuxcare.1"
+      },
+      "overrides": {
+        "vue@2.2.6": "npm:@els-js/vue@>=2.2.6-tuxcare.1",
+        "@vue/server-renderer@2.2.6": "npm:@els-js/vue-server-renderer@>=2.2.6-tuxcare.1",
+        "vue-template-compiler@2.2.6": "npm:@els-js/vue-template-compiler@>=2.2.6-tuxcare.1"
       }
       ```
 

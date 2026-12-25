@@ -4,7 +4,7 @@ Endless Lifecycle Support (ELS) for Lodash from TuxCare provides security fixes 
 
 ## Supported Versions
 
-* Lodash 0.9.2, 1.0.2, 1.3.1, 2.3.0, 2.4.2, 3.2.0, 3.10.1, 4.5.0, 4.11.1, 4.12.0, 4.15.0, 4.16.2, 4.17.2, 4.17.4, 4.17.5, 4.17.11, 4.17.15, 4.17.19, 4.17.21, 4.17.23, 4.18.1
+* Lodash 0.9.2, 1.0.2, 1.3.1, 2.3.0, 2.4.2, 3.2.0, 3.10.1, 4.5.0, 4.11.1, 4.12.0, 4.15.0, 4.16.2, 4.17.2, 4.17.4, 4.17.5, 4.17.11, 4.17.15, 4.17.19, 4.17.20, 4.17.21, 4.17.23, 4.18.1
 
 ## Installation
 
@@ -60,165 +60,18 @@ Follow the [TuxCare registry guide](https://sc.tuxcare.cloud/guide/registry) ins
 
      Manually update your `package.json` file by replacing your Lodash dependencies with the TuxCare packages. This method gives you full control over which packages to update.
 
-     <TableTabs label="Choose Lodash version: " >
+     :::tip
+     The snippet below is only an example — check [Nexus](https://nexus.repo.tuxcare.com/#browse/browse:els_js) for the current version of your Lodash line.
+     :::
 
-      <template #Lodash_1.3.1>
-
-      ```text
-      "dependencies": {
-        "lodash": "npm:@els-js/lodash@>=1.3.1-tuxcare.1"
-      },
-      "overrides": {
-        "lodash@1.3.1": "npm:@els-js/lodash@>=1.3.1-tuxcare.1"
-      }
-      ```
-
-      </template>
-
-      <template #Lodash_2.4.2>
-
-      ```text
-      "dependencies": {
-        "lodash": "npm:@els-js/lodash@>=2.4.2-tuxcare.1"
-      },
-      "overrides": {
-        "lodash@2.4.2": "npm:@els-js/lodash@>=2.4.2-tuxcare.1"
-      }
-      ```
-
-      </template>
-
-      <template #Lodash_3.2.0>
-
-      ```text
-      "dependencies": {
-        "lodash": "npm:@els-js/lodash@>=3.2.0-tuxcare.1"
-      },
-      "overrides": {
-        "lodash@3.2.0": "npm:@els-js/lodash@>=3.2.0-tuxcare.1"
-      }
-      ```
-
-      </template>
-
-      <template #Lodash_3.10.1>
-
-      ```text
-      "dependencies": {
-        "lodash": "npm:@els-js/lodash@>=3.10.1-tuxcare.1"
-      },
-      "overrides": {
-        "lodash@3.10.1": "npm:@els-js/lodash@>=3.10.1-tuxcare.1"
-      }
-      ```
-
-      </template>
-
-      <template #Lodash_4.5.0>
-
-      ```text
-      "dependencies": {
-        "lodash": "npm:@els-js/lodash@>=4.5.0-tuxcare.1"
-      },
-      "overrides": {
-        "lodash@4.5.0": "npm:@els-js/lodash@>=4.5.0-tuxcare.1"
-      }
-      ```
-
-      </template>
-
-      <template #Lodash_4.17.4>
-
-      ```text
-      "dependencies": {
-        "lodash": "npm:@els-js/lodash@>=4.17.4-tuxcare.1"
-      },
-      "overrides": {
-        "lodash@4.17.4": "npm:@els-js/lodash@>=4.17.4-tuxcare.1"
-      }
-      ```
-
-      </template>
-
-      <template #Lodash_4.17.5>
-
-      ```text
-      "dependencies": {
-        "lodash": "npm:@els-js/lodash@>=4.17.5-tuxcare.1"
-      },
-      "overrides": {
-        "lodash@4.17.5": "npm:@els-js/lodash@>=4.17.5-tuxcare.1"
-      }
-      ```
-
-      </template>
-
-      <template #Lodash_4.17.11>
-
-      ```text
-      "dependencies": {
-        "lodash": "npm:@els-js/lodash@>=4.17.11-tuxcare.1"
-      },
-      "overrides": {
-        "lodash@4.17.11": "npm:@els-js/lodash@>=4.17.11-tuxcare.1"
-      }
-      ```
-
-      </template>
-
-      <template #Lodash_4.17.15>
-
-      ```text
-      "dependencies": {
-        "lodash": "npm:@els-js/lodash@>=4.17.15-tuxcare.1"
-      },
-      "overrides": {
-        "lodash@4.17.15": "npm:@els-js/lodash@>=4.17.15-tuxcare.1"
-      }
-      ```
-
-      </template>
-
-      <template #Lodash_4.17.19>
-
-      ```text
-      "dependencies": {
-        "lodash": "npm:@els-js/lodash@>=4.17.19-tuxcare.1"
-      },
-      "overrides": {
-        "lodash@4.17.19": "npm:@els-js/lodash@>=4.17.19-tuxcare.1"
-      }
-      ```
-
-      </template>
-
-      <template #Lodash_4.17.21>
-
-      ```text
-      "dependencies": {
-        "lodash": "npm:@els-js/lodash@>=4.17.21-tuxcare.1"
-      },
-      "overrides": {
-        "lodash@4.17.21": "npm:@els-js/lodash@>=4.17.21-tuxcare.1"
-      }
-      ```
-
-      </template>
-
-      <template #Lodash_4.18.1>
-
-      ```text
-      "dependencies": {
-        "lodash": "npm:@els-js/lodash@>=4.18.1-tuxcare.1"
-      },
-      "overrides": {
-        "lodash@4.18.1": "npm:@els-js/lodash@>=4.18.1-tuxcare.1"
-      }
-      ```
-
-      </template>
-
-     </TableTabs>
+     ```text
+     "dependencies": {
+       "lodash": "npm:@els-js/lodash@>=1.3.1-tuxcare.1"
+     },
+     "overrides": {
+       "lodash@1.3.1": "npm:@els-js/lodash@>=1.3.1-tuxcare.1"
+     }
+     ```
 
    * **Option 2: TuxCare Patcher (Automated)**
 

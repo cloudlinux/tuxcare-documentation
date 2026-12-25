@@ -4,7 +4,7 @@ Endless Lifecycle Support (ELS) for undici from TuxCare provides security fixes 
 
 ## Supported Versions
 
-* undici 5.5.1, 5.23.0, 5.25.3, 5.26.5, 5.28.4, 5.28.5, 5.29.0, 6.11.1, 6.19.5, 6.19.7, 6.20.0, 6.21.3, 6.23.0, 6.24.1, 6.25.0, 6.26.0, 6.27.0, 6.28.0, 6.28.1, 7.14.0, 7.18.2, 7.19.2, 7.21.0, 7.22.0, 7.24.4, 7.24.8, 7.25.0, 7.27.2, 7.28.0, 7.29.0, 7.29.1, 7.30.0, 8.3.0, 8.4.1, 8.5.0, 8.6.0, 8.7.0, 8.8.0, 8.9.0, 8.10.1, 8.10.2, 8.11.1, 8.11.2
+* undici 4.16.0, 5.5.1, 5.23.0, 5.25.3, 5.26.5, 5.28.4, 5.28.5, 5.29.0, 6.11.1, 6.19.5, 6.19.7, 6.20.0, 6.21.3, 6.23.0, 6.24.1, 6.25.0, 6.26.0, 6.27.0, 6.28.0, 6.28.1, 7.14.0, 7.18.2, 7.19.2, 7.21.0, 7.22.0, 7.24.4, 7.24.8, 7.25.0, 7.27.2, 7.28.0, 7.29.0, 7.29.1, 7.30.0, 8.3.0, 8.4.1, 8.5.0, 8.6.0, 8.7.0, 8.8.0, 8.9.0, 8.10.1, 8.10.2, 8.11.1, 8.11.2
 
 ## Installation
 
@@ -60,35 +60,18 @@ Follow the [TuxCare registry guide](https://sc.tuxcare.cloud/guide/registry) ins
 
      Manually update your `package.json` file by replacing your undici dependencies with the TuxCare packages. This method gives you full control over which packages to update.
 
-     <TableTabs label="Choose undici version: " >
+     :::tip
+     The snippet below is only an example — check [Nexus](https://nexus.repo.tuxcare.com/#browse/browse:els_js) for the current version of your undici line.
+     :::
 
-      <template #undici_5.28.5>
-
-      ```text
-      "dependencies": {
-        "undici": "npm:@els-js/undici@>=5.28.5-tuxcare.1"
-      },
-      "overrides": {
-        "undici@5.28.5": "npm:@els-js/undici@>=5.28.5-tuxcare.1"
-      }
-      ```
-
-      </template>
-
-      <template #undici_5.29.0>
-
-      ```text
-      "dependencies": {
-        "undici": "npm:@els-js/undici@>=5.29.0-tuxcare.1"
-      },
-      "overrides": {
-        "undici@5.29.0": "npm:@els-js/undici@>=5.29.0-tuxcare.1"
-      }
-      ```
-
-      </template>
-
-     </TableTabs>
+     ```text
+     "dependencies": {
+       "undici": "npm:@els-js/undici@>=5.28.5-tuxcare.1"
+     },
+     "overrides": {
+       "undici@5.28.5": "npm:@els-js/undici@>=5.28.5-tuxcare.1"
+     }
+     ```
 
    * **Option 2: TuxCare Patcher (Automated)**
 

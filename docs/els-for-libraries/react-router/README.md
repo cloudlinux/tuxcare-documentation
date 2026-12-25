@@ -8,15 +8,15 @@ TuxCare publishes react-router packages under the `@els-js` scope. For example, 
 
 | Package | Versions |
 | --- | --- |
-| react-router | 1.0.5, 1.1.0, 1.2.1, 1.3.0, 1.3.1, 1.3.3, 1.4.0, 1.8.0, 1.9.0, 1.10.0, 1.14.2, 1.15.0, 1.15.1, 1.16.1, 1.17.1, 1.21.1, 1.22.0, 1.23.2, 1.23.4, 6.0.2, 6.1.1, 6.2.2, 6.3.0, 6.4.5, 6.5.0, 6.6.2, 6.8.2, 6.9.0, 6.14.2, 6.15.0, 6.16.0, 6.17.0, 6.21.3, 6.23.1, 6.24.1, 6.28.2, 6.29.0, 6.30.3, 6.30.4, 6.30.6, 7.5.1, 7.6.0, 7.12.0, 7.13.1, 7.14.1, 7.14.2, 7.15.0, 7.15.1, 7.16.0, 7.17.0, 7.18.1, 7.18.4, 8.0.1, 8.1.0, 8.2.0, 8.3.1, 8.4.0 |
+| react-router | 1.0.5, 1.1.0, 1.2.1, 1.3.0, 1.3.1, 1.3.3, 1.4.0, 1.8.0, 1.9.0, 1.10.0, 1.14.2, 1.15.0, 1.15.1, 1.16.1, 1.17.1, 1.21.1, 1.22.0, 1.23.2, 1.23.4, 6.0.2, 6.1.1, 6.2.2, 6.3.0, 6.4.0, 6.4.1, 6.4.2, 6.4.3, 6.4.4, 6.4.5, 6.5.0, 6.6.0, 6.6.1, 6.6.2, 6.8.0, 6.8.1, 6.8.2, 6.9.0, 6.14.2, 6.15.0, 6.16.0, 6.17.0, 6.21.0, 6.21.1, 6.21.2, 6.21.3, 6.23.0, 6.23.1, 6.24.0, 6.24.1, 6.28.0, 6.28.1, 6.28.2, 6.29.0, 6.30.0, 6.30.2, 6.30.3, 6.30.4, 6.30.6, 7.5.1, 7.6.0, 7.12.0, 7.13.1, 7.14.1, 7.14.2, 7.15.0, 7.15.1, 7.16.0, 7.17.0, 7.18.1, 7.18.4, 8.0.1, 8.1.0, 8.2.0, 8.3.1, 8.4.0 |
 | react-router-architect | 7.6.0, 8.0.1, 8.1.0, 8.2.0, 8.4.0 |
 | react-router-cloudflare | 7.6.0, 8.0.1, 8.1.0, 8.2.0, 8.4.0 |
 | react-router-dev | 7.5.1, 7.6.0, 7.17.0, 8.0.1, 8.1.0, 8.2.0, 8.4.0 |
-| react-router-dom | 6.3.0, 6.14.2, 6.30.3, 6.30.4, 6.30.6, 7.5.1, 7.6.0, 7.13.1, 7.14.1, 7.14.2, 7.15.0, 7.15.1, 7.17.0, 7.18.1 |
+| react-router-dom | 6.3.0, 6.6.0, 6.14.2, 6.23.0, 6.24.0, 6.28.0, 6.28.1, 6.30.3, 6.30.4, 6.30.6, 7.5.1, 7.6.0, 7.13.1, 7.14.1, 7.14.2, 7.15.0, 7.15.1, 7.17.0, 7.18.1 |
 | react-router-dom-v5-compat | 6.3.0, 6.14.2, 6.30.4, 6.30.6 |
 | react-router-express | 7.6.0, 7.17.0, 8.0.1, 8.1.0, 8.2.0, 8.4.0 |
 | react-router-fs-routes | 7.6.0, 7.17.0, 8.0.1, 8.1.0, 8.2.0, 8.4.0 |
-| react-router-native | 6.3.0, 6.14.2, 6.30.3, 6.30.6 |
+| react-router-native | 6.3.0, 6.14.2, 6.23.0, 6.24.0, 6.30.3, 6.30.6 |
 | react-router-node | 7.6.0, 7.17.0, 8.0.1, 8.1.0, 8.2.0, 8.4.0 |
 | react-router-remix-routes-option-adapter | 7.6.0, 8.0.1, 8.1.0, 8.2.0, 8.4.0 |
 | react-router-serve | 7.6.0, 7.17.0, 8.0.1, 8.1.0, 8.2.0, 8.4.0 |
@@ -76,61 +76,18 @@ Follow the [TuxCare registry guide](https://sc.tuxcare.cloud/guide/registry) ins
 
      Manually update your `package.json` file by replacing your react-router dependencies with the TuxCare packages. This method gives you full control over which packages to update.
 
-     <TableTabs label="Choose react-router version: " :labels="{ 'react_router_6.3.0': 'react-router 6.3.0', 'react_router_6.30.3': 'react-router 6.30.3', 'react_router_6.30.6': 'react-router 6.30.6', 'react_router_7.5.1': 'react-router 7.5.1' }" >
+     :::tip
+     The snippet below is only an example — check [Nexus](https://nexus.repo.tuxcare.com/#browse/browse:els_js) for the current version of your react-router line.
+     :::
 
-      <template #react_router_6.3.0>
-
-      ```text
-      "dependencies": {
-        "react-router": "npm:@els-js/react-router@>=6.3.0-tuxcare.1"
-      },
-      "overrides": {
-        "react-router@6.3.0": "npm:@els-js/react-router@>=6.3.0-tuxcare.1"
-      }
-      ```
-
-      </template>
-
-      <template #react_router_6.30.3>
-
-      ```text
-      "dependencies": {
-        "react-router": "npm:@els-js/react-router@>=6.30.3-tuxcare.1"
-      },
-      "overrides": {
-        "react-router@6.30.3": "npm:@els-js/react-router@>=6.30.3-tuxcare.1"
-      }
-      ```
-
-      </template>
-
-      <template #react_router_6.30.6>
-
-      ```text
-      "dependencies": {
-        "react-router": "npm:@els-js/react-router@>=6.30.6-tuxcare.1"
-      },
-      "overrides": {
-        "react-router@6.30.6": "npm:@els-js/react-router@>=6.30.6-tuxcare.1"
-      }
-      ```
-
-      </template>
-
-      <template #react_router_7.5.1>
-
-      ```text
-      "dependencies": {
-        "react-router": "npm:@els-js/react-router@>=7.5.1-tuxcare.1"
-      },
-      "overrides": {
-        "react-router@7.5.1": "npm:@els-js/react-router@>=7.5.1-tuxcare.1"
-      }
-      ```
-
-      </template>
-
-     </TableTabs>
+     ```text
+     "dependencies": {
+       "react-router": "npm:@els-js/react-router@>=6.3.0-tuxcare.1"
+     },
+     "overrides": {
+       "react-router@6.3.0": "npm:@els-js/react-router@>=6.3.0-tuxcare.1"
+     }
+     ```
 
    * **Option 2: TuxCare Patcher (Automated)**
 

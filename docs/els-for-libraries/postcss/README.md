@@ -4,7 +4,7 @@ Endless Lifecycle Support (ELS) for PostCSS from TuxCare provides security fixes
 
 ## Supported Versions
 
-* PostCSS 4.1.16, 5.2.18, 6.0.1, 6.0.23, 7.0.14, 7.0.17, 7.0.21, 7.0.32, 7.0.36, 7.0.39, 8.2.9, 8.2.13, 8.2.15, 8.3.6, 8.3.9, 8.4.5, 8.4.14, 8.4.17, 8.4.21, 8.4.29, 8.4.31, 8.4.32, 8.4.33, 8.4.35, 8.4.38, 8.4.41, 8.4.47, 8.4.49, 8.5.1, 8.5.2, 8.5.3, 8.5.5, 8.5.6, 8.5.9, 8.5.12, 8.5.14, 8.5.15, 8.5.16, 8.5.17, 8.5.18, 8.5.19, 8.5.20, 8.5.21, 8.5.22
+* PostCSS 4.1.16, 5.2.18, 6.0.1, 6.0.23, 7.0.14, 7.0.17, 7.0.21, 7.0.32, 7.0.35, 7.0.36, 7.0.39, 8.2.9, 8.2.13, 8.2.15, 8.3.6, 8.3.9, 8.4.5, 8.4.14, 8.4.16, 8.4.17, 8.4.21, 8.4.29, 8.4.31, 8.4.32, 8.4.33, 8.4.35, 8.4.38, 8.4.39, 8.4.41, 8.4.47, 8.4.49, 8.5.1, 8.5.2, 8.5.3, 8.5.5, 8.5.6, 8.5.8, 8.5.9, 8.5.12, 8.5.14, 8.5.15, 8.5.16, 8.5.17, 8.5.18, 8.5.19, 8.5.20, 8.5.21, 8.5.22
 
 ## Installation
 
@@ -60,61 +60,18 @@ Follow the [TuxCare registry guide](https://sc.tuxcare.cloud/guide/registry) ins
 
      Manually update your `package.json` file by replacing your PostCSS dependencies with the TuxCare packages. This method gives you full control over which packages to update.
 
-     <TableTabs label="Choose PostCSS version: " >
+     :::tip
+     The snippet below is only an example — check [Nexus](https://nexus.repo.tuxcare.com/#browse/browse:els_js) for the current version of your PostCSS line.
+     :::
 
-      <template #postcss_5.2.18>
-
-      ```text
-      "dependencies": {
-        "postcss": "npm:@els-js/postcss@>=5.2.18-tuxcare.1"
-      },
-      "overrides": {
-        "postcss@5.2.18": "npm:@els-js/postcss@>=5.2.18-tuxcare.1"
-      }
-      ```
-
-      </template>
-
-      <template #postcss_6.0.23>
-
-      ```text
-      "dependencies": {
-        "postcss": "npm:@els-js/postcss@>=6.0.23-tuxcare.1"
-      },
-      "overrides": {
-        "postcss@6.0.23": "npm:@els-js/postcss@>=6.0.23-tuxcare.1"
-      }
-      ```
-
-      </template>
-
-      <template #postcss_7.0.39>
-
-      ```text
-      "dependencies": {
-        "postcss": "npm:@els-js/postcss@>=7.0.39-tuxcare.1"
-      },
-      "overrides": {
-        "postcss@7.0.39": "npm:@els-js/postcss@>=7.0.39-tuxcare.1"
-      }
-      ```
-
-      </template>
-
-      <template #postcss_8.3.6>
-
-      ```text
-      "dependencies": {
-        "postcss": "npm:@els-js/postcss@>=8.3.6-tuxcare.1"
-      },
-      "overrides": {
-        "postcss@8.3.6": "npm:@els-js/postcss@>=8.3.6-tuxcare.1"
-      }
-      ```
-
-      </template>
-
-     </TableTabs>
+     ```text
+     "dependencies": {
+       "postcss": "npm:@els-js/postcss@>=5.2.18-tuxcare.1"
+     },
+     "overrides": {
+       "postcss@5.2.18": "npm:@els-js/postcss@>=5.2.18-tuxcare.1"
+     }
+     ```
 
    * **Option 2: TuxCare Patcher (Automated)**
 
