@@ -5597,6 +5597,11 @@ const techData = [
         link: "./javascript-libraries/",
       },
       {
+        name: "URIjs",
+        versions: "1.10.1 | 1.13.2",
+        link: "./javascript-libraries/",
+      },
+      {
         name: "url-parse",
         versions: "1.4.4 | 1.4.7",
         link: "./javascript-libraries/",
@@ -5688,12 +5693,12 @@ const techData = [
       },
       {
         name: "vue-server-renderer",
-        versions: "2.2.6 | 2.6.11 | 2.6.14 | 2.7.16",
+        versions: "2.2.6 | 2.6.11 | 2.6.12 | 2.6.14 | 2.7.16",
         link: "./vue/",
       },
       {
         name: "vue-template-compiler",
-        versions: "2.2.6 | 2.6.11 | 2.6.14 | 2.7.16",
+        versions: "2.2.6 | 2.6.11 | 2.6.12 | 2.6.14 | 2.7.16",
         link: "./vue/",
       },
       {

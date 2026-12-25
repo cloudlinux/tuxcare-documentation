@@ -457,6 +457,7 @@ Endless Lifecycle Support (ELS) for JavaScript Libraries from TuxCare provides s
 * **unhead-schema** 1.11.20
 * **unhead-vue** 1.11.20
 * **unzipper** 0.8.14, 0.10.14
+* **URIjs** 1.10.1, 1.13.2
 * **url-parse** 1.4.4, 1.4.7
 * **url-regex** 3.2.0
 * **useragent** 2.2.1, 2.3.0
