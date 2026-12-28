@@ -37,6 +37,7 @@ Guide: **[Install the CLI](https://sc.tuxcare.cloud/guide/install)**, **[CI/CD](
 
 <WhatsNext hide-title>
 
+* ![](/images/box.webp) [Switch from Another Provider](/securechain/switch-from-another-provider/) — Move a JavaScript project to SecureChain from another security patch provider
 * ![](/images/wrench.webp) [TuxCare Pulse troubleshooting](https://sc.tuxcare.cloud/guide/help) — Common CLI and portal errors, and what to do about each
 * ![](/images/book.webp) [CLI reference](https://sc.tuxcare.cloud/guide/reference) — Commands and options of the tuxcarectl CLI
 * ![](/images/bolt.webp) [Complete guide](https://sc.tuxcare.cloud/guide) — The portal, the CLI, CI setup and administration
