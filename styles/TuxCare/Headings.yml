@@ -1,8 +1,23 @@
+# Title Case for H2 and below, in the Chicago sense: capitalize the principal
+# words, keep articles, conjunctions and prepositions lowercase ("to", "of",
+# "with", "from", "and", "the"). Without `style`, Vale's built-in title case
+# capitalizes "to", which contradicts both this rule's own message and the
+# Terminology & Word List.
+#
+# H1 is out of scope on purpose: a page title reproduces the product's official
+# name and follows its casing, not ours — `# webpack`, `# undici`, `# jQuery`,
+# `# php-svg-lib`. Title Case starts at H2.
 extends: capitalization
-message: "Heading should be Title Case (capitalize principal words; keep a/an/the/of/to/and lowercase): '%s'."
+message: "Heading should be Title Case (capitalize principal words; keep articles, conjunctions and prepositions such as a/the/of/to/and lowercase): '%s'."
 level: suggestion
-scope: heading
+scope:
+  - heading.h2
+  - heading.h3
+  - heading.h4
+  - heading.h5
+  - heading.h6
 match: $title
+style: Chicago
 exceptions:
   - TuxCare
   - ELS
