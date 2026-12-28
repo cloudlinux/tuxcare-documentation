@@ -34,7 +34,7 @@ If full mirroring is not required, the footprint can be reduced significantly by
 
 * Enabling [cache mode](#cache-mode) during installation — patchsets are served on demand from TuxCare instead of stored locally.
 * Limiting the set of mirrored distros via the **Patch Source** configuration — only the selected distros are downloaded.
-* Running `kc.eportal --clean-releases` regularly to purge obsolete patchsets. See [Clean obsolete releases](#clean-obsolete-releases).
+* Running `kc.eportal --clean-releases` regularly to purge obsolete patchsets. See [Clean obsolete releases](/eportal/patchsets/#clean-obsolete-releases).
 :::
 
 **CPU:**
@@ -58,7 +58,7 @@ For several nodes on one PostgreSQL database, see [Host requirements](/eportal/p
 To run several ePortal nodes for one fleet, see [High availability](#high-availability).
 
 ::: tip Note
-If you are installing for the first time, please confirm with our sales engineering team at [sales@tuxcare.com](mailto:sales@tuxcare.com) **BEFORE** trying the installation via the documentation below. Please note that support tickets resulting from not following this recommendation will not be accepted.
+If you are installing for the first time, please confirm with our sales engineering team at [sales@tuxcare.com](mailto:sales@tuxcare.com) **BEFORE** trying the installation via the documentation below. Support tickets resulting from not following this recommendation will not be accepted.
 :::
 
 To serve ePortal over HTTPS with a certificate from your own CA, follow [ePortal with a private CA certificate](/eportal/private-ca/) once ePortal is installed.
@@ -515,7 +515,7 @@ Each setting takes the first value it finds, in this order:
 
 **Configure › System › Configuration lists every setting with its value, where it comes from, and when it was changed.** It is open to users with the `admin` role outside any business unit.
 
-![Configuration page with filters and collapsed sections, and the Interface section open: each setting's value, its source such as Default or Set by UI: admin, and its change date](/images/eportal-configuration.png)
+![Configuration page with filters and collapsed sections, and the Interface section open: each setting's value, its source such as Default or Set by UI: admin, and its change date](/images/eportal-configuration.webp)
 
 * **Source** says where the value comes from. A stored value shows **Set by UI**, **CLI** or **API**, with the user. A value from a file or variable on this node shows **From** and its name. A setting set nowhere shows **Default**.
 * **The "?" beside a setting** says what its value means: its unit, what 0 or empty does, any security effect.
@@ -872,7 +872,14 @@ Before you turn it off, move scripts that send a name and password to API keys, 
 
 ## Managing Users
 
-You can manage portal using `kc.eportal user` utility:
+**Configure › Access › Users lists the global users: the ones who sign in outside any business unit.** Each has a role, Administrator or Viewer, which the **Read-only access** box on the user's form sets.
+
+* **Administrator** can do everything.
+* **Viewer**, with **Read-only access** ticked, sees patchsets, feeds, keys and servers but changes none of them, and can't open the User Log. A viewer can still create and delete their own API keys.
+
+Deleting a user deletes their [API keys](#api-keys-management) too, and the confirmation counts them. The users of a business unit have a page of their own, see [Unit users](#unit-users).
+
+You can also manage the global users with the `kc.eportal user` utility:
 
 ```text
 usage: kc.eportal user [-h] [-a] [-c] [-d] [-p PASSWORD] [-r {admin,readonly}] [--note NOTE] [user]
@@ -913,6 +920,42 @@ Set user as read-only:
 ```text
 # kc.eportal user -c -r readonly admin
 ```
+
+## Business units
+
+**Business units split one ePortal between teams: each unit has its own keys, feeds, servers, users and API keys, and sees only its own.** They are off by default. To turn them on, set `BUNITS = True` in `/etc/eportal/config`, or `EPORTAL_BUNITS=True` in a container, and restart ePortal. It is a file-only setting, see [Settings](#settings).
+
+**Each unit has its own URL, which its users sign in at and its API answers on.** For a unit named `research`, the sign-in page is `/research/admin/login` and the API is `/research/admin/api`. With `BUNITS_LOGIN_SELECTOR` on, the main sign-in page also offers a **Business Unit** selector. For how the API picks a unit, see [Business units in the API](/eportal-api/#business-units).
+
+### Units
+
+**Configure › Access › Units lists the units, with each one's sign-in and API URL.** It shows to an administrator outside any unit.
+
+![Units list with seven units, each with its name, title, login URL and API URL, and edit and delete icons, under the Delete All, Create Unit, Export CSV and Show Filters buttons](/images/eportal-units.webp)
+
+To add a unit, click **Create Unit**.
+
+* **Name:** the unit's part of its URLs, up to 64 letters, digits, `_` and `-`. `_`, `csv` and `new` are reserved. The name can't be changed later.
+* **Title:** the name people read. It shows in brackets in the page header and the browser tab, and on the sign-in selector.
+
+**A unit with keys can't be deleted.** ePortal answers, for example, `Unit "research" still has 12 keys, so it cannot be deleted. Delete its keys first.` To delete a key and its servers, see [Deleting a key](#deleting-a-key).
+
+**Deleting a unit also deletes its feeds, its users and their API keys.** The confirmation counts each, for example: "Its 3 feeds, including its main feed, will be deleted too. Its 1 user will be deleted too. Its users' 1 API key will be deleted too."
+
+Inside a unit, a Unit Administrator finds the unit under Configure › Access › Unit, and can change its title only.
+
+### Unit users
+
+**Configure › Access › Unit Users lists the users of every unit, and each user belongs to one unit.** It shows to an administrator outside any unit. Inside a unit, a Unit Administrator manages that unit's users under Configure › Access › Users.
+
+A unit user's role sets what they can do in their unit:
+
+* **Unit Administrator** manages the unit's users, feeds, keys and servers, deploys patchsets and reads the unit's User Log.
+* **Unit Patch Manager** deploys patchsets and manages keys and servers.
+* **Viewer** only looks, and manages their own API keys.
+* **Inactive** has no access.
+
+The unit is set when you create the user and can't be changed later. A global user and a unit user can have the same name: they are different accounts.
 
 ## Authentication using LDAP
 
@@ -976,9 +1019,7 @@ When a user logs in to ePortal, ePortal checks the user credentials in the local
 
 When you log in to ePortal with your LDAP credentials for the first time, ePortal creates a read-only user with your LDAP username and the description `LDAP`. It shows under Configure › Access › Users.
 
-In the picture, you can see one user created with `kc.eportal` command line interface and two users logged in with LDAP credentials:
-
-![ePortal users list with the local admin user and two read-only LDAP users](/images/eportalLDAPusers.png)
+![Users list with the local admin user, whose role is Admin, and the LDAP users gauss and tesla, each with the description LDAP and the role Read-only](/images/eportal-ldap-users.webp)
 
 :::tip Note
 All fresh LDAP users have read-only permissions. To give a user admin rights, open the user under Configure › Access › Users and clear **Read-only access**.
@@ -1051,7 +1092,7 @@ The filter idea is to find the `mathematicians` group which has an attribute `un
 
 To access KernelCare.eportal management console, connect to **http://YOUR_IP/admin** and enter your login & password.
 
-![ePortal 4.0 sign-in page with the KernelCare logo, a Business Unit selector, Username and Password fields, and a Sign In button](/images/eportal-login.png)
+![ePortal 4.0 sign-in page with the KernelCare logo, a Business Unit selector, Username and Password fields, and a Sign In button](/images/eportal-login.webp)
 
 The Business Unit selector shows only when business units and `BUNITS_LOGIN_SELECTOR` are on.
 
@@ -1064,10 +1105,10 @@ You can manage your login information using the [kc.eportal tool](#managing-user
 | Menu | Pages |
 |---|---|
 | Monitor | [Fleet Health](#fleet-health), [Servers](#managing-servers), [Distribution](#distribution) |
-| Operate | User Log, [Kernel patchsets](#patchset-deployment), [Userland patchsets](#libcare-patchset-deployment) |
-| Configure › Fleet | [Feeds](#feed-management), [Keys](#managing-keys), [Server Tags](#managing-server-tags) |
-| Configure › Access | Users, Unit Users, Units, [LDAP](#authentication-using-ldap), [API Keys](#api-keys-management) |
-| Configure › System | [Patch Source](#patchset-deployment), [Configuration](#configuration-page), [Cluster](/eportal/postgresql/#the-cluster-page), [Export/Import](#export-and-import), [Send doctor report](#troubleshooting) |
+| Operate | User Log, [Kernel patchsets](/eportal/patchsets/#patchset-deployment), [Userland patchsets](/eportal/patchsets/#userland-patchset-deployment) |
+| Configure › Fleet | [Feeds](/eportal/patchsets/#feed-management), [Keys](#managing-keys), [Server Tags](#managing-server-tags) |
+| Configure › Access | [Users](#managing-users), [Unit Users](#unit-users), [Units](#business-units), [LDAP](#authentication-using-ldap), [API Keys](#api-keys-management) |
+| Configure › System | [Patch Source](/eportal/patchsets/#patchset-deployment), [Configuration](#configuration-page), [Cluster](/eportal/postgresql/#the-cluster-page), [Export/Import](#export-and-import), [Send doctor report](#troubleshooting) |
 
 **A menu lists only the pages your role can open.** An administrator outside any business unit sees every page in the table. The other roles see less:
 
@@ -1086,324 +1127,77 @@ Some pages have a rule of their own:
 
 **The menu under your user name holds the theme (Light, Dark or System), the Docs page and Log out.** For a unit user, it lists their business units first, each a link to that unit's ePortal.
 
-## PatchSet deployment
-
-**Configure › System › Patch Source connects ePortal to the TuxCare patch source, from which it downloads the latest patchsets.** To get your ePortal access credentials, contact [sales@tuxcare.com](mailto:sales@tuxcare.com).
-
-![Patch Source Settings page with the URL and Login fields, the Reset credentials button, and the distro checkboxes with almalinux9, rhel9 and ubuntu24.04 ticked](/images/eportal-patch-source.png)
-
-* **URL, Login and Password:** the patch source is `https://downloads.kernelcare.com/patch-download/` unless you use a mirror. Save checks them with the patch source first, and keeps them only if it answers.
-* **Reset credentials:** once saved, the URL and login are read-only. To change them, click **Reset credentials**, which clears them and stops the downloads.
-* **Download patches only for selected distros:** ePortal downloads kernel patchsets only for the ticked distros, which saves disk space and bandwidth. With none ticked, it downloads them for every distro. Userland patchsets are not filtered.
-
-Agents load only patches that TuxCare signed, whatever Patch Source ePortal uses. See [How KernelCare verifies patches](/live-patching-services/#how-kernelcare-verifies-patches).
-
-**Operate › Kernel patchsets lists the patchsets and where each one stands on every feed.** At the global URL with business units on, an administrator gets a **Business unit** picker that chooses whose feeds the page shows.
-
-![Available KernelCare PatchSets list for the Corporate IT unit, filtered to Used: five patchsets with their server counts, each Enabled or Disabled on the main, staging and test feeds, with a Manage button on each row](/images/eportal-kernel-patchsets.png)
-
-* **Usage**: amount of servers using particular patchset on any feed. You can click on the number to see a list of servers using the patchset. You can filter the patchset list to show only patchsets that are in use by using the Usage column filter.
-
-* **Patchsets**: name of the patchset. Click on a name will show patchset changelog.
-
-* **Distribution**: shows the Linux distributions that this patchset supports. This column helps you identify which patchsets are relevant for your environment. You can use the [distribution filter](#filtering-patchsets) to view only patchsets for specific distributions.
-
-* **Feed name**: cells show patchset deployment and server usage status on particular feed. Numbers are also clickable to filter server list. Next to the feed's name, the header shows an auto feed's Deploy After, such as `+24h`. It also counts the feed's servers that run this page's patches.
-
-* **Manage**: opens dialog to enable/disable the patchset.
-
-### Patchset deployment statuses
-
-The patchset list shows a status for each patchset in each feed column. The **?** next to the page title explains each one.
-
-* **Enabled**: The patchset is enabled and available for servers to use.
-* **Disabled**: The patchset has been disabled by the administrator. It remains in the feed but is not available to servers.
-* **Blocked**: The patchset is blocked on the patchserver, indicating it should not be used (e.g., due to known issues). Blocked patchsets are automatically disabled in ePortal and cannot be managed through the UI.
-* **Undeployed**: The patchset has been downloaded but is not yet deployed to the feed.
-* **Not downloaded**: The patchset has not been downloaded to ePortal yet.
-* **Not available**: The patchset is unavailable for the feed (disabled on the patchserver but not blocked).
-* **Enabled (!)**: Warning status - the patchset is enabled in ePortal but has been disabled or is no longer available on the patchserver. This indicates a conflict between the local ePortal configuration and the patchserver state. Possible causes include:
-  * The patchset was disabled on the patchserver after it was enabled in ePortal (e.g., due to discovered issues, deprecation, or replacement)
-  * The patchset may have been removed from the patchserver for a specific feed or channel
-
-  When you see this status, you should review the patchset and consider disabling it in ePortal or updating to a newer patchset if available. Servers using this patchset may encounter issues.
-* **Enabled later**: the feed's Deploy After still holds the patchset back. An auto-update enables it once the wait is over. To see when, point at the cell or tab to it.
-
-### Filtering patchsets
-
-You can filter the patchset list:
-
-* **Usage filter**: Filter to show only patchsets that are currently in use by servers (i.e., have at least one server actively using them). This helps you focus on active patchsets or identify which ones can be safely removed. See the [Usage column](#patchset-deployment) description above for more details.
-
-* **Distribution filter**: Filter patchsets based on Linux distribution. This allows you to view only patchsets relevant to specific distributions (e.g., Ubuntu, Debian, RHEL-based), making it easier to manage patchsets for your environment. The filter works with the [Distribution column](#patchset-deployment) to help you find relevant patchsets.
-
-* **Show unavailable patchsets**: By default, patchsets that became unavailable (disabled on the patchserver) are hidden from the patchset list. Enable this toggle to display all patchsets, including those that are unavailable. This can be useful for troubleshooting or viewing the complete list of patchsets.
-
-### Manage patchset page
-
-![Manage patchset page with per-feed actions: Enable all up to this patchset, Enable, Do nothing, Disable, Undeploy down to this patchset](/images/eportal-manage.png)
-
-In this dialog you can control which patchsets will be enabled/disabled on corresponding feeds.
-
-* **Enable all up to this patchset**: action will enable all patchsets (excluding **disabled**) up to this patchset and mark them as **Enabled**. This action skips any patchsets that are currently disabled, so they remain disabled even when using this bulk enable action.
-
-* **Enable**: action will enable only the current patchset and mark it as **Enabled**. If the patchset is not yet deployed, it will be downloaded and deployed first.
-
-* **Disable**: action will disable only the current patchset and mark it as **Disabled**. Disabled patchsets are immune to auto-update and mass-enabling via **Enable all up to this patchset** action. The patchset remains in the feed but is marked as disabled.
-
-* **Undeploy down to this patchset**: action will undeploy the selected patchset and all newer patchsets in the feed and mark them as **Undeployed**. Older patchsets remain available in the feed.
-
-(see the [Patchset deployment statuses](#patchset-deployment-statuses) section for details about possible patchset statuses)
-
-To disable a patchset from the CLI, run:
-
-```text
-# kc.eportal --unroll 16012017_1
-```
-
-Or use the stream-specific commands:
-
-```text
-# kc.eportal kcare unroll 16012017_1
-# kc.eportal libcare unroll U20210129_02
-```
-
-If you want to remove a patchset instead of just disabling it, you can use the `--delete` option:
-
-```text
-# kc.eportal kcare unroll 16012017_1 --delete
-# kc.eportal libcare unroll U20210129_02 --delete
-```
-
-### Automatic updates
-
-To update a feed automatically, tick **Auto Update** on its form under Configure › Fleet › Feeds. The **default feed**, `main`, takes it too. A cron job, as the next section shows, is another way.
-
-### Automatic updates on default feed
-
-It is possible to configure automatic updates on the **default feed** by creating a cron job. The following commands can be used to receive these updates.
-
-The command below determines if the latest patchsets are available and installs them to the **default feed**:
-
-```text
-# kc.eportal --get-latest
-```
-
-### Script to deploy release from a file
-
-If you have no opportunity to connect your ePortal server to the KernelCare patch server to download patchsets directly from it, you can do it manually.
-
-If you have a location with already downloaded patchsets, and would like to identify the latest patchset file to be moved, you can compare the lists of archives you have with the content of the `/usr/share/kcare-eportal/arch/` folder.
-
-After that, upload the selected patchsets to your ePortal server and run the `kc.eportal --deploy` command for each of them.
-
-#### Example
-
-Lets find out the difference between a test and a production ePortal instances:
-
-```text
-$ comm -23 \
-    <(ssh eportal-test "ls /usr/share/kcare-eportal/arch/K*.tar.bz2" | sort -h) \
-    <(ssh eportal-prod "ls /usr/share/kcare-eportal/arch/K*.tar.bz2" | sort -h) | tee patchsets.diff
-```
-
-Upload patchsets to the production:
-
-```text
-$ cat patchsets.diff | xargs -Phav {} rsync -iv eportal-test:{} /tmp/
-$ rsync -Phav /tmp/K*.tar.bz2 eportal-prod:/tmp/
-```
-
-Run the deployment tool with patchset file name as a parameter:
-
-```text
-$ ssh eportal-prod 'ls /tmp/K*.tar.bz2 | sort -h | xargs -n1 kc.eportal kcare deploy'
-2021-12-02 01:25:06,555 - eportal.patches - INFO - K04082020_1 was enabled in main
-...
-```
-
-:::danger Note
-Please note that procedure above should be done for all other types of patchsets (like libcare) *separately*. Use corresponding file prefixes and commands like `kc.eportal libcare deploy`.
-:::
-
-### Clean obsolete releases
-
-The list of provided patchsets is reduced once in a month (old patchsets that have newer versions are removed), but resources are not deleted from ePortal machine. The control of resource deletion is in charge of the ePortal administrator. To free disk space on ePortal old release resources could be removed.
-
-To check what releases will be removed:
-
-```text
-# DRY_RUN=1 kc.eportal --clean-releases
-```
-
-To remove obsolete releases:
-
-```text
-# kc.eportal --clean-releases
-```
-
-## LibCare PatchSet Deployment
-
-**Operate › Userland patchsets manages the LibCare patchsets.** They come from the same Patch Source, so they need no setup of their own. The page has the same columns, filters and **Manage** button as [Kernel patchsets](#patchset-deployment).
-
-![Operate menu open with Userland patchsets selected, above the Available Userland PatchSets list with its main, staging and test feeds](/images/eportal-userland-patchsets.png)
-
-### Disable arbitrary patchset
-
-To disable a patchset, run the following command:
-
-```
-kc.eportal kcare unroll K20210129_02
-```
-
-If you want to remove patchsets instead of disabling them, you can use the
-`--delete` option:
-
-```
-kc.eportal kcare unroll K20210129_02 --delete
-```
-
-### CLI to install the latest patchsets
-
-To update the default feed, run the following command:
-
-```text
-# kc.eportal libcare update
-```
-
-To update the `test` feed, run the following command:
-
-```text
-# kc.eportal libcare update --feed test
-```
-
-To update all auto-feeds, run the following command:
-
-```text
-# kc.eportal libcare auto-update
-```
-
-### CLI to deploy patchset from archive
-
-```text
-~$ kc.eportal libcare deploy --help
-usage: kc.eportal libcare deploy [-h] [--feed FEED] [--disabled] archive
-
-positional arguments:
-  archive      path to archive
-
-optional arguments:
-  -h, --help   show this help message and exit
-  --feed FEED  feed to deploy archive to
-  --disabled   do not enable patchset after deploy
-```
-
-For example:
-
-```text
-# kc.eportal libcare deploy --feed test /tmp/U20210129_02.tar.bz2
-```
-
-This command will deploy and enable the `U20210129_02` patchset in to the `test` feed.
-
-## QEMU PatchSet Deployment
-
-:::danger Note
-QemuCare is deprecated. No new patchsets have been released since January 2025. KernelCare 3.4 (February 2026) and later don't apply QEMU patches. ePortal 3.3-3 and later no longer offer QemuCare for new keys, but still manage QEMU patchsets, as below.
-:::
-
-**ePortal 4.0 has no menu item for QEMU patchsets.** Their page is still at `https://<eportal>/admin/feeds/?stream=qemu`. They use the same Patch Source credentials, and need no setup of their own.
-
-### Command to install the latest patchsets
-
-To update the default feed, run the following command:
-
-```text
-# kc.eportal qemu update
-```
-
-To update the `test` feed, run the following command:
-
-```text
-# kc.eportal qemu update --feed test
-```
-
-To update all auto-feeds, run the following command:
-
-```text
-# kc.eportal qemu auto-update
-```
-
-### Command to deploy patchset from archive
-
-```text
-~$ kc.eportal qemu deploy --help
-usage: kc.eportal qemu deploy [-h] [--feed FEED] [--disabled] archive
-
-positional arguments:
-  archive      path to archive
-
-optional arguments:
-  -h, --help   show this help message and exit
-  --feed FEED  feed to deploy archive to
-  --disabled   do not enable patchset after deploy
-```
-
-For example:
-
-```text
-# kc.eportal qemu deploy --feed test /tmp/U20210818_01-qemu.tar.bz2
-```
-
-This command will deploy and enable the `U20210818_01-qemu` patchset in to the `test` feed.
+## Patchset management
+
+**Patchsets, feeds and rollbacks have a page of their own: [ePortal Patchset Management](/eportal/patchsets/).** It covers:
+
+* [PatchSet deployment](/eportal/patchsets/#patchset-deployment): Patch Source, the Kernel patchsets list, deployment statuses, and the Manage dialog
+* [Userland PatchSet Deployment](/eportal/patchsets/#userland-patchset-deployment): the Userland patchsets list and `kc.eportal libcare`
+* [QEMU PatchSet Deployment](/eportal/patchsets/#qemu-patchset-deployment): QEMU patchsets, deprecated
+* [Feed Management](/eportal/patchsets/#feed-management): feeds, their automatic updates and Deploy After
+* [Agents that delay updates](/eportal/patchsets/#agents-that-delay-updates): `UPDATE_DELAY` on the agent
+* [Rolling back patches](/eportal/patchsets/#rolling-back-patches): undoing a patchset on a feed and on the hosts that loaded it
 
 ## Managing Keys
 
-To register servers, you need a KernelCare key. To go to the list of keys, open Configure › Fleet › Keys.
+**A server registers with a KernelCare key, and the key decides its feed and the products it gets.** To list the keys, open Configure › Fleet › Keys.
 
-![Keys list showing key, description, server count/limit, feed and products, with edit and remove icons](/images/key-menu_zoom70.png)
+![Keys list with each key's description, server count against its limit, feed, products and business unit, a Disabled badge on the corporate-it-legacy key, and copy, edit and delete icons on each row](/images/eportal-keys.webp)
 
-* To edit a key, click ![Edit](/images/eportal_keys_edit.png). The _Edit_ tab opens.
-* To remove a key, click ![Remove](/images/eportal_keys_remove.png). Please note, that removing the key would remove all servers under that key.
-* Click a key to go to Servers tab with the list of [servers registered](#managing-servers) under that key. You can also remove servers on that tab.
+* **The key's name** opens its page, where you edit, disable or delete it. The pencil icon does the same.
+* **The server count** opens Monitor › Servers, filtered to the [servers registered](#managing-servers) with that key. A bar under it shows how full a key with a limit is.
+* **The copy icon** copies the register command, `kcarectl --register <key>`, to run on a server.
+* **The bin icon** deletes the key, see [Deleting a key](#deleting-a-key).
+* **A Disabled badge** before the description marks a disabled key.
 
-To create a new registration click _Create_ tab.
+To add a key, click **Create Key**.
 
-![Create key form with key, description, server limit, feed and products fields](/images/key-creation_zoom70.png)
+![Create Key form with the Key, Description, Server Limit and Feed fields, and the KernelCare, LibCare and Enterprise Support for AlmaLinux - ESU product boxes](/images/eportal-key-form.webp)
 
-Fill in the following fields:
+* **Key**: the value servers register with, at most 32 characters. Leave it empty to get a random 16-character key. It can't be changed later.
+* **Description**: a note for your own use.
+* **Server Limit**: how many servers may register with the key, 0 for no limit. A registration past the limit is refused, and servers already registered keep working.
+* **Feed**: the [feed](/eportal/patchsets/#feed-management) the key's servers get their patches from. A new key uses the default feed, `main`, unless you pick another.
+* **Products**: what the key's servers may get.
+  * **KernelCare** and **LibCare** are the patch products, for kernel and userspace patches. With neither ticked, the key is for every patch product.
+  * **Enterprise Support for AlmaLinux - ESU** is for the Extended Security Updates and FIPS repositories, and works only when ticked. Use a separate key for patches: a key with ESU isn't meant to get them. See the [dedicated section](#deploying-enterprise-support-for-almalinux).
 
-* **Key** - you can provide a key value or leave the field empty, so an automatically generated key will be used
-* **Description** - you can provide a description for the key
-* **Server Limit** - the amount of servers that can be registered under that key
-* **Feed** - select a specific feed or leave empty.
-* **Products** - limit allowed products can be used with the key.
+The form no longer offers QemuCare. A key that already has it keeps it, and the API still takes it.
 
-Available products:
+**Saving a different feed or different products on an existing key asks you to confirm first.** The confirmation lists the change and the servers on the key, since every one of them gets its patches from the new feed or products.
 
-* **KernelCare**/**LibCare**/**QemuCare**/**DBCare**: allow only patches of selected type (QemuCare product is being depricated).
-* **Enterprise Support for AlmaLinux - ESU**: allow access to the Extended Security Updates and FIPS repositories.
+### Disabling a key
 
-Products can be mixed to limit access to a particular set of patch types. For example:
+**A disabled key refuses new servers, and its registered servers get no patches until you enable it again.** The servers stay registered. To disable a key, open its page and click **Disable key**. The confirmation says how many servers stop getting patches and lists them. **Enable key** turns it back on the same way.
 
-* **KernelCare** + **LibCare**: allow access only to kernel and lib patches.
+From the CLI, add `--disable` or `--enable` to `-a` or `-c`:
 
-For Enterprise Support for AlmaLinux deployment instructions please see the [dedicated section](#deploying-enterprise-support-for-almalinux)
+```text
+# kc.eportal key -c corporate-it-legacy --disable
+```
 
-Click _Save_ to add the key. The new registration key will be created and added to the list. The key itself will be used as a part of the registration command on an individual server.
+### Deleting a key
 
-Click _Save and Add Another_ to save this key and add one more key.
+**Deleting a key asks what happens to its servers first.**
 
-Click _Save and Continue Editing_ to add the key and open the key edit tab.
+* **If the key's business unit has another key,** choose to move the servers to it or to delete them. The list of keys shows each one's feed, products and free room. Moved servers take the new key's feed and products, so the patches they get can change.
+* **If the key is the last one in its unit,** the servers are deleted with it, and the dialog says so.
+* **A key with no servers** is deleted alone.
 
-Click _Cancel_ to return to the key list tab without adding a new key.
+From the CLI, a key with servers needs `--migrate-servers-to <key>` or `--delete-servers`:
+
+```text
+# kc.eportal key -d corporate-it-legacy --migrate-servers-to corporate-it-prod
+```
 
 ### CLI to manage keys
 
 ```text
 ~$ kc.eportal key --help
-usage: kc.eportal key [-h] [-a] [-c] [--note NOTE] [--server-limit SERVER_LIMIT] [--feed FEED]
+usage: kc.eportal key [-h] [-a] [-c] [-d] [--delete-servers] [--migrate-servers-to KEY]
+                      [--note NOTE] [--server-limit SERVER_LIMIT] [--feed FEED]
                       [--product {kernel,libcare,qemu,tuxcare-esu}] [--default-products]
+                      [--disable | --enable] [--with-state]
                       [key]
 
 list available keys by default
@@ -1411,10 +1205,15 @@ list available keys by default
 positional arguments:
   key                   key name
 
-optional arguments:
+options:
   -h, --help            show this help message and exit
   -a                    action: add new key
   -c                    action: change key
+  -d                    action: delete key
+  --delete-servers      with -d: delete the servers registered under the key along with it. A key
+                        that has any needs this or --migrate-servers-to
+  --migrate-servers-to KEY
+                        with -d: move the servers registered under the key to KEY, then delete it
   --note NOTE           key description
   --server-limit SERVER_LIMIT
                         maximum number of servers allowed
@@ -1422,12 +1221,17 @@ optional arguments:
   --product {kernel,libcare,qemu,tuxcare-esu}
                         products available for the key, can be specified multiple times
   --default-products    set default product list (KernelCare, LibCare, QEMUCare) for the key
+  --disable             with -a or -c: refuse new servers, and send registered servers no patches
+                        until the key is enabled again
+  --enable              with -a or -c: take new servers again, and send registered servers patches
+                        again
+  --with-state          with no action: add whether each key is enabled, as the last column
 ```
 
-List keys:
+List keys, with whether each is enabled as the last column:
 
 ```text
-# kc.eportal key
+# kc.eportal key --with-state
 ```
 
 Autogenerate key:
@@ -1450,28 +1254,54 @@ Set feed to key:
 
 ## Managing Servers
 
-You can see servers belonging to the key by clicking on the key itself in the [Managing Keys](#managing-keys) interface.
+**Monitor › Servers lists every server registered with ePortal, with its key, patchset and Patch Status.** To see the servers of one key, click its server count on the [Keys](#managing-keys) list.
 
-![Servers list filtered by key, showing IP, hostname, tags, effective kernel, registration and check-in dates, server ID, key and patchset](/images/server_list_1_zoom70.png)
+![Servers page: the Total, Active, Silent, Never checked in and Needs action counters next to the title, the Delete All, Export CSV, Tag All and Show Filters buttons, and the list with each server's IP, hostname, tags, effective kernel, registration and check-in times, key, patchset, Patch Status and business unit](/images/eportal-servers.webp)
 
-The screen shows servers registered under the key, their IP, hostname, effective kernel as well as the time of registration and last check in.
+**The counters next to the title filter the list.** Click one to list the servers it counts, and **Total** to list them all again.
 
-The **Check-in** / **last check in** time is when the agent last completed a successful check-in to ePortal. With automatic updates enabled, that happens on the **same schedule** as the client’s periodic patch check (by default every four hours)—it is not a separate “heartbeat.” See [KernelCare Enterprise client config file](#kernelcare-enterprise-client-config-file) and [Config options](/live-patching-services/#config-options) for `AUTO_UPDATE` and related settings.
+* **Active:** servers with a check-in in the last `SERVER_SILENT_AFTER_DAYS` days, 30 by default.
+* **Silent:** servers with no check-in for that long.
+* **Never checked in:** servers that registered but never sent a check-in.
+* **Needs action:** the active servers whose Patch Status asks you to do something. It is part of Active.
 
-To view the list of all servers IDs that are connected to the particular key, do the following:
+The **Check In** time is when the agent last checked in to ePortal. With automatic updates on, that happens on the same schedule as the agent's periodic patch check, every four hours by default. It is not a separate heartbeat. See [KernelCare Enterprise client config file](#kernelcare-enterprise-client-config-file) and [Config options](/live-patching-services/#config-options) for `AUTO_UPDATE` and related settings.
 
-* In the UI go to the page with the list of keys. Then click the particular
-  key. The list of servers connected to this key will be displayed.
+**Show Filters** opens filters for every column and more, such as the tag, its value, the days since the last check-in, and the uptime. The search box finds a server by IP, hostname, server ID, key or tag.
 
-To view the list of all servers, open Monitor › Servers.
+### Patch status
 
-![Servers page with total, active and silent server counts and the list of all servers](/images/eportal-servers.png)
+**A server's Patch Status says whether it needs your attention, and its page says what to do.** Click the eye icon on a row, or the Patch Status itself, to open the server's page. Its **Status** card explains the status and gives the next step, and **Last Update Error** shows the error the agent reported.
 
-:::tip Clickable counters
-The counters displayed on the Servers page are clickable. Clicking on any counter will filter the server list to show only servers matching that criteria. For example, clicking on a counter showing "KCare active" will filter to show only servers with KernelCare actively reporting. This provides quick navigation and filtering capabilities. See also the [Distribution](#distribution) page for similar interactive features.
-:::
+![Status card of a server: Patch Status Patching failed, the explanation that the last update failed while earlier patches stay applied, the next step to unload another live-patching module, and the Last Update Error saying that a conflicting kernel module is loaded](/images/eportal-server-status.webp)
 
-Also you can use CLI to see pairs of key/number of servers run:
+| Patch Status | What it means | What to do |
+|---|---|---|
+| Up to date | The server runs the newest patch level deployed on its feed, or newer patches came out less than `PATCH_STATUS_LAG_HOURS` ago, 24 by default. | Nothing. |
+| New patches available | Patches are loaded, but the server hasn't applied newer ones its feed has had for longer than that. | Run `kcarectl --update` on the server. If it keeps falling behind, check that `AUTO_UPDATE` is on and read `/var/log/kcarectl.log`. |
+| Legacy agent | The patches the server should have need a newer agent than it runs. | Upgrade the `kernelcare` package, then run `kcarectl --update`. |
+| Not patched | No patches are loaded and the agent reported no error. A reboot, `kcarectl --unload` or a fresh install leave a server here until its next update. An agent older than kernelcare 3.5 can't report errors, so it shows here too. | Run `kcarectl --info` on the server, then `kcarectl --update`. |
+| Patching failed | The agent's last update failed, with or without patches loaded. Patches already loaded stay applied. | Read **Last Update Error** on the server's page, which names the next step for the error, and `/var/log/kcarectl.log`. |
+| No patches available | The server's feed has no patches for its kernel yet. | Check that the feed has an enabled patchset for the kernel. A new kernel may not have patches yet. |
+| Not registered | The server checks in without a key, or with a key that no longer exists, so it is on no feed. | Register it with a key: `kcarectl --register <key>`. |
+| No status | The agent hasn't reported its kernel and patch level yet. A new server does so at its first check-in. | Wait for the next check-in. If it stays, run `kcarectl --info` and check the server can reach ePortal. |
+
+With `PATCH_STATUS_ENABLED` off, servers have no Patch Status: the column doesn't show, and neither does the Needs action counter. The API reports the same statuses, see [Patch status values](/eportal-api/#patch-status-values).
+
+### Tagging many servers
+
+**Tag All adds a tag to, or removes it from, every server the list shows.** Filter the list first, or tick servers to tag only those: the button then reads **Tag All Filtered** or **Tag Selected**.
+
+1. Click **Tag All**.
+2. Choose **Add a tag** or **Remove a tag**, the tag, and an optional value.
+3. Click **Review**. The dialog counts the servers it will change and lists them.
+4. Click **Apply**.
+
+![Tag servers dialog adding the env tag of Research Lab with value staging: the review says it adds the tag to 75 servers and lists the first five](/images/eportal-servers-tag-review.webp)
+
+Apply runs only after a review. Change anything in the dialog, and you review again.
+
+To count the servers of each key from the CLI, run:
 
 ```text
 $ kc.eportal --list-servers
@@ -1483,15 +1313,17 @@ Count | Key
 
 ### Clean inactive servers
 
-Servers inactive for more than 30 days can be removed using the followed command:
+**`kc.eportal server clean --inactive` deletes the servers with no check-in for `CLEAN_INACTIVE_SERVERS_AFTER_DAYS` days, 30 by default.** That setting is independent of `SERVER_SILENT_AFTER_DAYS`, which only marks a server silent.
 
 ```text
 # kc.eportal server clean --inactive
 2 servers were deleted
 ```
 
-Clean-up of inactive servers can be performed automatically every day or rarer. To enable daily auto clean-up, you can add an option `CLEAN_INACTIVE_SERVERS_PERIOD = 3600 * 24` (value in seconds)
-in the [ePortal config file](#config-files)
+* **To pick another age for one run,** pass `--age <days>`.
+* **To also delete servers that never checked in,** add `--include-never-checked-in`.
+
+**To clean up automatically, set `CLEAN_INACTIVE_SERVERS_PERIOD` to the seconds between runs,** for example `86400` for once a day. Unset or `0` never runs it, and a change applies after ePortal restarts. To let it delete servers that never checked in too, turn on `CLEAN_INACTIVE_SERVERS_INCLUDE_NEVER_CHECKED_IN`. Set them on the Configuration page, where saving a change that would delete servers first lists them for you to confirm. See [Settings](#settings).
 
 ### Server Counts
 
@@ -1499,176 +1331,72 @@ in the [ePortal config file](#config-files)
 
 ## Managing server tags
 
-To manage tags, open Configure › Fleet › Server Tags.
+**Tags group servers by whatever you choose, such as environment, team or location, and the servers list filters by them.** A tag can carry a value on each server. For example, one `region` tag with the values `us-west-2` and `eu-central-1` covers every location without a tag per region.
 
-![Server tags list with tag names and number of servers](/images/tags_view.png)
+To list the tags, open Configure › Fleet › Server Tags. Each tag shows how many servers carry it, and the count opens the servers list filtered to them.
 
-Tagging is a convenient way to group servers by any criteria. For example OS, deployment environment, location, etc.
-You need to create a tag and then it can be assigned to a server from the [Managing Servers](#managing-servers) interface.
+![Server Tags list with the env and region tags of several business units, each with its server count and business unit, under the Delete All, Create Server Tag, Export CSV and Show Filters buttons](/images/eportal-server-tags.webp)
 
-![Server Tags tab with checkboxes to assign tags and tag value fields](/images/tag_assignment.png)
+To add a tag, click **Create Server Tag** and enter its name: letters, digits, `_`, `+` and `-`, with no spaces. With business units on, each unit has its own tags, and a tag applies only to its unit's servers.
 
-The tag may have an optional value. For example, this allows you to introduce a new geo location without creating a new tag for it.
+**There are four ways to tag servers:**
+
+* **One server:** open the server's page from Monitor › Servers, and use its **Tags** tab. Tick a tag to assign it, enter an optional value, and click **Save Tags**. **New Tag** creates a tag from there.
+* **Many servers:** use **Tag All** on the servers list, see [Tagging many servers](#tagging-many-servers).
+* **From the server itself:** run `kcarectl --tag`, see below.
+* **Through the API:** see [Set tags](/eportal-api/#set-tags) and [Tag/untag servers](/eportal-api/#taguntag-servers).
+
+![Tags tab of a server's page with the env, region, role and team tags assigned, each with its value, and the Save Tags and New Tag buttons](/images/eportal-server-tags-tab.webp)
 
 ### Using agent CLI to manage tags
 
-To add an extra Tag field for the server, run:
-
-```text
-# kcarectl --tag command
-```
-
-where `command` is a parameter defined by a user. This parameter will be displayed in UI for the server. User could add multiple tags for each server. Each tag should be separated with `;` symbol.
-
-Example:
+**`kcarectl --tag` sets the server's tags from the server, and replaces the tags it had.** Separate tags with `;`, and give a tag a value after `:`:
 
 ```text
 # kcarectl --tag "env:prod;ubuntu"
 ```
 
-This server has two tags : `env:prod` and `ubuntu`.
+The server then has two tags: `env` with the value `prod`, and `ubuntu` with no value. ePortal creates a tag that doesn't exist yet, in the server's business unit.
 
-`env:prod` is a parameter that has tag name `env` and the value `prod`.
-
-![Server details showing tags as extra fields: Tag Env set to prod and Tag Ubuntu set to True](/images/addingextratagfield_zoom88.png)
-
-To remove all tags from a particular server, run:
+To remove all tags from the server, run:
 
 ```text
 # kcarectl --tag ""
 ```
 
-Where `""` is a parameter to delete the previously defined tag.
-
-
-## Feed Management
-
-Feeds are intended to manage patchsets on the server, and they provide a possibility to bind a set of patchsets to a specific key. Possible use cases:
-for preliminary testing of patchsets, for applying updates to groups of servers with the similar hardware, etc.
-
-To manage feeds, open Configure › Fleet › Feeds:
-
-![Configure menu open over the Feeds list, with its Fleet, Access and System groups and Feeds highlighted under Fleet](/images/eportal-configure-menu.png)
-
-On this page a user can manage the existing feeds: create, delete, edit.
-
-![Feeds list with name, autoupdate, deploy after X hours and channel columns](/images/feed-menu_zoom70.png)
-
-Available options:
-
-* Name - a name of a feed.
-* Auto update - enable and disable automatic downloading of patchsets to this feed.
-* Deploy after X hours - a delay in hours between the moment the patchset is
-  available for deployment and the moment it is installed to the feed.
-* Channel - a patch channel to use.
-
-  * **Stable**: (default) stable patchsets marked with `eportal` label on [the patch server](https://patches.kernelcare.com/).
-  * **Testing**: all patchsets available on [the patch server](https://patches.kernelcare.com/).
-  * **Unstable**: patchsets from early-access feed (not recommended).
-
-Every 10 minutes ePortal checks for new patchsets on the main patch server. If a new patch is available, it is uploaded to the ePortal server. Note: it is uploaded but is not deployed.
-
-:::tip Note
-For information about configuring a client to periodically check and automatically download new patch sets, see [client configuration](#kernelcare-enterprise-client-config-file)
-:::
-
-The patch availability time is considered starting from the moment a new patch appears on the ePortal, and that time is taken into account in `Deploy after X hours` option. So, if a user sets `Deploy after X hours = 10`, the patch will be deployed to the feed 10 hours after it has been downloaded to the ePortal server.
-
-To make the feed auto-update immediately, so new patchsets are loaded to the feed immediately after they are available on ePortal, set `Deploy after X hours = 0`.
-
-A special case is a clean installation when ePortal is installed on a new server (there aren't any downloaded archives with patches and feeds with deployed patchsets, including default feed). In this case, if a user creates a new feed and sets Deployed after X hours option right away, then all patchsets (from the oldest to the latest available) will be deployed to the feed after the specified X hours. This is because the archives are downloaded from scratch and will be considered as "just appeared on ePortal" - that is, all patchsets will have the same appearance time on ePortal from which the option Deploy after X hours
-will repel.
-
-![Create feed form with name, autoupdate, deploy after X hours and channel fields](/images/feedmanagement3_zoom70.png)
-
-A user sets the feed a key uses on the key's form, under Configure › Fleet › Keys, when creating or editing the key.
-
-![Keys list showing the feed bound to each key](/images/feedmanagement4_zoom70.png)
-
-By default, a new key is bound to the default feed, alternatively, a user can choose a desired feed from the drop-down menu.
-
-![Create key form with the Feed drop-down menu set to main](/images/feedmanagement5_01_zoom70.png)
-
-:::tip Note
-When removing a feed all keys attached to this feed will be moved to the default feed.
-:::
-
-### CLI to manage feeds
-
-```text
-~$ kc.eportal feed --help
-usage: kc.eportal feed [-h] [-a] [-c] [--auto] [--no-auto] [--deploy-after hours]
-                       [--channel {default,test,unstable}] [feed]
-
-list available feeds by default
-
-positional arguments:
-  feed                  feed name
-
-optional arguments:
-  -h, --help            show this help message and exit
-  -a                    action: add new feed
-  -c                    action: change feed
-  --auto                update feed automatically
-  --no-auto             don't update feed automatically
-  --deploy-after hours  deploy after specified hours
-  --channel {default,test,unstable}
-                        patchset channel to use for this feed
-```
-
-List feeds:
-
-```text
-$ kc.eportal feed
-```
-
-Add auto updated feed:
-
-```text
-# kc.eportal feed -a test --auto
-```
-
-Change feed into delayed feed:
-
-```text
-# kc.eportal feed -c test --deploy-after 12
-```
-
 ## API keys Management
 
-An API key may be used as an alternative to password authentication when accessing public API endpoints.
-API tokens provide a more secure way to authenticate APIs because they can be easily revoked
-without affecting each other, and you don't need to share your credentials.
+**An API key lets a script call the [ePortal API](/eportal-api/) as a user, without that user's password.** It acts with its owner's permissions, and you can delete it without touching the user or their other keys. A script sends it in the `X-Api-Key` header, see [Signing in](/eportal-api/#signing-in).
 
-To manage API keys, open Configure › Access › API Keys:
+To manage API keys, open Configure › Access › API Keys.
 
-![API keys list with key name, username, created date and expiration date](/images/api_key_list.png)
+![API Keys list with each key's name, owner, creation time, expiration date and business unit, and a delete icon on each row](/images/eportal-api-keys.webp)
 
-On this page a user can manage the existing API keys: create, revoke (delete).
+**Which keys the list shows depends on who you are:**
 
-![Create API key form with key name and optional expiration date](/images/api_key_create.png)
+* **An administrator outside any unit** sees the global users' keys, and with business units on, every unit's keys too.
+* **A Unit Administrator** sees the keys of the unit's users.
+* **Any other user** sees their own keys.
 
-Available options:
+To add a key, click **Create API Key**. Any user can create and delete their own keys, a read-only one included.
 
-* Key name - a name of the API key.
-* Expiration date - optional key expiration date.
+![Create API Key form with the Key Name field set to ansible-inventory, Expiration date (UTC) set 90 days ahead, and Owner set to admin](/images/eportal-api-key-form.webp)
 
-After generating the key, you will see a bar with a token, as in the picture below.
+* **Key Name:** a name that says what uses the key, for example `ansible-inventory`.
+* **Expiration date (UTC):** the key stops working at 00:00 UTC on that date. It defaults to 90 days from today, and the earliest date is tomorrow. Leave it blank for a key that never expires.
+* **Owner:** the user the key acts as, with that user's permissions. It shows only to a user who manages users: an administrator outside any unit, or a Unit Administrator inside a unit. An administrator can pick any global user, and with business units on, any unit's user, listed as `user (Unit)`. A Unit Administrator picks among the unit's users. Without the field, the key is yours.
 
-![Message asking to save the newly generated API token, which cannot be viewed again](/images/api_key_generated.png)
+**After Create, the API Key Created panel shows the token once.** Copy it with **Copy** and store it safely: ePortal keeps no copy it can show you again. Then click **Done**.
 
-This token is not stored on the server, so you need to keep it in a safe place.
-Use this token in an API client as described in [ePortal API documentation](/eportal-api).
+![API Key Created panel with the warning that the token can't be viewed again, the token in a read-only field with a Copy button, and the Done button](/images/eportal-api-key-created.webp)
 
-The API key is personal, meaning it is tied to a specific user and inherits their permissions.
-A user with read-only permissions can only manage their own keys,
-while an administrator has access to any user's API keys.
+**Deleting a user deletes their API keys too.**
 
 ## Fleet Health
 
 **Monitor › Fleet Health shows how much of the fleet is up to date, and what needs your attention.** It is the page ePortal opens after you sign in. Most counts on it open Monitor › Servers, filtered to the servers they count.
 
-![Fleet Health with 10,000 servers split into Up to date, Needs action and Needs a look, the Needs action group open on its four problems with what to do about each, and the Issues to fix list under it, most urgent first](/images/eportal-fleet-health.png)
+![Fleet Health with 10,000 servers split into Up to date, Needs action and Needs a look, the Needs action group open on its four problems with what to do about each, and the Issues to fix list under it, most urgent first](/images/eportal-fleet-health.webp)
 
 **Three groups split the servers you can see, and add up to all of them.** Each shows its count and its share. Next to the Servers heading, the page counts your servers, keys and feeds, each a link to its list.
 
@@ -1686,7 +1414,7 @@ while an administrator has access to any user's API keys.
 
 **Monitor › Distribution shows the uptime, CPU architecture, distro and kernel of the servers you select.** ePortal 3.x called this page Overview. Its old address, `/admin/health/`, opens it.
 
-![Distribution page with its filters and Selected servers: 10000 of 10000, above the uptime distribution chart, the max, average and median uptime, and the CPU arch distribution chart, each chart with its table](/images/eportal-distribution.png)
+![Distribution page with its filters and Selected servers: 10000 of 10000, above the uptime distribution chart, the max, average and median uptime, and the CPU arch distribution chart, each chart with its table](/images/eportal-distribution.webp)
 
 **The filters at the top select the servers.** They are the servers list's own: **Unit** (for an administrator at the global URL, with business units on), **Tag**, **Tag Value**, **Min days inactive** and **Max days inactive**. The last two bound the days since a server's last kernel check-in. **Selected servers** counts the servers they select, out of all you can see.
 
@@ -1720,7 +1448,7 @@ If the architecture is not reported, it appears as `unknown`.
 
 **The OS distribution table counts the selected servers per distro and version, by how recently each checked in.**
 
-![OS distribution (top 10) table with KCare active, silent and never checked in, and Userland active and silent server counts per distro, an others row, a total row, and a note on the 40 servers with no KCare key](/images/eportal-distribution-os.png)
+![OS distribution (top 10) table with KCare active, silent and never checked in, and Userland active and silent server counts per distro, an others row, a total row, and a note on the 40 servers with no KCare key](/images/eportal-distribution-os.webp)
 
 - **KCare active servers**: checked in for KernelCare within `SERVER_SILENT_AFTER_DAYS` days
 - **KCare silent servers**: checked in for KernelCare, but not within those days
@@ -1736,7 +1464,7 @@ A note under the table counts the selected servers with no KCare key. Their key 
 
 **The kernel distribution table counts the selected servers per kernel version, such as 5.14, with the same KCare columns.** It follows the same top-10, **others** and **total** rules as the OS table.
 
-![Kernel distribution (top 10) table with KCare active, silent and never checked in server counts per kernel version, an unknown row and a total row](/images/eportal-distribution-kernels.png)
+![Kernel distribution (top 10) table with KCare active, silent and never checked in server counts per kernel version, an unknown row and a total row](/images/eportal-distribution-kernels.webp)
 
 ## How to setup ePortal to use HTTPS
 
@@ -1795,7 +1523,7 @@ server {
 
 ### Update agent configuration
 
-In order to communicate with e-portal, updated to https, you need to modify KernelCare configuration file on all the servers if they have IPs hard coded servers settings.
+To reach ePortal once it uses HTTPS, update the KernelCare configuration file on every server whose settings have ePortal's IP hard-coded.
 
 To do that, update `PATCH_SERVER` and `REGISTRATION_URL` options:
 
@@ -1982,6 +1710,8 @@ If `AUTO_UPDATE` is set to `True`, the client runs every 4 hours. Each run **che
 
 `REGISTRATION_URL` - URL used to register/unregister server
 
+To have an agent wait before it takes a newly enabled patchset, set `UPDATE_DELAY`. See [Agents that delay updates](/eportal/patchsets/#agents-that-delay-updates).
+
 ### Deployment Automation
 
 It is possible to use automation tools like Ansible/Puppet/Chef/Salt to install and operate KernelCare on a big number of systems.
@@ -2069,7 +1799,7 @@ Where `my-key` should have the `Enterprise Support for AlmaLinux - ESU` product 
 
 **The Configure › System › Export/Import page and `kc.eportal export` write the same file:** one gzipped JSON line. The page is open to users with the `admin` role outside any business unit.
 
-![Export/Import page listing what the export file holds and what it leaves out, with the Export button and the Import file field](/images/eportal-export-import.png)
+![Export/Import page listing what the export file holds and what it leaves out, with the Export button and the Import file field](/images/eportal-export-import.webp)
 
 The file holds:
 
@@ -2601,7 +2331,7 @@ Restart ePortal (see the [Stopping & Starting](#stopping-starting) section, choo
 
 If all settings configured correctly the new **Sign In with SSO** button has to appear on login page `http://eportal_ip/admin/login`
 
-![ePortal login page with Sign In and Sign In with SSO buttons](/images/sso_eportal.png)
+![ePortal 4.0 sign-in page with the Username and Password fields, and the Sign In and Sign In with SSO buttons](/images/eportal-login-sso.webp)
 
 ## Custom patchsets storage
 
@@ -2642,7 +2372,7 @@ Run:
 ```text
 # kc.eportal doctor
 ```
-In order for the auto-submission to work, you need to configure patch source (see [PatchSet deployment](#patchset-deployment)).
+In order for the auto-submission to work, you need to configure patch source (see [PatchSet deployment](/eportal/patchsets/#patchset-deployment)).
 
 If you experience problems configuring the patch source or have problems accessing the Internet, you can generate a report and submit it manually.
 
@@ -2664,5 +2394,6 @@ You can inspect the contents of the archive if necessary and then send it to the
 
 * ![](/images/bolt.webp) [KernelCare](/live-patching-services/) — Live patches for the Linux kernel
 * ![](/images/wrench.webp) [ePortal API](/eportal-api/) — Endpoints for servers, hosts and feeds
+* ![](/images/book-alt.webp) [ePortal Patchset Management](/eportal/patchsets/) — Patchsets, feeds, delayed updates and rollbacks
 
 </RelatedPages>

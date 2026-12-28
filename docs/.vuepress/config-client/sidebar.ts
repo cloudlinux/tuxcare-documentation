@@ -14,6 +14,7 @@ export default {
             children: [
                 "/eportal/",
                 "/eportal/general",
+                "/eportal/patchsets/",
                 "/eportal/private-ca/",
                 "/eportal/postgresql/",
                 "/eportal/metrics/",
