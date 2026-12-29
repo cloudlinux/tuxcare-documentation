@@ -61,7 +61,9 @@
 
 **UEKR6 repository**
 
-To use the `kernel-uek` package, enable the TuxCare UEKR6 repository. Version 1.0.0-2 and later of the `els-os-release` package define it, disabled by default, in `/etc/yum.repos.d/oraclelinux7-els-uekr6.repo`.
+To get the UEK R6 (5.4) kernel from TuxCare, enable the UEKR6 repository. Version 1.0.0-2 and later of the `els-os-release` package define it, disabled by default, in `/etc/yum.repos.d/oraclelinux7-els-uekr6.repo`.
+
+On a server with UEK R5 (4.14), `yum upgrade` installs the UEK R6 kernel once this repository is enabled.
 
 <ELSSteps>
 
@@ -79,15 +81,30 @@ To use the `kernel-uek` package, enable the TuxCare UEKR6 repository. Version 1.
    yum-config-manager --enable oraclelinux7-els-UEKR6
    ```
 
-   After that, `yum upgrade` moves a server on UEK R5 (4.14) to the UEK R6 (5.4) kernel.
-
-3. Check that the UEKR6 kernels are available
+3. Check that the UEK R6 kernel is available
 
    On first use, yum asks to import the TuxCare GPG key. Answer `y`.
 
    ```
-   yum --disablerepo='*' --enablerepo=oraclelinux7-els-UEKR6 list available kernel-uek
+   yum list kernel-uek
    ```
+
+   The output should list `kernel-uek` from `oraclelinux7-els-UEKR6`.
+
+4. Install the kernel, then reboot the server to start using it
+
+   ```
+   yum install kernel-uek
+   ```
+
+5. After the reboot, check that the server runs the new kernel
+
+   ```
+   uname -r
+   ```
+
+   The output should start with `5.4.17` and contain `el7uek`.
+
 </ELSSteps>
 
 If you added this repository by hand earlier, the same steps apply. The package does not change a file you created for it.
