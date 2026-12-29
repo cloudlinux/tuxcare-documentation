@@ -195,7 +195,7 @@ On DEB and APK, `apt` and `apk` verify the signed repository index (`InRelease`/
 
 ## Windows Runtimes Signature Verification (Authenticode)
 
-You download ELS runtimes for Windows (.NET and PHP for Windows) from `windows.tuxcare.com` instead of installing them with a Linux package manager, so the GPG steps above do not apply to them. Instead, TuxCare signs the Windows files it builds with an Authenticode code-signing certificate and publishes checksums next to the release files, so you can confirm both authenticity and integrity with PowerShell 5.1, which comes with Windows.
+You download ELS runtimes for Windows (.NET and PHP for Windows) from `windows.tuxcare.com` instead of installing them with a Linux package manager, so the GPG steps above do not apply to them. Instead, TuxCare signs the Windows files it builds with an Authenticode code-signing certificate and publishes checksums next to the release files, so you can confirm both authenticity and integrity with PowerShell 5.1 or later. Windows Server 2012 and 2012 R2 ship with an older version: install Windows Management Framework 5.1 first.
 
 ### What TuxCare Signs
 
@@ -264,7 +264,7 @@ $sigs | Where-Object { $_.Status -eq 'Valid' } |
     Format-Table Count, Name -AutoSize
 ```
 
-The first list shows the files that do not carry a valid signature. Empty output there means every file passed. The second list groups the remaining files by signer, for review: `Cloud Linux Software, Inc` for the files TuxCare builds, and the original publishers for the third-party components described in [What TuxCare Signs](#what-tuxcare-signs).
+The first list shows the files that do not carry a valid signature. Empty output there means every file has a valid signature. The second list groups those files by signer, for review: `Cloud Linux Software, Inc` for the files TuxCare builds, and the original publishers for the third-party components described in [What TuxCare Signs](#what-tuxcare-signs), for example `Microsoft Corporation`, `Microsoft Windows`, `.NET`, `Json.NET (.NET Foundation)`, and `Humanizer (.NET Foundation)`.
 
 With the Windows SDK installed, `signtool` also shows the full certificate chain and the timestamp:
 
@@ -330,7 +330,7 @@ Every file in the output must report `OK` as `True`. The command skips files you
 ### If a Check Fails
 
 * **Checksum mismatch** — the download is incomplete, or something changed it in transit. Download the file again from `windows.tuxcare.com`. If the check still fails, report it through the [TuxCare Support Portal](https://tuxcare.com/support-portal/) with the file name and the hash you computed.
-* **`HashMismatch`** — someone modified the file after TuxCare signed it. Do not install it, and report it through the [TuxCare Support Portal](https://tuxcare.com/support-portal/).
+* **`HashMismatch`** — the file changed after TuxCare signed it, or the download is damaged. Do not install it. Download it again from `windows.tuxcare.com`, and if the status stays the same, report it through the [TuxCare Support Portal](https://tuxcare.com/support-portal/) with the file name.
 * **`NotSigned`** on a file from [What TuxCare Signs](#what-tuxcare-signs) — do not install it, and report it through the [TuxCare Support Portal](https://tuxcare.com/support-portal/).
 * **`NotTrusted` or `UnknownError`** — Windows cannot build the certificate chain, usually because of a missing root certificate or no internet access for revocation checks. Check that the machine can reach the certificate authority (through a proxy, or on an offline system) and that its root certificate store is up to date before concluding that the file is bad.
 
