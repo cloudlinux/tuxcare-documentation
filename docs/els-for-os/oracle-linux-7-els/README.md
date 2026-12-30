@@ -61,28 +61,58 @@
 
 **UEKR6 repository**
 
-The installation script **does not automatically add** the TuxCare UEKR6 repository. If you plan to use the `kernel-uek` package on your Oracle Linux 7 system, you need to enable the TuxCare UEKR6 repository manually.
+To get the UEK R6 (5.4) kernel from TuxCare, enable the UEKR6 repository. The `els-os-release` package, version 1.0.0-2 and later, adds this repository in `/etc/yum.repos.d/oraclelinux7-els-uekr6.repo`. It is disabled by default.
+
+:::warning Note:
+After you enable this repository, `yum upgrade` on a server with UEK R5 (4.14) also installs the UEK R6 kernel.
+:::
+
+:::tip
+If you previously added this repository manually, follow the same steps. The package does not overwrite your existing repository file.
+:::
+
 <ELSSteps>
 
-1. Create the `/etc/yum.repos.d/oraclelinux7-els-uekr6.repo` file
+1. Install or update the `els-os-release` package
 
    ```
-   cat > /etc/yum.repos.d/oraclelinux7-els-uekr6.repo <<'EOF'
-   [oraclelinux7-els-UEKR6]
-   name = OracleLinux 7 Extended Lifecycle Support by TuxCare UEKR6
-   baseurl = https://repo.tuxcare.com/oraclelinux7-els/$elstoken/UEKR6/$basearch/
-   enabled=1
-   gpgcheck=1
-   gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-TuxCare
-   EOF
+   yum install els-os-release
    ```
 
-2. Check that the UEKR6 kernels are available
+2. Enable the repository
+
+   `yum-config-manager` comes with the `yum-utils` package.
 
    ```
-   yum --disablerepo='*' --enablerepo=oraclelinux7-els-UEKR6 list available kernel-uek
+   yum-config-manager --enable oraclelinux7-els-UEKR6
    ```
+
+3. Check that the UEK R6 kernel is available
+
+   On first use, yum asks to import the TuxCare GPG key. Answer `y`.
+
+   ```
+   yum list kernel-uek
+   ```
+
+   The output should list `kernel-uek` from `oraclelinux7-els-UEKR6`.
+
+4. Install the kernel, then reboot the server to start using it
+
+   ```
+   yum install kernel-uek
+   ```
+
+5. After the reboot, check that the server runs the new kernel
+
+   ```
+   uname -r
+   ```
+
+   The output should start with `5.4.17` and contain `el7uek`.
+
 </ELSSteps>
+
 
 ## What's Next?
 
