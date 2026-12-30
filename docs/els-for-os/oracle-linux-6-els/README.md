@@ -55,6 +55,59 @@
 
 </ELSSteps>
 
+**UEKR4 repository**
+
+To use the `kernel-uek` package (x86_64 only), enable the TuxCare UEKR4 repository. The `els-os-release` package, version 1.0.0-3 and later, adds this repository in `/etc/yum.repos.d/oraclelinux6-els-uekr4.repo`. It is disabled by default.
+
+:::warning Note:
+After you enable this repository, `yum upgrade` on a server with an earlier UEK release also installs the UEK R4 (4.1.12) kernel.
+:::
+
+<ELSSteps>
+
+1. Install or update the `els-os-release` package, and `yum-utils` for the next step
+
+   ```
+   yum install els-os-release yum-utils
+   ```
+
+2. Enable the repository together with the Oracle `ol6_UEKR4` repository
+
+   `kernel-uek` needs the `linux-firmware` package from `ol6_UEKR4`. If `ol6_UEKR4` is disabled, installing or upgrading `kernel-uek` can fail with a dependency error.
+
+   ```
+   yum-config-manager --enable ol6_UEKR4 oraclelinux6-els-UEKR4
+   ```
+
+3. Check that both packages are available
+
+   If yum asks to import the CloudLinux GPG key, answer `y`.
+
+   ```
+   yum list kernel-uek linux-firmware
+   ```
+
+   The output should list `kernel-uek` from `oraclelinux6-els-UEKR4` and `linux-firmware` from `ol6_UEKR4`.
+
+   * If `kernel-uek` comes from `ol6_UEKR4`, the `els-os-release` package is older than 1.0.0-3. Run `yum clean all` and repeat from step 1.
+   * If `kernel-uek` appears only under `Installed Packages`, the latest version is already installed. Skip the next step.
+
+4. Install the kernel, then reboot the server to start using it
+
+   ```
+   yum install kernel-uek
+   ```
+
+5. After the reboot, check that the server runs the new kernel
+
+   ```
+   uname -r
+   ```
+
+   The output should start with `4.1.12` and contain `el6uek`.
+   
+</ELSSteps>
+
 ## What's Next?
 
 <WhatsNext hide-title>
