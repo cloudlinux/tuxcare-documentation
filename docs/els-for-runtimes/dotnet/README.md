@@ -533,6 +533,7 @@ After uninstalling .NET some files may remain in `C:\Program Files\dotnet\` and 
 <WhatsNext hide-title>
 
 * ![](/images/book.webp) [Official .NET documentation](https://learn.microsoft.com/en-us/dotnet/fundamentals/) — Getting started guides, API reference, and platform fundamentals
+* ![](/images/clipboard-notes.webp) [.NET Signature Verification (Authenticode)](/els-for-runtimes/machine-readable-security-data/#windows-runtimes-signature-verification-authenticode) — Confirm that .NET files are signed by TuxCare and unchanged
 
 </WhatsNext>
 
