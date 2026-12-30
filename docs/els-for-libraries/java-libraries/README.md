@@ -563,7 +563,6 @@ Endless Lifecycle Support (ELS) for Java Libraries from TuxCare provides securit
 * **webdrivermanager** 2.2.4
 * **weld-core** 2.4.7.Final, 2.4.8.Final, 3.0.0.Final, 3.1.7.SP1, 3.1.9.Final, 5.1.1.Final
 * **Wildfly**
-  * **wildfly** 7.1.2.Final
   * **wildfly-arquillian** 2.1.0.Final
   * **wildfly-elytron** 1.1.0.Beta52, 1.1.0.Final, 1.10.3.Final, 1.11.2.Final, 1.15.1.Final, 1.17.0.Final, 1.19.1.Final, 1.20.2.Final, 1.20.3.Final, 2.0.0.Final, 2.6.0.Final
   * **wildfly-http-client** 1.0.11.Final, 1.0.16.Final, 1.1.14.Final, 1.1.15.Final, 2.0.0.Final

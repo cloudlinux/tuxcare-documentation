@@ -3116,11 +3116,6 @@ const techData = [
         link: "./java-libraries/",
       },
       {
-        name: "wildfly",
-        versions: "7.1.2.Final",
-        link: "./java-libraries/",
-      },
-      {
         name: "wildfly-arquillian",
         versions: "2.1.0.Final",
         link: "./java-libraries/",
