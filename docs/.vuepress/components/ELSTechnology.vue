@@ -3447,7 +3447,7 @@ const techData = [
       },
       {
         name: "xmlgraphics-fop",
-        versions: "0.20.5 | 0.93 | 0.94 | 2.3",
+        versions: "0.20.5 | 0.93 | 0.94 | 0.95 | 0.95-1 | 2.3",
         link: "./java-libraries/",
       },
       {
