@@ -57,9 +57,11 @@
 
 **UEKR4 repository**
 
-To use the `kernel-uek` package (x86_64 only), enable the TuxCare UEKR4 repository. Version 1.0.0-3 and later of the `els-os-release` package define it, disabled by default, in `/etc/yum.repos.d/oraclelinux6-els-uekr4.repo`.
+To use the `kernel-uek` package (x86_64 only), enable the TuxCare UEKR4 repository. The `els-os-release` package, version 1.0.0-3 and later, adds this repository in `/etc/yum.repos.d/oraclelinux6-els-uekr4.repo`. It is disabled by default.
 
-On a server with an earlier UEK release, `yum upgrade` installs the UEK R4 (4.1.12) kernel once the repository is enabled.
+:::warning Note:
+After you enable this repository, `yum upgrade` on a server with an earlier UEK release also installs the UEK R4 (4.1.12) kernel.
+:::
 
 <ELSSteps>
 
@@ -96,6 +98,14 @@ On a server with an earlier UEK release, `yum upgrade` installs the UEK R4 (4.1.
    yum install kernel-uek
    ```
 
+5. After the reboot, check that the server runs the new kernel
+
+   ```
+   uname -r
+   ```
+
+   The output should start with `4.1.12` and contain `el6uek`.
+   
 </ELSSteps>
 
 ## What's Next?
