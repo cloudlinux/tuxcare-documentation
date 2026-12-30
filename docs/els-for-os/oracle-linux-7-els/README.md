@@ -59,7 +59,7 @@
 
 </ELSSteps>
 
-**UEKR6 repository**
+### UEKR6 Repository
 
 To get the UEK R6 (5.4) kernel from TuxCare, enable the UEKR6 repository. The `els-os-release` package, version 1.0.0-2 and later, adds this repository in `/etc/yum.repos.d/oraclelinux7-els-uekr6.repo`. It is disabled by default.
 
