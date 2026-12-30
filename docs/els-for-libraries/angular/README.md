@@ -110,11 +110,14 @@ Releases 18.1.2, 18.2.0, 18.2.12, 18.2.13, 18.2.14
   @angular/upgrade
 
 Releases 18.2.21
+  @angular-devkit/build-angular
   @angular/build
   @angular/cli
   @angular/create
   @angular/pwa
   @angular/ssr
+  @ngtools/webpack
+  @schematics/angular
 ```
 
 :::
@@ -147,9 +150,13 @@ Releases 17.1.0, 17.3.12
   @angular/upgrade
 
 Releases 17.3.17
+  @angular-devkit/build-angular
+  @angular-devkit/core
   @angular/cli
   @angular/create
   @angular/pwa
+  @ngtools/webpack
+  @schematics/angular
 
 Releases 17.3.12, 17.3.17
   @angular/ssr
