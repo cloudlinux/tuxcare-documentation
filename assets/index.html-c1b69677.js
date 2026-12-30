@@ -1,0 +1,1 @@
+const a=JSON.parse('{"key":"v-8daa1a0e","path":"/","title":"TuxCare Product Documentation","lang":"en-US","frontmatter":{"layout":"HomeLayout","head":[["link",{"rel":"canonical","href":"https://docs.tuxcare.com/"}]]},"headers":[]}');export{a as data};
