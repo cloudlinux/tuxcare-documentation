@@ -55,7 +55,7 @@
 
 </ELSSteps>
 
-**UEKR4 repository**
+### UEKR4 Repository
 
 To use the `kernel-uek` package (x86_64 only), enable the TuxCare UEKR4 repository. The `els-os-release` package, version 1.0.0-3 and later, adds this repository in `/etc/yum.repos.d/oraclelinux6-els-uekr4.repo`. It is disabled by default.
 
